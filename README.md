@@ -1,0 +1,115 @@
+# OpenVI
+
+A browser and decoder for the RPF9 archives of GTA VI (Xbox, build 1.0.2.1), plus the tools that recover
+the keys it needs from your own copy of the game executable. No keys or game data ship in this repo.
+
+## Requirements
+
+- Python (tested with 3.14) with `pip install -r requirements.txt` (numpy, Pillow, PySide6, PyOpenGL, pefile, unicorn).
+- gcc and Capstone (`libcapstone`) for the C tools.
+
+```
+gcc -O2 -o build/find_keybank tools/find_keybank.c
+gcc -O2 -o build/cryptfind    tools/cryptfind.c -lcapstone
+gcc -O2 -o build/vmfind       tools/vmfind.c    -lcapstone -lm
+```
+
+## Settings
+
+Everything is configured through environment variables. A missing setting is reported by name.
+
+| Variable | What |
+|---|---|
+| `RPF9_GAME` | the game folder holding the `.rpf` archives |
+| `RPF9_EXE` | the game executable (`game_scarlett_master.exe`) |
+| `RPF9_KEYBANK` | the key package folder written by `find_keybank` |
+| `RPF9_CRYPT_CFG` | the crypt config written by `cryptfind` and completed by `rpf9_roles.py` |
+| `RPF9_VM_CFG` | the script VM config written by `vmfind` (Script tab only) |
+| `RPF9_TOC_DIR` | decrypted table cache (default `~/.cache/openvi/toc`) |
+
+## Recovering the keys (once per build)
+
+All of these work from the executable and real archive data by pattern, with no addresses hard-coded.
+
+```
+build/find_keybank "$RPF9_EXE" "$RPF9_KEYBANK"            # key packages + manifest.tsv
+build/cryptfind "$RPF9_EXE" "$RPF9_CRYPT_CFG"             # cipher and name-hash function candidates
+cd openvi
+python3 rpf9_roles.py toc "$RPF9_GAME/data.rpf"           # which function/package decrypts tables
+python3 rpf9_nested.py "$RPF9_GAME/data.rpf" /tmp/data_index
+python3 rpf9_roles.py file "$RPF9_GAME/data.rpf" /tmp/data_index/index.tsv   # which decrypts members
+```
+
+For the Script tab, save one script program (resource version 89, e.g. Export > Extract raw from
+`story000_script`) and run `build/vmfind "$RPF9_EXE" script.bin "$RPF9_VM_CFG"`.
+
+Checked on Xbox 1.0.2.1: this sequence reproduces the key packages, the manifest, the crypt config and the
+VM config byte for byte against an independently prepared set.
+
+## Explorer
+
+```
+python3 openvi/rpf9_explorer.py [archive/folder/member]
+```
+
+Left: every archive under `RPF9_GAME` with its folders and nested archives, loaded as rows are expanded.
+The filter box filters loaded rows, Ctrl+F searches the names of every cached table, and the path bar
+jumps to a path. Search covers the tables already in `RPF9_TOC_DIR`. To cache a whole archive's nested
+tables, run `rpf9_nested.py ARCHIVE "$RPF9_TOC_DIR/<archive name>"`. Right, per member:
+
+- Info, Hex: table entry facts and the first 64 KiB.
+- Decoded: every reader as an expandable tree. PSO, parsed resources (pres.v11/73/74/87/108/111/113/115)
+  and RBF; resource versions 2/4 (model summary), 3 (fragment), 5 (texture list), 6 (bounds), 15/16/17
+  (ray-tracing structures), 18 (stream vertices), 67/78 (animations and tracks), 69/77/86/109 (animation
+  data), 70 (motions), 72 (ptfx with reflected behaviour members), 79 (navmesh), 88/110 (secondary
+  motion), 95/114 (compute graphs and constants), 99 (compute schemes), 100 (SpatialNav), 101/103 (GPU
+  buffer headers), 102 (motion matchers); Scaleform movies; Bink 2 headers.
+- Textures: every texture of a dictionary (and loose DDS/PNG) as an image: BCn through Pillow (sRGB codes
+  read as their linear twins), uncompressed formats in numpy.
+- 3D: models at any LOD with the fragment's collision, bounds, navmeshes, stream-vertex points, and
+  ray-tracing structures (leaf triangles and top boxes).
+- Script: v89 programs through `scrasm_dis` (disassembly) and `scrdec` (decompiled on its own, so calls
+  into other scripts show as pages). Both are built with gcc on first use into `~/.cache/rpf9_explorer`.
+- Text: XML and text members. "Decrypt name tables" shows a parsed resource's encrypted name table where
+  this build has the key.
+
+Export (menu or right click): raw extract, DDS, PNG, OBJ at the shown LOD, animation JSON, the decoded
+view as JSON, script text, Bink 2 video. Not decoded, so Info/Hex only: ADAT and other binary members.
+
+### Scaleform movies
+
+`openvi/rpf9_gfx.py`, a port of larp's `gfx.rs`, reads `GFX` movies and zlib `CFX` ones. It shows the
+stage, frame rate and count, tag list and counts, shapes (bounds and solid fill), sprites and timeline
+placements, and SymbolClass names. Scripts, fonts, bitmaps and placement matrices are listed as tags but
+not interpreted. It also writes solid shapes and replaces shapes in a movie.
+
+### Ray-tracing structures (v15 BvhDrawable, v16 BvhDwd, v17 BvhFragment)
+
+`openvi/rpf9_bvh.py`, from the title's code and XboxBvhBuilder.dll's CPU rehydrate and GPU passes
+(DecompressHeader, LeafRehydration, Box16Rehydration, Box32Rehydration):
+
+- Decoded shows the root (LOD, traced-geometry hash, transform), the dehydrated header, the structure's
+  frame, leaves and box nodes. v16 lists its items (references to v15 members).
+- Once the name index is built, a structure is paired with its same-name drawable (v16 items: drawable i
+  of the same-name dictionary). The title's traced-geometry hash tells whether the title takes it.
+- Frame (header +0x3C): the structure is built in x' = scale * (x - center), per-axis scale 2^(byte -
+  127), centre on axes the bounds do not span 0. Leaves, computed planes and stored planes all live in
+  it. Orientation (bits 24-29) is not read; none was seen in 5,000 structures.
+- Stored planes occur only on f16 children of f32 nodes; they are the exact f32 bounds of the child's
+  triangles in the frame. f16 planes are rounded outward as the GPU Box16 pass does.
+- Geometry order: the title orders descriptions per shader class at run time. The order is solved and
+  proven by the header CRC32C (count, then flags, index format, index count, vertex count per
+  description). Among geometries with equal descriptions, stored planes pick the one whose triangles
+  they bound. Where several still fit, the one keeping its parent boxes smallest is taken. That rule
+  matched the stored planes in 167/167 plane-decided cases, but it is not a proof, so those choices are
+  listed as such.
+
+Census of about 1,650 structures: every plane, stored or computed, holds its child's triangles (worst
+cut 8e-5 m), and the header bounds equal the leaves. Mean time is 11 ms per structure. About 12% of v15
+terrain tiles are refused by the title (CRC and bounds fit, geometry hashes changed) or fit no drawable
+in this build.
+
+## Tests
+
+Each `openvi/test_*.py` checks its reader against the game files (all settings above must be set):
+`for t in openvi/test_*.py; do python3 "$t"; done`. On Xbox 1.0.2.1 all 20 suites pass.

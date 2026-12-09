@@ -1,0 +1,358 @@
+# Reflected members of every ptx behaviour class: offset, parser type code, member name hash = case-sensitive
+# joaat(name without m_). Extracted from the static parser descriptors (vtable slot 2 -> descriptor: +8 member
+# blob, +0x14 size, +0x1A u32 offsets; entry +24 hash, +28 type). Status: confirmed = member hash and the
+# keyframe id in the data both match; resolved = member hash matches a dictionary name or a generated name of at
+# most two words; unconfirmed = exact match from a large generated space (possible collision); rejected/unresolved
+# carry no name.
+# class	offset	type	name_hash	name	status
+ptxd_Model	8	7	f5563f38	nearShrink	resolved (member hash)
+ptxd_Model	12	7	b575f101	nearFade	resolved (member hash)
+ptxd_Model	16	7	e405bda8	shadowCastIntensity	resolved (member hash)
+ptxd_Model	20	0	0bac03fc	disableDraw	resolved (member hash)
+ptxd_Model	22	0	6432c722		unresolved
+ptxd_Model	23	12	ac47a0ab	minIgnoreForceLocal	unconfirmed (3+ generated tokens)
+ptxd_Model	24	0	7b5d6742		unresolved
+ptxd_Sprite	8	7	6c173d31	flipChanceU	resolved (member hash)
+ptxd_Sprite	12	7	aee9c2d5	flipChanceV	resolved (member hash)
+ptxd_Sprite	16	40	eca57487	alignAxis	resolved (member hash)
+ptxd_Sprite	28	5	be604946	alignmentMode	resolved (member hash)
+ptxd_Sprite	32	7	300968b7	nearClipDist	resolved (member hash)
+ptxd_Sprite	36	7	11f9c30b	farClipDist	resolved (member hash)
+ptxd_Sprite	40	7	ca045448	projectionDepth	resolved (member hash)
+ptxd_Sprite	44	7	e405bda8	shadowCastIntensity	resolved (member hash)
+ptxd_Sprite	48	6	6236c981	tessellationU	resolved (member hash)
+ptxd_Sprite	52	6	0d8f2033	tessellationV	resolved (member hash)
+ptxd_Sprite	56	2	a783e57d		unresolved
+ptxd_Sprite	57	0	e714594a		unresolved
+ptxd_Sprite	58	0	c9bc399f		unresolved
+ptxd_Sprite	59	0	e0a3fa84	nearClip	resolved (member hash)
+ptxd_Sprite	60	0	ee0379a9	farClip	resolved (member hash)
+ptxd_Sprite	61	0	d28ed59d	uvClip	resolved (member hash)
+ptxd_Sprite	62	0	0bac03fc	disableDraw	resolved (member hash)
+ptxd_Sprite	63	0	c80a9245		unresolved
+ptxd_Sprite	64	0	fa4876c0		unresolved
+ptxd_Sprite	65	0	6aeaac8e		unresolved
+ptxd_Sprite	66	0	6432c722		unresolved
+ptxd_Sprite	67	12	ac47a0ab	minIgnoreForceLocal	unconfirmed (3+ generated tokens)
+ptxd_Sprite	68	12	566f0eac		unresolved
+ptxd_Sprite	69	0	7b5d6742		unresolved
+ptxd_Sprite	70	2	b762aabe		unresolved
+ptxd_Sprite	71	0	2f2eea6f	useRotationOnTexture	unconfirmed (3+ generated tokens)
+ptxd_Sprite	72	7	68166a2a	alphaDepthThreshold	unconfirmed (3+ generated tokens)
+ptxd_Sprite	76	11	0873e892		unresolved
+ptxd_Trail	8	12	430e54f2	texInfoKFP	confirmed (member hash + data id)
+ptxd_Trail	72	40	eca57487	alignAxis	resolved (member hash)
+ptxd_Trail	84	5	be604946	alignmentMode	resolved (member hash)
+ptxd_Trail	88	5	6236c981	tessellationU	resolved (member hash)
+ptxd_Trail	92	5	0d8f2033	tessellationV	resolved (member hash)
+ptxd_Trail	96	5	12a4394b	textureMode	resolved (member hash)
+ptxd_Trail	100	2	9592a600	textureOffsetMode	unconfirmed (3+ generated tokens)
+ptxd_Trail	101	0	6432c722		unresolved
+ptxd_Trail	102	12	ac47a0ab	minIgnoreForceLocal	unconfirmed (3+ generated tokens)
+ptxd_Trail	103	12	566f0eac		unresolved
+ptxd_Trail	104	7	ca045448	projectionDepth	resolved (member hash)
+ptxd_Trail	108	7	e405bda8	shadowCastIntensity	resolved (member hash)
+ptxd_Trail	112	2	a783e57d		unresolved
+ptxd_Trail	113	0	7394ef6e	flipU	resolved (member hash)
+ptxd_Trail	114	0	5d25c290	flipV	resolved (member hash)
+ptxd_Trail	115	0	0bac03fc	disableDraw	resolved (member hash)
+ptxd_Trail	116	0	7b5d6742		unresolved
+ptxd_Trail	117	2	b762aabe		unresolved
+ptxd_Trail	120	7	68166a2a	alphaDepthThreshold	unconfirmed (3+ generated tokens)
+ptxd_Trail	124	7	a58df975		unresolved
+ptxd_Trail	128	11	0873e892		unresolved
+ptxd_Trail	132	7	9e471bd9	endFadeDistance	unconfirmed (3+ generated tokens)
+ptxu_Acceleration	8	12	fd3715fc	xyzMinKFP	confirmed (member hash + data id)
+ptxu_Acceleration	72	12	b4636d4d	xyzMaxKFP	confirmed (member hash + data id)
+ptxu_Acceleration	136	5	dc0bf912	referenceSpace	resolved (member hash)
+ptxu_Acceleration	140	0	c9ef0648	isAffectedByZoom	resolved (member hash)
+ptxu_Acceleration	141	0	da1e10b2	enableGravity	resolved (member hash)
+ptxu_Age	8	0	27ed7fb5		unresolved
+ptxu_Age	9	2	94a1676b	shouldAffectNumBy	unconfirmed (3+ generated tokens)
+ptxu_AnimateTexture	8	12	be492c48	animRateKFP	confirmed (member hash + data id)
+ptxu_AnimateTexture	72	5	270eadfc	keyframeMode	resolved (member hash)
+ptxu_AnimateTexture	76	5	14461517	lastFrameId	resolved (member hash)
+ptxu_AnimateTexture	80	5	ad5cd89f	loopMode	resolved (member hash)
+ptxu_AnimateTexture	84	0	b14a6e40	isRandomised	resolved (member hash)
+ptxu_AnimateTexture	85	2	dc2aa04f	frameBlendMode	unconfirmed (3+ generated tokens)
+ptxu_AnimateTexture	86	0	a01ac855	isHeldOnLastFrame	resolved (member hash)
+ptxu_AnimateTexture	88	5	97f085fc		unresolved
+ptxu_AnimateTexture	92	5	a5dc065d		unresolved
+ptxu_AnimateTexture	96	7	4c6e49bd		unresolved
+ptxu_AnimateTexture	100	7	026133cd		unresolved
+ptxu_AnimateTexture	104	7	ce756752		unresolved
+ptxu_AnimateTexture	108	0	b9035e29		unresolved
+ptxu_AnimateTexture	112	7	c60c854a	speedFadeThresh	resolved (member hash)
+ptxu_AnimateTexture	116	5	33fa7b04	animMode	resolved (member hash)
+ptxu_Attractor	8	12	2d0dfde4	strengthKFP	confirmed (member hash + data id)
+ptxu_CameraEvolution	8	12	c77e6019		unresolved
+ptxu_CameraEvolution	72	40	3b9f4ed6		unresolved
+ptxu_CameraEvolution	84	5	dc0bf912	referenceSpace	resolved (member hash)
+ptxu_CameraEvolution	88	5	1b2d94dc		rejected (type mismatch)
+ptxu_CameraEvolution	92	0	71847bf8		unresolved
+ptxu_CameraEvolution	93	0	dfd958b6		unresolved
+ptxu_CameraEvolution	94	0	e600e71f	enableTopEvo	unconfirmed (3+ generated tokens)
+ptxu_CloudVolume	8	12	90262fdb	rgbTintMinKFP	confirmed (member hash + data id)
+ptxu_CloudVolume	72	12	25c7c0e1	rgbTintMaxKFP	confirmed (member hash + data id)
+ptxu_CloudVolume	136	12	f60a70a0	densityRangeKFP	confirmed (member hash + data id)
+ptxu_CloudVolume	200	12	2ad22a7b	scaleMinKFP	confirmed (member hash + data id)
+ptxu_CloudVolume	264	12	e7e73d26	scaleMaxKFP	confirmed (member hash + data id)
+ptxu_CloudVolume	328	12	27251057	rotationMinKFP	confirmed (member hash + data id)
+ptxu_CloudVolume	392	12	0a8dbc21	rotationMaxKFP	confirmed (member hash + data id)
+ptxu_CloudVolume	456	12	4e655366	noisePhaseMinKFP	confirmed (member hash + data id)
+ptxu_CloudVolume	520	12	75047546	noisePhaseMaxKFP	confirmed (member hash + data id)
+ptxu_CloudVolume	584	12	9653a300	noiseAmplitudeKFP	confirmed (member hash + data id)
+ptxu_CloudVolume	648	12	8d02ed3b		unresolved
+ptxu_CloudVolume	712	40	d0e0c718		unresolved
+ptxu_CloudVolume	724	40	541e143a		unresolved
+ptxu_CloudVolume	736	40	774b8bb1		rejected (type mismatch)
+ptxu_CloudVolume	748	40	fb04c62b	ambientColour	resolved (member hash)
+ptxu_CloudVolume	760	5	3ea1d7db		unresolved
+ptxu_CloudVolume	764	7	ccd84dcf		unresolved
+ptxu_CloudVolume	768	7	a01b78cd	noiseTextureScale	unconfirmed (3+ generated tokens)
+ptxu_CloudVolume	772	7	3100509c		unresolved
+ptxu_CloudVolume	776	7	cb3b5386	noiseFrequency	resolved (member hash)
+ptxu_CloudVolume	780	0	116828be		unresolved
+ptxu_CloudVolume	781	0	3c6c08a5		unresolved
+ptxu_CloudVolume	782	0	ee688209		unresolved
+ptxu_CloudVolume	783	0	ace10865		unresolved
+ptxu_CloudVolume	784	0	4003775e		rejected (type mismatch)
+ptxu_CloudVolume	785	0	d8f42446		unresolved
+ptxu_CloudVolume	786	0	76f389c7	colourTintFromParticle	resolved (member hash)
+ptxu_CloudVolume	787	0	be19e7c9	sortWithParticles	resolved (member hash)
+ptxu_CloudVolume	788	0	588bc6d1		unresolved
+ptxu_CloudVolume	789	0	45b6bc16	useWorldNoise	unconfirmed (3+ generated tokens)
+ptxu_Collision	8	15	1b6194d5		unresolved
+ptxu_Collision	10	0	40b92a61		unresolved
+ptxu_Collision	11	0	2c65d030		unresolved
+ptxu_Collision	12	14	32032501		unresolved
+ptxu_Collision	13	0	be759d9a		rejected (type mismatch)
+ptxu_Collision	16	13	2c0a6b86		unresolved
+ptxu_Collision	36	7	1c8f102d		unresolved
+ptxu_Collision	40	12	54df2c9f	bouncinessKFP	confirmed (member hash + data id)
+ptxu_Collision	104	12	918f7c7e	bounceDirVarKFP	confirmed (member hash + data id)
+ptxu_Collision	168	5	68d4a888	colnChance	resolved (member hash)
+ptxu_Collision	172	7	122228be		unresolved
+ptxu_Collision	176	7	c3eb9554	radiusMult	resolved (member hash)
+ptxu_Collision	180	7	37f39fe9	overrideMinRadius	resolved (member hash)
+ptxu_Collision	184	5	5fc1f61b	killChance	resolved (member hash)
+ptxu_Collision	188	7	c11ad5a5	restSpeed	resolved (member hash)
+ptxu_Collision	192	7	8b35488c		unresolved
+ptxu_Collision	196	7	c0387fb7		rejected (type mismatch)
+ptxu_Colour	8	12	db6873b0	emissiveIntensityKFP	confirmed (member hash + data id)
+ptxu_Colour	72	12	9b753215		unresolved
+ptxu_Colour	136	12	f955edd5		unresolved
+ptxu_Colour	200	12	bf11f94e		unresolved
+ptxu_Colour	264	12	8cb8949c		unresolved
+ptxu_Colour	328	12	229b405f		unresolved
+ptxu_Colour	392	13	7fc1d1c3		unresolved
+ptxu_Colour	412	5	4c4a36c4		unresolved
+ptxu_Colour	416	5	270eadfc	keyframeMode	resolved (member hash)
+ptxu_Colour	420	7	ad101db6		unresolved
+ptxu_Colour	424	7	f3652a53		unresolved
+ptxu_Colour	428	7	de9b80b4	doIdStrengthRight	unconfirmed (3+ generated tokens)
+ptxu_Colour	432	13	fe0352ce		unresolved
+ptxu_Colour	444	7	c5b09f87		unresolved
+ptxu_Colour	448	7	92339cdf		unresolved
+ptxu_Colour	452	7	4d348486		unresolved
+ptxu_Colour	456	7	5817053b		unresolved
+ptxu_Colour	460	7	be887477		unresolved
+ptxu_Colour	464	7	4d66893d		unresolved
+ptxu_Colour	468	0	30ce0b68		unresolved
+ptxu_Colour	469	0	f8fbd65c		unresolved
+ptxu_Colour	470	0	328cfb69	numEvolutionAxisSort	unconfirmed (3+ generated tokens)
+ptxu_Colour	471	0	6aa01228		unresolved
+ptxu_Colour	472	0	3e3c0eac		unresolved
+ptxu_Colour	473	0	79511708	emissiveAmbientEnabled	unconfirmed (3+ generated tokens)
+ptxu_Dampening	8	12	fd3715fc	xyzMinKFP	confirmed (member hash + data id)
+ptxu_Dampening	72	12	b4636d4d	xyzMaxKFP	confirmed (member hash + data id)
+ptxu_Dampening	136	5	dc0bf912	referenceSpace	resolved (member hash)
+ptxu_Dampening	140	0	00cc84ae	enableAirResistance	resolved (member hash)
+ptxu_Decal	8	12	9e0c8033	dimensionsKFP	confirmed (member hash + data id)
+ptxu_Decal	72	35	a4082b16		unresolved
+ptxu_Decal	80	7	2980859f		unresolved
+ptxu_Decal	84	6	8d5f930d	decalId	resolved (member hash)
+ptxu_Decal	88	7	470bbf41	velocityThresh	resolved (member hash)
+ptxu_Decal	92	7	2d256dbc	totalLife	resolved (member hash)
+ptxu_Decal	96	7	bc756765	fadeInTime	resolved (member hash)
+ptxu_Decal	100	7	4aca6a1f	uvMultStart	resolved (member hash)
+ptxu_Decal	104	7	4e3e3cea	uvMultEnd	resolved (member hash)
+ptxu_Decal	108	7	0aa452cc	uvMultTime	resolved (member hash)
+ptxu_Decal	112	7	29562933	duplicateRejectDist	resolved (member hash)
+ptxu_Decal	116	7	ca045448	projectionDepth	resolved (member hash)
+ptxu_Decal	120	7	ec2fdda8	distanceScale	resolved (member hash)
+ptxu_Decal	124	11	c69273d4		unresolved
+ptxu_Decal	128	0	7394ef6e	flipU	resolved (member hash)
+ptxu_Decal	129	0	5d25c290	flipV	resolved (member hash)
+ptxu_Decal	130	0	315a8cde	proportionalSize	resolved (member hash)
+ptxu_Decal	131	0	8285484a	useComplexColn	resolved (member hash)
+ptxu_Decal	132	0	110a0f91	isDirectional	resolved (member hash)
+ptxu_Decal	133	0	76f389c7	colourTintFromParticle	resolved (member hash)
+ptxu_Decal	134	0	86347b40		unresolved
+ptxu_Decal	135	0	795d9854		unresolved
+ptxu_Decal	136	0	2e422d53		rejected (type mismatch)
+ptxu_Decal	137	0	8eaaf2c0	ignoreZoom	resolved (member hash)
+ptxu_Decal	144	7	9d1b5f6a		unresolved
+ptxu_Decal	148	6	94a08d0e		unresolved
+ptxu_Decal	152	7	809f9620	fadeOutTime	unconfirmed (3+ generated tokens)
+ptxu_Decal	156	7	cc2b9445		unresolved
+ptxu_Decal	160	7	0d5b334d		unresolved
+ptxu_FogVolume	8	12	90262fdb	rgbTintMinKFP	confirmed (member hash + data id)
+ptxu_FogVolume	72	12	25c7c0e1	rgbTintMaxKFP	confirmed (member hash + data id)
+ptxu_FogVolume	136	12	f60a70a0	densityRangeKFP	confirmed (member hash + data id)
+ptxu_FogVolume	200	12	27251057	rotationMinKFP	confirmed (member hash + data id)
+ptxu_FogVolume	264	12	2ad22a7b	scaleMinKFP	confirmed (member hash + data id)
+ptxu_FogVolume	328	12	e7e73d26	scaleMaxKFP	confirmed (member hash + data id)
+ptxu_FogVolume	392	12	877977fd		rejected (data id mismatch)
+ptxu_FogVolume	456	35	b1e6eec8		unresolved
+ptxu_FogVolume	464	7	7a3faae8	densityFalloff	resolved (member hash)
+ptxu_FogVolume	468	7	ccc9e443	distanceFalloff	resolved (member hash)
+ptxu_FogVolume	472	0	4003775e		rejected (type mismatch)
+ptxu_FogVolume	473	0	76f389c7	colourTintFromParticle	resolved (member hash)
+ptxu_FogVolume	474	0	588bc6d1		unresolved
+ptxu_FogVolume	476	11	405c2e95		unresolved
+ptxu_GameObject	8	13	d0a7dcf2		unresolved
+ptxu_GameObject	24	13	daee4255		unresolved
+ptxu_GameObject	72	14	757cf4c7		unresolved
+ptxu_GameObject	76	15	67d26872	flags	resolved (member hash)
+ptxu_GameObject	80	7	298b462f	lifetimeMin	resolved (member hash)
+ptxu_GameObject	84	7	1f39b9a4	lifetimeMax	resolved (member hash)
+ptxu_GameObject	88	7	12ea1fb9	fadeDistance	resolved (member hash)
+ptxu_Light	8	12	321ae26c	rgbMinKFP	confirmed (member hash + data id)
+ptxu_Light	72	12	1fe5a593	rgbMaxKFP	confirmed (member hash + data id)
+ptxu_Light	136	12	a44e2d78	intensityKFP	confirmed (member hash + data id)
+ptxu_Light	200	12	51d28102	rangeKFP	confirmed (member hash + data id)
+ptxu_Light	264	12	de87afda	coronaRgbMinKFP	confirmed (member hash + data id)
+ptxu_Light	328	12	756f5790	coronaRgbMaxKFP	confirmed (member hash + data id)
+ptxu_Light	392	12	05ec4e0d	coronaIntensityKFP	confirmed (member hash + data id)
+ptxu_Light	456	12	ab4a1c09	coronaSizeKFP	confirmed (member hash + data id)
+ptxu_Light	520	12	856671d7	coronaFlareKFP	confirmed (member hash + data id)
+ptxu_Light	584	5	1cbbbe30	lightType	resolved (member hash)
+ptxu_Light	588	7	383857ea	minNearCountKeyframe	unconfirmed (3+ generated tokens)
+ptxu_Light	592	7	345d14ad	falloffBias	resolved (member hash)
+ptxu_Light	596	7	27febba8	volumeIntensity	resolved (member hash)
+ptxu_Light	600	7	3a77c87a	volumeScale	resolved (member hash)
+ptxu_Light	604	7	4baa50c5		unresolved
+ptxu_Light	608	7	9639a173	coronaZBias	resolved (member hash)
+ptxu_Light	612	15	fe7a6b58	lightFlags	resolved (member hash)
+ptxu_Light	616	2	dae93379		unresolved
+ptxu_Light	617	2	ed7c0c96	numXPctRate	unconfirmed (3+ generated tokens)
+ptxu_Light	620	7	6ef29997		rejected (type mismatch)
+ptxu_Liquid	8	7	470bbf41	velocityThresh	resolved (member hash)
+ptxu_Liquid	12	11	c69273d4		unresolved
+ptxu_Liquid	16	7	250491c1	poolStartSize	resolved (member hash)
+ptxu_Liquid	20	7	33102e20	poolEndSize	resolved (member hash)
+ptxu_Liquid	24	7	631f82cf	poolGrowthRate	resolved (member hash)
+ptxu_Liquid	28	7	7d6ea0fd		unresolved
+ptxu_Liquid	32	7	207d4cb2		unresolved
+ptxu_Liquid	36	7	7b65bcd7	trailWidthMin	resolved (member hash)
+ptxu_Liquid	40	7	d109f24a	trailWidthMax	resolved (member hash)
+ptxu_Liquid	44	7	7239bb6d	decalLifetime	resolved (member hash)
+ptxu_Liquid	48	7	7b572c0b	decalFadeOutTime	unconfirmed (3+ generated tokens)
+ptxu_Liquid	52	0	76f389c7	colourTintFromParticle	resolved (member hash)
+ptxu_MatrixWeight	8	12	a044b779	mtxWeightKFP	confirmed (member hash + data id)
+ptxu_MatrixWeight	72	5	dc0bf912	referenceSpace	resolved (member hash)
+ptxu_MatrixWeight	76	5	de7ea88f		unresolved
+ptxu_MatrixWeight	80	5	2cf2bc21		unresolved
+ptxu_MatrixWeight	84	0	5ba8eb52		unresolved
+ptxu_MatrixWeight	88	7	7f368b17		unresolved
+ptxu_MatrixWeight	92	7	e6aa45ac		unresolved
+ptxu_ModifierCull	8	11	e8a4d9e6		unresolved
+ptxu_ModifierCull	16	6	43635b74		unresolved
+ptxu_ModifierForce	8	11	e8a4d9e6		unresolved
+ptxu_ModifierForce	16	6	43635b74		unresolved
+ptxu_ModifierForce	20	7	73950215	strengthMult	resolved (member hash)
+ptxu_ModifierRestrict	8	11	e8a4d9e6		unresolved
+ptxu_ModifierRestrict	16	6	43635b74		unresolved
+ptxu_ModifierTint	8	11	e8a4d9e6		unresolved
+ptxu_ModifierTint	16	6	43635b74		unresolved
+ptxu_Noise	8	12	da123719		unresolved
+ptxu_Noise	72	5	dc0bf912	referenceSpace	resolved (member hash)
+ptxu_Noise	76	5	270eadfc	keyframeMode	resolved (member hash)
+ptxu_Noise	80	7	80df1ada		unresolved
+ptxu_Noise	84	7	931cbf55	applyFramesAxesEvolution	unconfirmed (3+ generated tokens)
+ptxu_Noise	88	7	dd5b53d1		unresolved
+ptxu_Noise	92	7	274d4294		unresolved
+ptxu_Noise	96	0	80f5a617	keepConstantSpeed	resolved (member hash)
+ptxu_Noise	97	2	b5a050a2	offsetMode	resolved (member hash)
+ptxu_River	8	7	adea0fba	velocityMult	resolved (member hash)
+ptxu_River	12	7	b7333eab	enableMoonXU	unconfirmed (3+ generated tokens)
+ptxu_River	16	7	a613dcaf	influence	resolved (member hash)
+ptxu_River	20	0	fa453db8		unresolved
+ptxu_River	21	0	d59555c7		unresolved
+ptxu_Rotation	8	12	e3a7541b	initialAngleMinKFP	confirmed (member hash + data id)
+ptxu_Rotation	72	12	821646ff	initialAngleMaxKFP	confirmed (member hash + data id)
+ptxu_Rotation	136	12	2a70f141	angleMinKFP	confirmed (member hash + data id)
+ptxu_Rotation	200	12	5c6ec35c	angleMaxKFP	confirmed (member hash + data id)
+ptxu_Rotation	264	5	b8953d62	initRotationMode	resolved (member hash)
+ptxu_Rotation	268	5	6a6b131f	updateRotationMode	resolved (member hash)
+ptxu_Rotation	272	7	c60c854a	speedFadeThresh	resolved (member hash)
+ptxu_Rotation	276	0	1ab55aa8	accumulateAngle	resolved (member hash)
+ptxu_Rotation	277	0	841437a5	rotateAngleAxes	resolved (member hash)
+ptxu_Rotation	278	0	9b6bc1e8	rotateInitAngleAxes	resolved (member hash)
+ptxu_Size	8	12	1f8d2d72	whdMinKFP	confirmed (member hash + data id)
+ptxu_Size	72	12	201910d2	whdMaxKFP	confirmed (member hash + data id)
+ptxu_Size	136	12	948cc7f8	tblrScalarKFP	confirmed (member hash + data id)
+ptxu_Size	200	12	aeb0c2da	tblrVelScalarKFP	confirmed (member hash + data id)
+ptxu_Size	264	5	270eadfc	keyframeMode	resolved (member hash)
+ptxu_Size	268	0	0eb0b286	isProportional	resolved (member hash)
+ptxu_Size	269	0	a791f964		unresolved
+ptxu_Size	272	7	aabac738		unresolved
+ptxu_Size	276	7	ff1b84be		unresolved
+ptxu_UvDistortion	8	12	19c38c4d		unresolved
+ptxu_UvDistortion	72	12	269000c2		unresolved
+ptxu_UvDistortion	136	35	780952fd		unresolved
+ptxu_UvDistortion	144	35	6ccf3c89		unresolved
+ptxu_UvDistortion	152	35	aa89e5d0		unresolved
+ptxu_UvDistortion	160	35	457b1ba4		unresolved
+ptxu_UvDistortion	176	21	cadf5b92		unresolved
+ptxu_Velocity	8	12	d5ac2588	angleKFP	confirmed (member hash + data id)
+ptxu_Velocity	72	5	18628e26		unresolved
+ptxu_Velocity	76	5	9f6e21a9		unresolved
+ptxu_Velocity	80	5	22f28dd4		unresolved
+ptxu_Velocity	84	5	95aa5a3a		unresolved
+ptxu_Velocity	88	0	55173c6b		unresolved
+ptxu_Velocity	92	7	a92e3683	maxSpeed	resolved (member hash)
+ptxu_Wind	8	12	d17bc948		unresolved
+ptxu_Wind	72	7	626c002b	highLodRange	resolved (member hash)
+ptxu_Wind	76	7	177e3a8e	lowLodRange	resolved (member hash)
+ptxu_Wind	80	7	5a8fe023	maxWindSpeed	unconfirmed (3+ generated tokens)
+ptxu_Wind	84	7	1a4d8ec7	shouldRangeAlignLifetime	unconfirmed (3+ generated tokens)
+ptxu_Wind	88	0	52bb2173	ignoreMtxWeight	resolved (member hash)
+ptxu_Wind	89	0	cfbe05f1		unresolved
+ptxu_ZCull	8	12	70038e57	heightKFP	confirmed (member hash + data id)
+ptxu_ZCull	72	12	18fd10ef	fadeDistKFP	confirmed (member hash + data id)
+ptxu_ZCull	136	40	cf785495		unresolved
+ptxu_ZCull	148	5	68155c83	mode	resolved (member hash)
+ptxu_ZCull	152	5	dc0bf912	referenceSpace	resolved (member hash)
+# class	size	-	-	bytes	descriptor size (+0x14)
+ptxd_Model	size	-	-	32	descriptor
+ptxd_Sprite	size	-	-	80	descriptor
+ptxd_Trail	size	-	-	136	descriptor
+ptxu_Acceleration	size	-	-	160	descriptor
+ptxu_Age	size	-	-	16	descriptor
+ptxu_AnimateTexture	size	-	-	120	descriptor
+ptxu_Attractor	size	-	-	72	descriptor
+ptxu_CameraEvolution	size	-	-	96	descriptor
+ptxu_CloudVolume	size	-	-	808	descriptor
+ptxu_Collision	size	-	-	200	descriptor
+ptxu_Colour	size	-	-	480	descriptor
+ptxu_Dampening	size	-	-	144	descriptor
+ptxu_Decal	size	-	-	168	descriptor
+ptxu_FogVolume	size	-	-	480	descriptor
+ptxu_GameObject	size	-	-	96	descriptor
+ptxu_Light	size	-	-	624	descriptor
+ptxu_Liquid	size	-	-	56	descriptor
+ptxu_MatrixWeight	size	-	-	104	descriptor
+ptxu_ModifierCull	size	-	-	24	descriptor
+ptxu_ModifierForce	size	-	-	24	descriptor
+ptxu_ModifierRestrict	size	-	-	24	descriptor
+ptxu_ModifierTint	size	-	-	48	descriptor
+ptxu_Noise	size	-	-	104	descriptor
+ptxu_River	size	-	-	24	descriptor
+ptxu_Rotation	size	-	-	288	descriptor
+ptxu_Size	size	-	-	280	descriptor
+ptxu_UvDistortion	size	-	-	192	descriptor
+ptxu_Velocity	size	-	-	104	descriptor
+ptxu_Wind	size	-	-	96	descriptor
+ptxu_ZCull	size	-	-	160	descriptor

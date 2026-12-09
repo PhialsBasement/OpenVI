@@ -1,0 +1,6 @@
+__pycache__/
+/build/
+# keys and configs recovered from a game executable stay local
+*.cfg
+pkg_*.bin
+keybank*/

@@ -1,0 +1,746 @@
+script_file	name_hash	name	source
+0x1000000	0xad760abe	dirtracerfinaleintro	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x1003000	0x477258f8	dirtracerjoboffer	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x1006000	0x3dbf3026	dirtracermallrobbery	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x101000	0xa06a51d6	airportheistcateringtruck	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x101c000	0x82951d29	dirtracermallrobberyintro	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x101e000	0x21ce9ff5	dirtracerprepjob	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x1023000	0x6bf9fb5b	-	unnamed
+0x1037000	0xe0fa7f78	-	unnamed
+0x104e000	0x95a73deb	-	unnamed
+0x105d000	0x530a87aa	discoverables	proven (archive index Murmur3 matches); dictionary
+0x1099000	0xaa9685bb	dogthief	proven (archive index Murmur3 matches); combo (verify by eye)
+0x10a9000	0x2af71dd2	drivebyai	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x10b000	0x47e81803	airportheistcateringtruckintro	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed: "mediocrewasher" matched only the joaat, archive index Murmur3 disagrees (2026-12-09); was: combo (verify by eye); out of alphabetical order (sorts outside aftermathintroairboat .. airportheistfinale): likely a chance match (2026-12-09)
+0x10b1000	0xefa57afc	drivebyplayer	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x10bc000	0x5cc8bb14	drivethrumeltdown	proven (archive index Murmur3 matches); combo (verify by eye)
+0x10cb000	0x77f08dca	dronerace	proven (archive index Murmur3 matches); dictionary
+0x10d000	0x41a9f97b	airportheistdatahack	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x10d1000	0xd934e3ec	droneracinghub	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x10d7000	0xcfd74593	-	unnamed
+0x10db000	0xd191f120	drugplaneaftermath	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x10de000	0xa29b7e66	drunkthiefbeergrab	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x10ef000	0xca62933d	-	unnamed
+0x10ff000	0x5a4d41dc	-	unnamed: "hubcontaineratm" matched only the joaat, archive index Murmur3 disagrees (2026-12-09); was: combo (verify by eye); out of alphabetical order (sorts outside dronerace .. ecogroupfinaleintro): likely a chance match (2026-12-09)
+0x1112000	0xb4d0c0e0	-	unnamed
+0x1127000	0x448db034	duitractor	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed: "inappropriategirl" matched only the joaat, archive index Murmur3 disagrees (2026-12-09); was: combo (verify by eye); out of alphabetical order (sorts outside dronerace .. ecogroupfinaleintro): likely a chance match (2026-12-09)
+0x1159000	0x3a4319f1	dumpsterped	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed: "delibusinessbay" matched only the joaat, archive index Murmur3 disagrees (2026-12-09); was: combo (verify by eye); out of alphabetical order (sorts outside dronerace .. ecogroupfinaleintro): likely a chance match (2026-12-09)
+0x1164000	0x7d7cd65e	ecogroupaquarium	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x1179000	0x74d0be71	ecogroupaquariumintro	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x117c000	0x6785fd93	ecogroupaquariumprotest	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x1180000	0x378ac7bf	ecogroupaquariumprotestintro	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x1183000	0xa65f57a9	ecogroupfinale	proven (archive index Murmur3 matches); combo (verify by eye)
+0x119b000	0x65f482f2	ecogroupfinaleintro	proven (archive index Murmur3 matches); crack 2026-12-09, verify by eye: sorts between dronerace and farmhouseemergencyreturn (5.1% of the alphabet)
+0x119d000	0x80b5a349	ecogroupfracking	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x11ac000	0x2b07fb6c	ecogroupfrackingintro	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x11ae000	0x0045711d	ecogroupmonkeylab	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x11be000	0xe28d7f79	ecogroupmonkeylabintro	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x11c1000	0x03fd29b7	ecogroupmonkeylabprotest	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x11c5000	0xc02e9873	ecogroupmonkeylabprotestintro	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x11c8000	0x4b140b7a	emeraldspringshut	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x11ca000	0x6aa9bfb8	emergencylanding	proven (archive index Murmur3 matches); combo (verify by eye)
+0x11cd000	0x78efa8ec	emergencylandingcrashsite	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x11d8000	0x4c3755af	emergencylandingkolt	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed: "cowardicesincere" matched only the joaat, archive index Murmur3 disagrees (2026-12-09); was: combo (verify by eye); out of alphabetical order (sorts outside ecogroupfinaleintro .. farmhouseemergencyreturn): likely a chance match (2026-12-09)
+0x11db000	0x9f9e2624	emergencylandingkoltcrashsite	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x11e5000	0xabe30df4	emergencyvehicledruglab	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed: "ociogoggles" matched only the joaat, archive index Murmur3 disagrees (2026-12-09); was: combo (verify by eye); out of alphabetical order (sorts outside ecogroupfinaleintro .. farmhouseemergencyreturn): likely a chance match (2026-12-09)
+0x11f3000	0x6f90ae82	emergentgunowner	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x11f7000	0xfa5110c5	emergentmeleeexpert	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x1200000	0x48313b4a	emergentmeleeexpertsparring	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x1208000	0xd232246d	emergentmobilityscooterrace	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x1231000	0x9513bb24	emergentrobbery	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x1240000	0xf33e13f9	emergentslapoff	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x1249000	0x100e8832	emergentsnipertarget	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x124e000	0xab5ca883	escapetime	proven (archive index Murmur3 matches); combo (verify by eye)
+0x1262000	0x0784d728	farmhouseemergency	proven (archive index Murmur3 matches); combo (verify by eye)
+0x1295000	0xa262cf5d	farmhouseemergencyreturn	proven (archive index Murmur3 matches); crack 2026-12-09, verify by eye: sorts between ecogroupfinaleintro and freewaychallenge (5.7% of the alphabet)
+0x1297000	0xa4f96955	farmmonstermanchemicalwarehouse	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed: "genespurple" matched only the joaat, archive index Murmur3 disagrees (2026-12-09); was: combo (verify by eye); out of alphabetical order (sorts outside farmhouseemergencyreturn .. freewaychallenge): likely a chance match (2026-12-09)
+0x12b8000	0xbec8f987	farmmonstermancropdusting	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x12c000	0xdb3e2199	airportheistdatahackintro	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x12d0000	0xe37e6c8f	farmmonstermanmonstertransform	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x12e000	0x16966c32	airportheistdrone	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x12f0000	0xf43c5b2e	farmmonstermanwarehousefinale	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed: "zuchworkssuicidal" matched only the joaat, archive index Murmur3 disagrees (2026-12-09); was: combo (verify by eye); out of alphabetical order (sorts outside farmhouseemergencyreturn .. freewaychallenge): likely a chance match (2026-12-09)
+0x12f8000	0xe0a21f1f	feralpethouse	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x12fc000	0xd8ead8ed	fightchallenge	proven (archive index Murmur3 matches); combo (verify by eye)
+0x1309000	0x985e94e6	finalchapterwindowtoss	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x1312000	0x6b93258a	finalecontinue	proven (archive index Murmur3 matches); combo (verify by eye)
+0x1314000	0x9e3660fc	finalecredits	proven (archive index Murmur3 matches); combo (verify by eye)
+0x1316000	0x1bd90394	flashrobbery	proven (archive index Murmur3 matches); combo (verify by eye)
+0x1320000	0xa71fd372	foundabandonedvan	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x1323000	0x315f9c5f	freeroamrobbery	proven (archive index Murmur3 matches); combo (verify by eye)
+0x1328000	0xe27526d0	freewaychallenge	proven (archive index Murmur3 matches); dictionary
+0x133f000	0x2687e54e	freewaychase	proven (archive index Murmur3 matches); combo (verify by eye)
+0x1342000	0x91aeeebb	freewayprotests	proven (archive index Murmur3 matches); combo (verify by eye)
+0x1363000	0x302f01c5	friendchat	proven (archive index Murmur3 matches); combo (verify by eye)
+0x136e000	0x9a215b09	frienddrinkbar	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x1379000	0x61d8ece9	frontcigarimport	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x137f000	0xe0ac4c29	frontcriminalbarbershopweed	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x138e000	0xc51852ed	frontcriminalelderlypharmaceuticals	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x138f000	0x02ff4ae9	frontexoticanimals	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x139d000	0x1dfa8e0e	frontfinalchapterbar	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x13a6000	0x7c52e132	frontgasstationmeth	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x13b1000	0x8d415898	frontsan4sanrareshoes	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x13c0000	0x17ca1d94	gamemodes	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x142000	0xf93f51ff	airportheistdroneintro	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x144000	0x974213cc	airportheistfinale	proven (archive index Murmur3 matches); dictionary
+0x151c000	0x0e8e47d1	-	unnamed
+0x16f2000	0x394f3921	gangcarfollow	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x16fe000	0xbd8809a2	gangescape	proven (archive index Murmur3 matches); dictionary
+0x1724000	0xc9bd000b	gangexecution	proven (archive index Murmur3 matches); combo (verify by eye)
+0x1743000	0xf0e8fc3e	ganginitiation	proven (archive index Murmur3 matches); combo (verify by eye)
+0x1753000	0xae520239	gangsterholdoutcoffeestore	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x175f000	0xad32f71b	gangsterholdoutrant	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x176a000	0x238addf2	gangsterholdoutrecruited	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x1770000	0x4688e4a2	gasfillup	proven (archive index Murmur3 matches); crack 2026-12-09, verify by eye: sorts between gangescape and gunnut (2.7% of the alphabet)
+0x1785000	0xde580022	gasfillupconfrontation	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed: "motherfuckinghind" matched only the joaat, archive index Murmur3 disagrees (2026-12-09); was: combo (verify by eye); out of alphabetical order (sorts outside gasfillup .. gunnut): likely a chance match (2026-12-09)
+0x1795000	0xb414c0c7	genericprojectcarcomplete	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x1797000	0x9534292a	getganado	proven (archive index Murmur3 matches); combo (verify by eye)
+0x179e000	0x417e172d	gettattoo	proven (archive index Murmur3 matches); combo (verify by eye)
+0x179f000	0xbfbd2d0c	gtapgarage	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x17a1000	0x77edab43	gunnut	proven (archive index Murmur3 matches); crack 2026-12-09, verify by eye: sorts between gasfillup and gunshoptutorial (2.7% of the alphabet)
+0x17a9000	0xfd01a51a	gunshoptutorial	proven (archive index Murmur3 matches); crack 2026-12-09, strong: sorts between gunnut and gym (0.5% of the alphabet)
+0x17b1000	0x047430ea	gym	proven (archive index Murmur3 matches); crack 2026-12-09, strong: sorts between gunshoptutorial and hauntedwarehousereturn (1.0% of the alphabet)
+0x17b2000	0xc777c03a	hammerladybalconyconfront	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x17bf000	0x3549b50e	hammerladyhammerthreat	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x17cc000	0x20bfd20f	hammerladyvehicleattack	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x17d9000	0x9794376e	hangoutpartnercollectfromwork	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x17e1000	0x7a1df6cc	hangoutpartnerdrivetowork	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x17f0000	0x0ff67b9b	hangoutpartnerfreeroamintro	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x17f000	0xaa23f140	airportheistfinaleintro	proven (archive index Murmur3 matches); crack 2026-12-09, strong: sorts between airportheistfinale and airportheisttailbodybuilders (0.0% of the alphabet)
+0x1800000	0x50ecfb6f	hangoutpartnerhotelpoolside	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x1812000	0xb31cd723	hangoutpartnerkeyscookout	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x1828000	0xd3266895	hangoutpartnerkeyscookoutintro	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x1829000	0xd7638991	hangoutpartnertattoo	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed: "altrealmedium" matched only the joaat, archive index Murmur3 disagrees (2026-12-09); was: combo (verify by eye); out of alphabetical order (sorts outside gym .. hauntedwarehousereturn): likely a chance match (2026-12-09)
+0x1830000	0xcdc14107	hauntedfreeway	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed: "moddirtbikebbq" matched only the joaat, archive index Murmur3 disagrees (2026-12-09); was: combo (verify by eye); out of alphabetical order (sorts outside gym .. hauntedwarehousereturn): likely a chance match (2026-12-09)
+0x183000	0x733cdc85	airportheistgangintegration	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed: "remindingoccasion" matched only the joaat, archive index Murmur3 disagrees (2026-12-09); was: combo (verify by eye); out of alphabetical order (sorts outside airportheistfinaleintro .. airportheisttailbodybuilders): likely a chance match (2026-12-09)
+0x183e000	0xb72410b4	hauntedfreewaybackseathaunting	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x1843000	0x7f6f5cf3	hauntedfreewaycarfire	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x184c000	0x1a152111	hauntedfreewaytrunkhaunting	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x1851000	0x66f9b315	hauntedwarehouse	proven (archive index Murmur3 matches); combo (verify by eye)
+0x186f000	0x8bc9bb11	hauntedwarehousereturn	proven (archive index Murmur3 matches); crack 2026-12-09, verify by eye: sorts between gym and introairboatintro (5.9% of the alphabet)
+0x1872000	0xb6cb0ceb	headerdata	proven (archive index Murmur3 matches); crack 2026-12-09, dictionary words: sorts between hauntedwarehousereturn and introairboatintro
+0x194000	0xae3d1bd5	airportheistgangintegrationintro	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x1959000	0xe42c3b22	-	unnamed: "copbailfestive" matched only the joaat, archive index Murmur3 disagrees (2026-12-09); was: combo (verify by eye); out of alphabetical order (sorts outside hauntedwarehousereturn .. introairboatintro): likely a chance match (2026-12-09)
+0x196000	0x09c642ee	airportheistrecruit	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x1979000	0x1c4c4e4d	highcashier	proven (archive index Murmur3 matches); combo (verify by eye)
+0x1981000	0xfa5c5ac6	hightechfishing	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x1995000	0xba93c454	highwayheistaccident	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x19a5000	0xad7c5f4a	hollowearthconvention	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed: "suninsmoon" matched only the joaat, archive index Murmur3 disagrees (2026-12-09); was: combo (verify by eye); out of alphabetical order (sorts outside hauntedwarehousereturn .. introairboatintro): likely a chance match (2026-12-09)
+0x19a9000	0x9e9e6f79	hollowearthersinkhole	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x19b5000	0x13e1be35	hollowearthersinkholeaftermath	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x19b8000	0x1a704378	hopoutambush	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x19c6000	0x41882cb2	-	unnamed
+0x19cf000	0x6981a5d5	-	unnamed
+0x19db000	0xc6fbd0c7	hotelplayboyflirting	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x19e7000	0xb657c843	hotelplayboyintro	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x19f3000	0x29dc72c9	hotelplayboylonely	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x19fd000	0xcab30d04	hotelplayboypenthouseparty	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x1a08000	0x0e47dd80	hotelplayboysleeping	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x1a0f000	0x584fb364	hotelrager	proven (archive index Murmur3 matches); combo (verify by eye)
+0x1a17000	0x03dba55b	hotelwidowelevator	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x1a1c000	0x735a10c5	hotelwidowgym	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x1a21000	0xf30fe93c	hotelwidowintro	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x1a2a000	0xc0a2c8f9	hotelwidowpoolside	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x1a30000	0x893a3797	hotelwidowspatreatment	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x1a34000	0xe4553628	huntercontact	proven (archive index Murmur3 matches); combo (verify by eye)
+0x1a3d000	0x8d822471	huntingaccident	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed: "promoslimstage" matched only the joaat, archive index Murmur3 disagrees (2026-12-09); was: combo (verify by eye); out of alphabetical order (sorts outside hauntedwarehousereturn .. introairboatintro): likely a chance match (2026-12-09)
+0x1a55000	0xef4199f8	huntingcharactertutorialmission	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x1a5f000	0xa4da4d5b	huntingcharacterxlanimal	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x1a64000	0xab797626	-	unnamed
+0x1a78000	0xaee4bea1	iguanaladydrinking	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x1a7f000	0xe991e78d	introairboat	proven (archive index Murmur3 matches); combo (verify by eye)
+0x1aa000	0xdbc26220	airportheistrecruitintro	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x1aa7000	0x5c863dd6	introairboatintro	proven (archive index Murmur3 matches); crack 2026-12-09, verify by eye: sorts between hauntedwarehousereturn and introbankaccountintro (5.5% of the alphabet)
+0x1aa9000	0x6af44ae3	introbankaccount	proven (archive index Murmur3 matches); combo (verify by eye)
+0x1ab0000	0x119ff0b3	introbankaccountintro	proven (archive index Murmur3 matches); crack 2026-12-09, strong: sorts between introairboatintro and introprisonintro (0.0% of the alphabet)
+0x1ab5000	0x72e73a29	introboatchase	proven (archive index Murmur3 matches); combo (verify by eye)
+0x1ac000	0x274a038c	airportheistscope	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x1ae5000	0xf024c932	introcredits	proven (archive index Murmur3 matches); combo (verify by eye)
+0x1ae7000	0x90670b40	introganadobreakdown	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x1aea000	0xd8fde5e2	introplaneshepherd	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x1b0e000	0x92c63a7a	introplaneshepherdintro	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x1b11000	0x541853b2	introprison	proven (archive index Murmur3 matches); combo, contradicted by gameplay: holds the Rescued Princess (iguana side task) event
+0x1b55000	0x9ac779a5	introprisonintro	proven (archive index Murmur3 matches); crack 2026-12-09, verify by eye: sorts between introbankaccountintro and keysbossneighborrent (6.2% of the alphabet)
+0x1b56000	0xb5ddd565	introprologue	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed: "specializebih" matched only the joaat, archive index Murmur3 disagrees (2026-12-09); was: combo (verify by eye); out of alphabetical order (sorts outside introprisonintro .. keysbossneighborrent): likely a chance match (2026-12-09)
+0x1b79000	0x4d27c0b1	keysbosscarcollateral	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x1b89000	0x96ac78cc	keysbosscarcollateralintro	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed: "raisessouped" matched only the joaat, archive index Murmur3 disagrees (2026-12-09); was: combo (verify by eye); out of alphabetical order (sorts outside introprisonintro .. keysbossneighborrent): likely a chance match (2026-12-09)
+0x1b8c000	0x78bc8dd8	keysbosscleanup	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x1ba3000	0x3ba91467	keysbosscleanupintro	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x1ba7000	0xea6a7c88	keysbosscollectganado	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x1baa000	0x232799fc	keysbossneighborrent	proven (archive index Murmur3 matches); dictionary
+0x1bb5000	0xdf844fc3	keysbossneighborrentaftermath	proven (archive index Murmur3 matches); crack 2026-12-09, strong: sorts between keysbossneighborrent and keysbossneighborrentintro (0.0% of the alphabet)
+0x1bbd000	0xdb774d77	keysbossneighborrentintro	proven (archive index Murmur3 matches); crack 2026-12-09, strong: sorts between keysbossneighborrentaftermath and keysbossplanedinnerdate (0.0% of the alphabet)
+0x1bc1000	0x15aa1361	keysbossplanedinnerdate	proven (archive index Murmur3 matches); dictionary
+0x1be1000	0x16cf2774	keysbossplanedinnerdateaftermath	proven (archive index Murmur3 matches); crack 2026-12-09, strong: sorts between keysbossplanedinnerdate and keysbossplanedinnerdateintro (0.0% of the alphabet)
+0x1be3000	0xbe183e1c	keysbossplanedinnerdateintro	proven (archive index Murmur3 matches); crack 2026-12-09, verify by eye: sorts between keysbossplanedinnerdateaftermath and minigolf (7.9% of the alphabet)
+0x1be7000	0xb4a14a2f	keysbossradarstation	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x1bf000	0x8d7af5f1	airportheistscopeintro	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x1c05000	0x61ed47db	keysbossradarstationintro	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x1c08000	0x3062d9f2	keysbosssalvagedrugs	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x1c0b000	0xe0deb6bb	keysbosssalvagedrugsaftermath	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x1c0e000	0xc287757f	keysbossshoprent	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x1c1000	0x3e3771a3	airportheisttailbodybuilders	proven (archive index Murmur3 matches); dictionary
+0x1c20000	0x57d93009	keysbossshoprentintro	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x1c25000	0x27d41d9c	-	unnamed
+0x1c27000	0xb1f4e430	keysgroceries	proven (archive index Murmur3 matches); combo (verify by eye)
+0x1c2c000	0xcd3c3c04	keysmodshoptutorial	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x1c36000	0xcb3a3310	killerkarenconfrontation	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x1c39000	0x105e04ff	-	unnamed
+0x1c3c000	0x88766808	leaflinkscountryclub	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x1c4a000	0x7f62b89e	lifeguardtower	proven (archive index Murmur3 matches); combo (verify by eye)
+0x1c85000	0xf4c4db20	loggingsitedrugtrip	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x1c8a000	0x557d0eb1	luciasmomhouseflip	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x1c9d000	0x54bcd37d	luciasmomhouseflipintro	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x1ca1000	0xfedf9406	luciasmomm7	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x1cb7000	0x2e0fcef1	luciasmomm7intro	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x1cba000	0xa84e304a	-	unnamed
+0x1cc4000	0x9d86d5eb	mechaniccontact	proven (archive index Murmur3 matches); combo (verify by eye)
+0x1cd2000	0xa6ba36fb	mechanicintro	proven (archive index Murmur3 matches); combo (verify by eye)
+0x1cdd000	0x3b13d5cd	meditationminigame	proven (archive index Murmur3 matches); combo (verify by eye)
+0x1cec000	0x24f907e1	mermanonthebeach	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x1cf3000	0x31e7ec5f	MiniGolf	proven (archive index Murmur3 matches); dictionary
+0x1cf7000	0x558d2660	missingtouristsambientvictims	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x1d07000	0xb48ac667	missingtouristsconclusion	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x1d32000	0x68f2e830	missingtouriststrophyroom	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x1d43000	0xab4596f9	mistakenvalet	proven (archive index Murmur3 matches); combo (verify by eye)
+0x1d51000	0x83d9cba3	mistakenvaletreturnvisit	proven (archive index Murmur3 matches); crack 2026-12-09, strong: sorts between minigolf and moneyescort (0.8% of the alphabet)
+0x1d5e000	0xca7a0f25	mistermangroveeffigypollen	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x1d60000	0x6f3c5fc1	mistermangroveeffigysearch	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x1d68000	0x05dfeea1	mistermangrovehelicopterhunt	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x1d84000	0xfb6941c8	mistermangrovemeetperson	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x1d9e000	0x9d7c5bdf	mkultradrugtrip	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x1da9000	0xdec2142d	mlmdelivery1intro	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x1dab000	0x0253ca49	mlmdelivery2intro	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x1dad000	0x9342e97e	mlmdelivery3intro	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x1daf000	0xbf6596c1	mlminitiationintro	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed: "containslil" matched only the joaat, archive index Murmur3 disagrees (2026-12-09); was: combo (verify by eye); out of alphabetical order (sorts outside mistakenvaletreturnvisit .. moneyescort): likely a chance match (2026-12-09)
+0x1db1000	0x3e97a4cd	mlmleaderjob2intro	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x1db3000	0x50df4adc	mlmwarehouseintro	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x1db5000	0x2e193303	moneycardealership	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x1dc9000	0x5d085737	moneycardealershipintro	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x1dce000	0xc734c960	moneyescort	proven (archive index Murmur3 matches); dictionary
+0x1e19000	0x4b94e801	moneyescortintro	proven (archive index Murmur3 matches); crack 2026-12-09, strong: sorts between moneyescort and moneyhotelmeet (0.0% of the alphabet)
+0x1e1d000	0x3cbe07f9	moneyhotelmeet	proven (archive index Murmur3 matches); crack 2026-12-09, strong: sorts between moneyescortintro and moneyhotelmeetintro (0.0% of the alphabet)
+0x1e2f000	0xd3a0b3ce	moneyhotelmeetintro	proven (archive index Murmur3 matches); crack 2026-12-09, strong: sorts between moneyhotelmeet and moneykidnapintro (0.0% of the alphabet)
+0x1e31000	0x50d5cf7b	moneykidnap	proven (archive index Murmur3 matches); combo (verify by eye)
+0x1e4000	0xd9585ada	airportheisttailbodybuildersintro	proven (archive index Murmur3 matches); crack 2026-12-09, strong: sorts between airportheisttailbodybuilders and antiqueintrointro (0.7% of the alphabet)
+0x1e66000	0xdca50e8e	moneykidnapintro	proven (archive index Murmur3 matches); dictionary
+0x1e69000	0xcf4876ea	moneypartyhard	proven (archive index Murmur3 matches); dictionary
+0x1e8000	0x931fa321	airportheisttrainingmontage	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x1e97000	0x45fcdc3a	moneypartyhardintro	proven (archive index Murmur3 matches); crack 2026-12-09, strong: sorts between moneypartyhard and motelcheckintro (0.0% of the alphabet)
+0x1e9b000	0x054f6c98	motelambulance	proven (archive index Murmur3 matches); combo (verify by eye)
+0x1eae000	0x2c5ce21c	motelambulancebarnaftermath	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x1eb2000	0x0c55e763	motelambulanceintro	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed: "cartelslimitations" matched only the joaat, archive index Murmur3 disagrees (2026-12-09); was: combo (verify by eye); out of alphabetical order (sorts outside moneypartyhardintro .. motelcheckintro): likely a chance match (2026-12-09)
+0x1eb6000	0x0bb76a92	motelcheck	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed: "neganythief" matched only the joaat, archive index Murmur3 disagrees (2026-12-09); was: combo (verify by eye); out of alphabetical order (sorts outside moneypartyhardintro .. motelcheckintro): likely a chance match (2026-12-09)
+0x1eb8000	0xa2562f78	motelcheckintro	proven (archive index Murmur3 matches); crack 2026-12-09, strong: sorts between moneypartyhardintro and motelmudclubintro (0.0% of the alphabet)
+0x1eb9000	0x6a5db9c6	motelcreepinteractions	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x1ebf000	0x2e100a58	motelcreepinteractionsanimal	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x1ec4000	0x103f8375	motelcreepinteractionstrash	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x1ec9000	0x010a7b89	moteldancerphonecall	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x1ecd000	0xb398ca7a	moteldrink	proven (archive index Murmur3 matches); combo (verify by eye)
+0x1ecf000	0x3401d520	moteldrivetotown	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x1ef7000	0xf8e0ba29	moteldrivetotownintro	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x1ef9000	0x704bf457	moteldrugsdrop	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x1efe000	0x12a06bc0	motelgetpainkillers	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x1f17000	0x55a12034	motelgetpainkillersintro	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x1f19000	0x9c752a65	moteljanitorclearingroom	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed: "unevenycp" matched only the joaat, archive index Murmur3 disagrees (2026-12-09); was: combo (verify by eye); out of alphabetical order (sorts outside motelcheckintro .. motelmudclubintro): likely a chance match (2026-12-09)
+0x1f22000	0xad50a293	motelmanagercomplaint	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x1f27000	0xdf07eb65	motelmanagercops	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x1f2a000	0xa3d17f22	motelmanagerdeliverrent	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x1f30000	0x4f929213	motelmanagerphonecall	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x1f39000	0x9a376125	motelmontage	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed: "lovebirdsaround" matched only the joaat, archive index Murmur3 disagrees (2026-12-09); was: combo (verify by eye); out of alphabetical order (sorts outside motelcheckintro .. motelmudclubintro): likely a chance match (2026-12-09)
+0x1f52000	0xb8987e7b	motelmontageintro	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x1f54000	0x8b52c44c	motelmudclub	proven (archive index Murmur3 matches); combo (verify by eye)
+0x1f65000	0xe6bb7527	motelmudclubintro	proven (archive index Murmur3 matches); crack 2026-12-09, strong: sorts between motelcheckintro and native (1.8% of the alphabet)
+0x1f67000	0x6b4c1101	motelrecoverrent	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x1f68000	0x4dfbab10	motelsalton	proven (archive index Murmur3 matches); combo (verify by eye)
+0x1f6c000	0xd8647210	motelshoppinglist	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed: "shotvicpiss" matched only the joaat, archive index Murmur3 disagrees (2026-12-09); was: combo (verify by eye); out of alphabetical order (sorts outside motelmudclubintro .. native): likely a chance match (2026-12-09)
+0x1f74000	0x1430e2ef	motelspeaktomanager	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x1f7a000	0xcfbacd79	motelstealcontracts	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x1fac000	0xcce0bb42	motelstealcontractsintro	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x1fb0000	0xbf574115	moteltasks	proven (archive index Murmur3 matches); combo (verify by eye)
+0x1fb1000	0x2ac6bea2	motelwakeup	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x1fb5000	0xe94f3148	muggingmobilityscooter	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x1fc0000	0xf387589a	muggingplayerdrunkthief	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x1fd2000	0xebc937a3	multilevelmarketingdelivery1	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x1fdd000	0xd86390d8	multilevelmarketingdelivery2	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x1fe7000	0xc61e6c4e	multilevelmarketingdelivery3	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x1ff2000	0x73a92201	multilevelmarketinginitiation	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x2001000	0xbd0a8d9b	multilevelmarketingleaderjob2	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x2006000	0x9e0594ca	multilevelmarketingwarehouse	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x2014000	0xbf544a02	murderisland	proven (archive index Murmur3 matches); combo (verify by eye)
+0x2025000	0x3f1ad693	murderislandtranq	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x2028000	0x781a4398	nakedjohn	proven (archive index Murmur3 matches); combo (verify by eye)
+0x204000	0x9a7e492e	airportheisttrainingmontageintro	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x2049000	0x48391b87	native	proven (archive index Murmur3 matches); crack 2026-12-09, verify by eye: sorts between motelmudclubintro and photomode (10.1% of the alphabet)
+0x207000	0xd565c1bf	alleyambush	proven (archive index Murmur3 matches); combo (verify by eye)
+0x218000	0xedb403df	ambientgolf	proven (archive index Murmur3 matches); combo (verify by eye)
+0x219000	0xeb70469c	-	unnamed
+0x21be000	0xdea69078	nervousclerk	proven (archive index Murmur3 matches); combo (verify by eye)
+0x21c7000	0x71bd9cf7	nieauthored	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x21fb000	0xb6093ff6	nieemergent	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x21fe000	0x2daa3de8	nighttimeunloading	proven (archive index Murmur3 matches); combo (verify by eye)
+0x2208000	0x8588f643	nodrunkpassengers	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x221e000	0x7567d7fc	-	unnamed
+0x2222000	0x7d5e4def	oldfriendclothes	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x2230000	0xd72b258a	overpassidiots	proven (archive index Murmur3 matches); combo (verify by eye)
+0x2241000	0xcaf5431c	pantherchaseworkout	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x224c000	0x5f0a84c8	partnerchingon	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x224e000	0x66ed5774	partnerconversationvignette	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x226c000	0xa9a3a295	partnergift	proven (archive index Murmur3 matches); combo (verify by eye)
+0x2270000	0xba6a14dc	partnerjewelry	proven (archive index Murmur3 matches); combo (verify by eye)
+0x2274000	0xaceeb758	partnerstockyard	proven (archive index Murmur3 matches); combo (verify by eye)
+0x2277000	0x3e63f19a	partnerzoo	proven (archive index Murmur3 matches); combo (verify by eye)
+0x227b000	0x536326ca	passedouthungover	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed: "recoverabledealin" matched only the joaat, archive index Murmur3 disagrees (2026-12-09); was: combo (verify by eye); out of alphabetical order (sorts outside native .. photomode): likely a chance match (2026-12-09)
+0x22965e0	0xe1b6886f	PhotoMode	proven (archive index Murmur3 matches); dictionary
+0x2297000	0x9ca8f4b6	pianist	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x22a0000	0x981c2eb3	pilotcar	proven (archive index Murmur3 matches); combo (verify by eye)
+0x22a2000	0x4b79e4dd	pilotrecoverstash	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x22a4000	0x6d4c9187	planesmuggling	proven (archive index Murmur3 matches); combo (verify by eye)
+0x22b9000	0x6b668875	planesmugglingdoublecross	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x22cc000	0x82159daf	playervehiclecarjacking	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x22db000	0x8833c1bc	policechopperhunt	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x231e000	0xda956bab	pool	proven (archive index Murmur3 matches); crack 2026-12-09, strong: sorts between photomode and psychic (1.6% of the alphabet)
+0x231f000	0x6d980871	preorderbonuscar	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x2321000	0xdaa797d0	prisonacquaintance	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x2348000	0x63885bef	prisontunnel	proven (archive index Murmur3 matches); combo (verify by eye)
+0x234b000	0xf7cccaaa	prologueaftermath	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed: "parrecordhug" matched only the joaat, archive index Murmur3 disagrees (2026-12-09); was: combo (verify by eye); out of alphabetical order (sorts outside pool .. psychic): likely a chance match (2026-12-09)
+0x234d000	0xdac40147	psychic	proven (archive index Murmur3 matches); crack 2026-12-09, verify by eye: sorts between pool and realestate (6.0% of the alphabet)
+0x2356000	0x9433744a	quickquestionassassinated	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x235e000	0xd96442c3	quickquestioncigarettetrick	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x2365000	0x4558298e	quickquestiondressedpoorly	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x236c000	0x4ea76dd6	quickquestionflirtclub	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x2374000	0x3460d0ec	-	unnamed
+0x237f000	0xc6b163bb	quickquestionflirtgym	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x238b000	0x1eade3c7	quickquestionflirtlucia	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x2396000	0x5e107b26	quickquestiongangwarning	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x23a2000	0x9bfd44e8	-	unnamed
+0x23ad000	0xeb012729	quickquestionpartygirl	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed: "mammareinforced" matched only the joaat, archive index Murmur3 disagrees (2026-12-09); was: combo (verify by eye); out of alphabetical order (sorts outside psychic .. realestate): likely a chance match (2026-12-09)
+0x23b4000	0x08c22bde	quickquestionstreetinterview	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x23be000	0x8a6a62bf	RealEstate	proven (archive index Murmur3 matches); dictionary
+0x23c0000	0x5e799d65	recoverdroptip1	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x23c7000	0x6cc339f8	recoverdroptip2	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x23d000	0x9edaab12	-	unnamed
+0x23dc000	0x914402f9	recoverdroptip4	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x23e4000	0x4f16450d	recoverdroptipbeach	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x23ea000	0x2f44071a	Regions	proven (archive index Murmur3 matches); dictionary
+0x23ee000	0x91b50d5d	robberbankjob	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x240d000	0x834813f8	robberbankjobintro	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x2411000	0xb87825f4	robberboatchase	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x2436000	0x03a587bd	robberboatchaseintro	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x2439000	0x61184e47	robberdeathambush	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x2453000	0x498aa417	robberdeathambushaftermath	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x2455000	0x8c28c607	robberdeathambushintro	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x2456000	0x359b4f78	robbergetawaydriver	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x2480000	0xf6bb2f8b	robbergetawaydriverintro	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed: "fattestheartfelt" matched only the joaat, archive index Murmur3 disagrees (2026-12-09); was: combo (verify by eye); out of alphabetical order (sorts outside regions .. robbergetvehicle): likely a chance match (2026-12-09)
+0x2483000	0x6a131547	robbergetawaydriverprep	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x248b000	0xcda04d13	robbergetawaydriverprepintro	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x248d000	0x87478ab6	robbergetvehicle	proven (archive index Murmur3 matches); dictionary
+0x24ba000	0x61c8e646	robbergetvehicleintro	proven (archive index Murmur3 matches); crack 2026-12-09, verify by eye: sorts between robbergetvehicle and shared (2.7% of the alphabet)
+0x24bd000	0x73251590	robberkilldriver	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x24c9000	0x18ec2547	robberkilldriveraftermath	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x24cb000	0xd040b5c4	robberkilldriverintro	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x24ce000	0x5c525678	-	unnamed
+0x24d1000	0x5a02b3c4	roguedeputydrummer	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x24e5000	0x528d0f2d	roguedeputyemergent	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x24f4000	0x83742d90	roguedeputyplayerkidnapping	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x2517000	0xcf9daf55	roguedeputyplayerkidnappingintro	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x2520000	0x0417c7f5	roguedeputystreetperformer	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x2534000	0xf6a77e46	runawaycow	proven (archive index Murmur3 matches); combo (verify by eye)
+0x2545000	0x0fd9b621	safehouseflatpackfurniture	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed: "howardsigning" matched only the joaat, archive index Murmur3 disagrees (2026-12-09); was: combo (verify by eye); out of alphabetical order (sorts outside robbergetvehicleintro .. shared): likely a chance match (2026-12-09)
+0x254a000	0xe01162b1	safehousemovefurniture	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x2557000	0x778239e8	safehousemovefurnitureintro	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x255a000	0x7f9be28b	safehousetaxiflashback	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x2564000	0x79996b4f	saharadelivery	proven (archive index Murmur3 matches); combo (verify by eye)
+0x2583000	0xe435bf6c	scriptbase	proven (archive index Murmur3 matches); combo (verify by eye)
+0x25cf000	0xf826e688	-	unnamed
+0x25db000	0x02df71ff	segarage	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x25dd000	0x2ad783bd	seniorvigilante	proven (archive index Murmur3 matches); combo (verify by eye)
+0x2611000	0xf37467e0	separatedcouple	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x2640000	0x4639792d	sesportscar	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x2642000	0xf78bc0fa	sexrobots	proven (archive index Murmur3 matches); combo (verify by eye)
+0x2652000	0x08d17348	shared	proven (archive index Murmur3 matches); dictionary
+0x27000	0x1f209fef	abandonedresearchoutpost	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed: "acceptcarryclose" matched only the joaat, archive index Murmur3 disagrees (2026-12-09); was: combo (verify by eye)
+0x2a7e000	0xc3607fd5	-	unnamed
+0x2ac2000	0xff992f08	ShootingRange	proven (archive index Murmur3 matches); dictionary
+0x2acd000	0x7915dfdf	showroomcontact	proven (archive index Murmur3 matches); combo (verify by eye)
+0x2adf000	0x0adf0651	showroomferrycarsteal	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed: "maintenancelose" matched only the joaat, archive index Murmur3 disagrees (2026-12-09); was: combo (verify by eye); out of alphabetical order (sorts outside shootingrange .. smashandgrab): likely a chance match (2026-12-09)
+0x2ae9000	0x9251454a	showroomferrycarstealaftermath	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed: "talkwaffleslow" matched only the joaat, archive index Murmur3 disagrees (2026-12-09); was: combo (verify by eye); out of alphabetical order (sorts outside shootingrange .. smashandgrab): likely a chance match (2026-12-09)
+0x2aea000	0x1b0c3611	showroomferrycarstealintro	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed: "maintenanceloseintro" matched only the joaat, archive index Murmur3 disagrees (2026-12-09); was: combo (verify by eye); out of alphabetical order (sorts outside shootingrange .. smashandgrab): likely a chance match (2026-12-09)
+0x2aeb000	0x888e0335	-	unnamed
+0x2aee000	0x3b70f1e8	showroomreward	proven (archive index Murmur3 matches); combo (verify by eye)
+0x2af0000	0x4fa9b1f3	showroomtrailercardeliver	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x2b000	0x26aea22e	acthub	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed: "declinehamcode" matched only the joaat, archive index Murmur3 disagrees (2026-12-09); was: combo (verify by eye); out of alphabetical order (sorts outside  .. aftermathintroairboat): likely a chance match (2026-12-09)
+0x2b02000	0x1624c9b0	showroomtrailercardeliverintro	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x2b04000	0xc66560e7	simpleconversationvignette	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x2b0d000	0x778a1d70	skymessagebanner	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x2b11000	0x20b6c2c6	skymessagebathroom	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x2b1e000	0x94ab1724	skymessagechamber	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x2b29000	0x2d50340e	skymessagelair	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x2b2d000	0xd7fa93b8	skymessageraid	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x2b6a000	0xe15a8196	-	unnamed
+0x2b6d000	0xc4b4af16	-	unnamed
+0x2b71000	0x7a8ee38d	smashandgrab	proven (archive index Murmur3 matches); crack 2026-12-09, strong: sorts between shootingrange and story000 (1.6% of the alphabet)
+0x2b89000	0x0d200fdc	smugglerdeliverymission	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x2b9e000	0x713fd424	smugglerrecoverplane	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x2ba7000	0xb90ab549	smugglerrecoverplaneintro	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x2ba9000	0x7c7e5f5d	smugglerrivaloperation	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed: "thumbscrested" matched only the joaat, archive index Murmur3 disagrees (2026-12-09); was: combo (verify by eye); out of alphabetical order (sorts outside smashandgrab .. story000): likely a chance match (2026-12-09)
+0x2baa000	0x3e43b945	spiritmediumpreacher	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x2bbc000	0xb0aa0dac	stalkedhiker	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x2bc6000	0xe50f05da	stalledwatercraft	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x2bdc120	0x89ab1741	storepage	proven (archive index Murmur3 matches); combo (verify by eye)
+0x2bdd000	0x5b5eeffe	Story000	proven (archive index Murmur3 matches); dictionary
+0x2bf9000	0x074c5c69	storyhubs	proven (archive index Murmur3 matches); crack 2026-12-09, dictionary words: sorts between story000 and swatraid
+0x2c78000	0x88a997d7	streetracerdrugbuybust	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x2c8a000	0x93e40b39	streetracerdrugbuybustintro	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x2c8c000	0x5cbda7ae	streetracerlearntheropes	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x2c9c000	0x70f694ec	streetracerlearntheropesintro	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x2c9e000	0xed912b03	streetracermeet	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x2ca7000	0x2ae53d60	stuckvehicle	proven (archive index Murmur3 matches); combo (verify by eye)
+0x2cbe000	0x822fd795	stuntinfluencer	proven (archive index Murmur3 matches); combo (verify by eye)
+0x2cd4000	0x3c80c1e9	-	unnamed
+0x2cde000	0xceec95bd	-	unnamed
+0x2cdf000	0xd5eff4b9	-	unnamed
+0x2ce4000	0xb49c5821	-	unnamed
+0x2ce5000	0x1e8470fe	stuntpromoterlaunchparty	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x2cfb000	0xa8d81ada	stuntpromoterlaunchpartyintro	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed: "introclerkrepeat" matched only the joaat, archive index Murmur3 disagrees (2026-12-09); was: combo (verify by eye); out of alphabetical order (sorts outside story000 .. swatraid): likely a chance match (2026-12-09)
+0x2cff000	0x2250628a	stuntpromoterpitch	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed: "approachinputgroupcurrency" matched only the joaat, archive index Murmur3 disagrees (2026-12-09); was: combo (verify by eye); out of alphabetical order (sorts outside story000 .. swatraid): likely a chance match (2026-12-09)
+0x2d07000	0xd59b6512	stuntpromoterpitchintro	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x2d0a000	0x346f5581	stuntpromoterplane	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x2d16000	0x8ad062fc	stuntpromoterplaneintro	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x2d18000	0x0fa08ab5	stuntpromoterstadiumjump	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x2d2b000	0x3e1bb587	stuntpromoterstadiumjumpintro	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x2d2d000	0xe379e0d9	stuntpromotertrials	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x2d37000	0xd32a80a5	stuntpromotertrialsintro	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed: "disknifemaintenance" matched only the joaat, archive index Murmur3 disagrees (2026-12-09); was: combo (verify by eye); out of alphabetical order (sorts outside story000 .. swatraid): likely a chance match (2026-12-09)
+0x2d39000	0x43d21990	stuntpromotervehiclestunt01	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x2d3d000	0x96db713f	-	unnamed
+0x2d42000	0x9eb1db98	survivalcompoundretestdefenses	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x2d5b000	0xbff74fef	survivalcompoundtrap	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x2d6c000	0x774bf99e	-	unnamed
+0x2d7a000	0x35814913	swampwitchpreacher	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x2d88000	0xe4122b41	swatraid	proven (archive index Murmur3 matches); dictionary
+0x2d9d000	0x80b1dd74	swatraidgarage	proven (archive index Murmur3 matches); crack 2026-12-09, strong: sorts between swatraid and syntheticslab (0.3% of the alphabet)
+0x2db0000	0x154e4d04	switchopportunityabandonedhotel	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x2db4000	0x5abf2dc4	switchopportunitybaysidegym	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x2db8000	0x64bfbb28	switchopportunitytattoo	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed: "bossnoticetext" matched only the joaat, archive index Murmur3 disagrees (2026-12-09); was: combo (verify by eye); out of alphabetical order (sorts outside swatraidgarage .. syntheticslab): likely a chance match (2026-12-09)
+0x2dbb000	0xfe9e9cd7	switchscenes	proven (archive index Murmur3 matches); combo (verify by eye)
+0x2de5000	0x2fc90815	syntheticslab	proven (archive index Murmur3 matches); dictionary
+0x2e1c000	0x7c24f811	targetpracticefriendlyfire	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x2e33000	0xf47a3fa5	targetpracticerednecks	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x2e56000	0x39a5590d	tenebraeluxaftermath	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x2e59000	0x8f5ef958	tiedupinbed	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x2e65000	0x666760c3	tipfriendlostpackage	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x2e67000	0xac68011a	tipstealdrugsbalserocontainer	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x2e6a000	0xfd270058	tipstealdrugsemeraldsprings	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x2e6c000	0x217ef147	tipstealdrugslittlecuba	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x2e6f000	0xb56b941d	tipstealdrugsmotel	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x2e72000	0xf0399f7a	tipstealdrugsoceanbeach	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x2e75000	0x2ecb03a7	tipstealdrugspelicanvalley	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x2e78000	0x83ed64dd	tipstealdrugsportgellhorn1	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x2e7b000	0x719ec040	tipstealdrugsportgellhorn2	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x2e7e000	0xd96bef2a	tipstealdrugssouthside	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x2e81000	0xd9d7f78e	touristphoto	proven (archive index Murmur3 matches); combo (verify by eye)
+0x2e9e000	0xfebebb22	towerinfluencer	proven (archive index Murmur3 matches); combo (verify by eye)
+0x2ea2000	0x6a2a281e	transgressorcomplete	proven (archive index Murmur3 matches); combo (verify by eye)
+0x2ea5000	0x1689ef4b	treasurehuntercharter	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x2eb6000	0x3d03f188	treasurehuntercharterintro	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed: "doughlighten" matched only the joaat, archive index Murmur3 disagrees (2026-12-09); was: combo (verify by eye); out of alphabetical order (sorts outside syntheticslab .. treasurehuntercontact): likely a chance match (2026-12-09)
+0x2eb8000	0x5424ac9d	treasurehuntercontact	proven (archive index Murmur3 matches); crack 2026-12-09, verify by eye: sorts between syntheticslab and treasurehunterplane (2.7% of the alphabet)
+0x2ebc000	0x033d1cb3	treasurehunterplane	proven (archive index Murmur3 matches); crack 2026-12-09, strong: sorts between treasurehuntercontact and treasurehunterrival (0.0% of the alphabet)
+0x2ed4000	0xe289503d	treasurehunterplaneintro	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed: "endprimarytalking" matched only the joaat, archive index Murmur3 disagrees (2026-12-09); was: combo (verify by eye); out of alphabetical order (sorts outside treasurehunterplane .. treasurehunterrival): likely a chance match (2026-12-09)
+0x2ed6000	0x1ce36626	treasurehunterrival	proven (archive index Murmur3 matches); crack 2026-12-09, verify by eye: sorts between treasurehunterplane and ufoseekerhome (2.1% of the alphabet)
+0x2ed8000	0x08f8efd2	treasurehunterrivalatsea	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x2edb000	0xd9c74cc8	treasurehunterrivalintro	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed: "clothessportsdrained" matched only the joaat, archive index Murmur3 disagrees (2026-12-09); was: combo (verify by eye); out of alphabetical order (sorts outside treasurehunterrival .. ufoseekerhome): likely a chance match (2026-12-09)
+0x2edd000	0x97b68a88	-	unnamed
+0x2eeb000	0x41671dd4	trunkopenpython	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x2ef2000	0x57e655d9	ufoabductionabandonedcar	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x2f09000	0x0ab5c84d	ufoabductionescapeufo	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x2f1e000	0x709d0cd9	ufoabductionretrievealien	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x2f38000	0x845b6eb2	ufoseeker	proven (archive index Murmur3 matches); combo (verify by eye)
+0x2f58000	0x149e05ce	ufoseekerhome	proven (archive index Murmur3 matches); crack 2026-12-09, verify by eye: sorts between treasurehunterrival and vanloadrobbery (5.1% of the alphabet)
+0x2f63000	0xb1501266	-	unnamed
+0x2f65000	0xd4bff336	vanloadrobbery	proven (archive index Murmur3 matches); dictionary
+0x2f73000	0x3919d0e6	vanloadrobberyfinalchapter	proven (archive index Murmur3 matches); crack 2026-12-09, verify by eye: sorts between vanloadrobbery and worldevents (5.6% of the alphabet)
+0x2f7c000	0x28645789	vanloadrobberymotherdaughter	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x2f87000	0x64101d5d	vehiclehitsquad	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x2f92000	0x7e32d3bd	vehicleinfluencer	proven (archive index Murmur3 matches); combo (verify by eye)
+0x2fa6000	0x3b87e6a5	vehicleracing	proven (archive index Murmur3 matches); combo (verify by eye)
+0x2fc2000	0x33cd097c	vehicletip	proven (archive index Murmur3 matches); combo (verify by eye)
+0x2ffd000	0x3696363d	-	unnamed: "brushgrowroom" matched only the joaat, archive index Murmur3 disagrees (2026-12-09); was: combo (verify by eye); out of alphabetical order (sorts outside vanloadrobberyfinalchapter .. worldevents): likely a chance match (2026-12-09)
+0x3001000	0x96fdb369	visitcow	proven (archive index Murmur3 matches); combo (verify by eye)
+0x300c000	0x4b533079	voiceinfield	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x300f000	0x92f98e3a	voiceinstormdrain	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x3012000	0x8cb946ac	vrsexsession	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x3020000	0x315c957c	watercraftdog	proven (archive index Murmur3 matches); combo (verify by eye)
+0x3030000	0x645a1b58	weedcannon	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed: "infocommercialcoffee" matched only the joaat, archive index Murmur3 disagrees (2026-12-09); was: combo (verify by eye); out of alphabetical order (sorts outside vanloadrobberyfinalchapter .. worldevents): likely a chance match (2026-12-09)
+0x3034000	0xbab1b2fb	WorldEvents	proven (archive index Murmur3 matches); dictionary
+0x305a000	0x1b8bd131	-	unnamed
+0x3099000	0x36e7f7bd	-	unnamed
+0x30bf000	0xe47a9882	-	unnamed
+0x3104000	0x9866af61	worldshops	proven (archive index Murmur3 matches); combo (verify by eye)
+0x3108000	0xf4ccfb9e	wymanfirstmeetmotel	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x3111000	0xad490311	wymanscrapyardvehicles	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x3113000	0x6853100b	yardsale	proven (archive index Murmur3 matches); combo (verify by eye)
+0x314000	0x28810676	-	unnamed
+0x328000	0x0427ff14	-	unnamed
+0x330000	0xb95f45c9	-	unnamed
+0x331000	0x702b4d88	-	unnamed
+0x33a000	0x0206057f	-	unnamed
+0x35b000	0xb63fe7d7	-	unnamed
+0x36f000	0x3601dd81	-	unnamed
+0x373000	0x22b017c9	antiquechase	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed: "viscowvalidation" matched only the joaat, archive index Murmur3 disagrees (2026-12-09); was: combo (verify by eye); out of alphabetical order (sorts outside airportheisttailbodybuildersintro .. antiqueintrointro): likely a chance match (2026-12-09)
+0x389000	0xc023c4ec	antiquechaseintro	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x38b000	0x7ddded1a	antiquegive	proven (archive index Murmur3 matches); combo (verify by eye)
+0x38d000	0x6d82eda9	antiqueintro	proven (archive index Murmur3 matches); combo (verify by eye)
+0x393000	0xd3f189b0	antiqueintrointro	proven (archive index Murmur3 matches); crack 2026-12-09, strong: sorts between airportheisttailbodybuildersintro and antiquerecoverintro (0.7% of the alphabet)
+0x396000	0x981ef5ac	antiquerecover	proven (archive index Murmur3 matches); combo (verify by eye)
+0x398000	0xee9c49d2	antiquerecoverintro	proven (archive index Murmur3 matches); crack 2026-12-09, strong: sorts between antiqueintrointro and antiquesearchintro (0.0% of the alphabet)
+0x39a000	0x5ec51e5b	antiquesearch	proven (archive index Murmur3 matches); combo (verify by eye)
+0x3af000	0x3bfc0c40	antiquesearchintro	proven (archive index Murmur3 matches); crack 2026-12-09, strong: sorts between antiquerecoverintro and backseatholdup (1.8% of the alphabet)
+0x3b1000	0x21193d88	arcadegamehunter	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x3d6000	0x6c653e50	arcadegamepuzzleadventure	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x423000	0xc8a2cac4	arcadegamesurvivor	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x46b000	0xa21d5243	arcadegametwinstickshooter	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x4a0000	0x6a20753b	armoredcarrobbery	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x4b4000	0x9055121a	atmmugging	proven (archive index Murmur3 matches); combo (verify by eye)
+0x4c1000	0x84386a09	atmrobbery	proven (archive index Murmur3 matches); combo (verify by eye)
+0x4cf000	0x303574b3	-	unnamed
+0x4e5000	0xd5258221	backseatholdup	proven (archive index Murmur3 matches); dictionary
+0x4f000	0x8ad37fc4	activityhub	proven (archive index Murmur3 matches); combo (verify by eye)
+0x4f7000	0x513a67d9	backyardwrestlingringfight	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x4fd000	0xf6d60699	bangsonwindow	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x507000	0x4162581a	bankdruthers	proven (archive index Murmur3 matches); combo (verify by eye)
+0x509000	0x2edf5edf	bankfleecadowntown	proven (archive index Murmur3 matches); crack 2026-12-09, strong: sorts between backseatholdup and bankfleecatequesta (0.1% of the alphabet)
+0x50c000	0xf2268ced	bankfleecakeylento	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x50e000	0x55231d1e	bankfleecaoceanbeachnorth	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x50f000	0xea3310e8	bankfleecaoceanbeachsouth	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x513000	0x74f036a2	bankfleecapeacockbay	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x515000	0x52c3c328	bankfleecatequesta	proven (archive index Murmur3 matches); crack 2026-12-09, strong: sorts between bankfleecadowntown and bankfleecavcia (0.0% of the alphabet)
+0x518000	0x56cfd6e2	bankfleecavcia	proven (archive index Murmur3 matches); crack 2026-12-09, strong: sorts between bankfleecatequesta and bankheistfinaleintro (0.0% of the alphabet)
+0x51b000	0x44a8a0c2	bankfleecawashingtonbeach	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x51d000	0x0a5835ee	bankgibsoncapri	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x51f000	0x73e0c081	bankheistfinale	proven (archive index Murmur3 matches); combo (verify by eye)
+0x5c9000	0xdb15e190	bankheistfinaleintro	proven (archive index Murmur3 matches); crack 2026-12-09, strong: sorts between bankfleecavcia and bankheistsetupintro (0.0% of the alphabet)
+0x5cb000	0x14407421	bankheistprepacquireexplosives	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed: "manhandledisguise" matched only the joaat, archive index Murmur3 disagrees (2026-12-09); was: combo (verify by eye); out of alphabetical order (sorts outside bankheistfinaleintro .. bankheistsetupintro): likely a chance match (2026-12-09)
+0x5f0000	0xf8bd9efe	bankheistprepacquireexplosivesintro	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x5f3000	0x220b60aa	bankheistprepcartelkidnap	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x605d0	0x9751caa8	activitypoint	proven (archive index Murmur3 matches); combo (verify by eye)
+0x61000	0x2aa27345	addictrecoverycenter	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x618000	0x72100358	bankheistprepcartelkidnapintro	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x61b000	0x5d6c72c6	bankheistpreppickupbombs	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed: "introducedrefrain" matched only the joaat, archive index Murmur3 disagrees (2026-12-09); was: combo (verify by eye); out of alphabetical order (sorts outside bankheistfinaleintro .. bankheistsetupintro): likely a chance match (2026-12-09)
+0x622000	0x8c5ec37c	bankheistpreppickupbombsintro	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x625000	0x9bb3a5aa	bankheistpreprescuesafecracker	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x639000	0x5dae6f15	bankheistpreprescuesafecrackerintro	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x63a000	0xfc5335b8	bankheistprepstealsafe	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x64000	0xafa2d8b2	addicttrailerinteractions	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x663000	0xdf1240d9	bankheistprepstealsafeintro	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x665000	0x6cd2eb87	bankheistsetup	proven (archive index Murmur3 matches); combo (verify by eye)
+0x679000	0x345330a2	bankheistsetupintro	proven (archive index Murmur3 matches); crack 2026-12-09, strong: sorts between bankheistfinaleintro and billionairefunintro (1.1% of the alphabet)
+0x67c000	0xa60d819b	banklombankbayside	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x67f000	0x73a03853	banklombankdowntown	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x683000	0x0165a6d2	banklombankoceanbeachnorth	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x686000	0xe6902700	banklombankoceanbeachsouth	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x689000	0x9b8a47be	banklombankoceanbeachwest	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x68c000	0xc485fe4d	banklombankpeacockbay	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x68f000	0x3e6da6fd	-	unnamed
+0x692000	0xf731eb9d	bankrobberygetaway	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x6a8000	0x7f2a03cf	bankrobberygetawayamateurcrew	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x6b9000	0xfe4851fc	bankshorefrontambrosia	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed: "missingshoe" matched only the joaat, archive index Murmur3 disagrees (2026-12-09); was: combo (verify by eye); out of alphabetical order (sorts outside bankheistsetupintro .. billionairefunintro): likely a chance match (2026-12-09)
+0x6ba000	0x7e567c9c	bankshorefrontdowntown	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x6bb000	0xf334ee28	bankshorefrontoceanbeachnorth	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x6be000	0xb30272eb	bankshorefrontoceanbeachsouth	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x6c0000	0x7824972d	bankshorefrontrockridge	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x6c1000	0xb0414ac4	bankshorefrontwatsonbay	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed: "defusebedroomoutfit" matched only the joaat, archive index Murmur3 disagrees (2026-12-09); was: combo (verify by eye); out of alphabetical order (sorts outside bankheistsetupintro .. billionairefunintro): likely a chance match (2026-12-09)
+0x6c2000	0xf13cb4b8	banksinfrontera	proven (archive index Murmur3 matches); combo (verify by eye)
+0x6c3000	0x52118bd8	basketballchallengedowntown	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x6c6000	0x65b14367	baysideresidentsinteractions	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x6d8000	0x050b4a2f	beachbumpreacherrant	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x6e3000	0x51656ea9	beachinfluencer	proven (archive index Murmur3 matches); combo (verify by eye)
+0x70000	0x58ffa701	aftermathintroairboat	proven (archive index Murmur3 matches); crack 2026-12-09, strong: sorts between a and airportheistfinale (1.3% of the alphabet)
+0x708000	0x1b980624	beachlifeguardlivestreaming	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed: "belldorks" matched only the joaat, archive index Murmur3 disagrees (2026-12-09); was: combo (verify by eye)
+0x718000	0xffa3711b	beachlifeguardprivaterave	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x720000	0x72a2cb3c	beachlifeguardsleepingonjob	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x726000	0x69633ed5	bighousestorageunit	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x729000	0xf42c6053	bigwarplaques	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x72d000	0x8cf0fb91	-	unnamed
+0x73000	0x44b0b194	aftermathkeysstash	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x732000	0x0cc349bf	-	unnamed
+0x736000	0x5358dc46	-	unnamed
+0x73b000	0x79ee0444	bikinirobbergolfcart	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x74f000	0xd6626766	billboardspuzzle	proven (archive index Murmur3 matches); combo (verify by eye)
+0x753000	0xfd559ac6	billionaireconfront	proven (archive index Murmur3 matches); combo (verify by eye)
+0x76e000	0xde343eee	billionairefinale	proven (archive index Murmur3 matches); combo (verify by eye)
+0x77e000	0x7937ee84	billionairefun	proven (archive index Murmur3 matches); combo (verify by eye)
+0x79000	0x99a94129	airportheistarmouredtruck	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x7bf000	0x5bb2a18d	billionairefunintro	proven (archive index Murmur3 matches); crack 2026-12-09, strong: sorts between bankheistsetupintro and billionairemeetboss (1.1% of the alphabet)
+0x7c3000	0xe1986541	billionairehouseattack	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x7da000	0x8bbf08b3	billionairemeetboss	proven (archive index Murmur3 matches); crack 2026-12-09, strong: sorts between billionairefunintro and billionairemotelintro (0.0% of the alphabet)
+0x7e1000	0x0b496285	billionairemotel	proven (archive index Murmur3 matches); combo (verify by eye)
+0x7fb000	0x4a56cffe	billionairemotelintro	proven (archive index Murmur3 matches); crack 2026-12-09, strong: sorts between billionairemeetboss and billionairepickupintro (0.0% of the alphabet)
+0x7fe000	0x8f03f4f9	billionairepenthouse	proven (archive index Murmur3 matches); combo (verify by eye)
+0x81c000	0x92e4b039	billionairepickup	proven (archive index Murmur3 matches); combo (verify by eye)
+0x84b000	0xa16abc5e	billionairepickupintro	proven (archive index Murmur3 matches); dictionary
+0x851000	0xee3186af	billionaireprecinctassault	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x87c000	0x12aa79d2	billionaireprecinctassaultintro	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x87e000	0x9e9018e1	billionairepregnant	proven (archive index Murmur3 matches); combo (verify by eye)
+0x891000	0x2fec8830	billionairepregnantintro	proven (archive index Murmur3 matches); crack 2026-12-09, strong: sorts between billionairepickupintro and billionaireredintro (0.0% of the alphabet)
+0x894000	0x0cb10ef9	billionairered	proven (archive index Murmur3 matches); combo (verify by eye)
+0x8b0000	0x7cb678f2	billionaireredintro	proven (archive index Murmur3 matches); crack 2026-12-09, strong: sorts between billionairepregnantintro and billionairevisitlawyer (0.0% of the alphabet)
+0x8b3000	0xe257dd3c	billionairevisitlawyer	proven (archive index Murmur3 matches); crack 2026-12-09, strong: sorts between billionaireredintro and billionairevisitlawyerintro (0.0% of the alphabet)
+0x8b7000	0x40c1d8c8	billionairevisitlawyerintro	proven (archive index Murmur3 matches); crack 2026-12-09, strong: sorts between billionairevisitlawyer and busybodyneighbournemesis (1.7% of the alphabet)
+0x8b8000	0x1e1804f6	billionairewheelchairescape	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x8d4000	0xa4426a53	blackcatmystery	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x8d7000	0x460c18b5	blackeaglewarehousepuzzle	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x8d9000	0x9de1e5f8	blockingvehiclegang	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed: "playersavedpilots" matched only the joaat, archive index Murmur3 disagrees (2026-12-09); was: combo (verify by eye); out of alphabetical order (sorts outside billionairevisitlawyerintro .. busybodyneighbournemesis): likely a chance match (2026-12-09)
+0x8e2000	0xd75ebaa9	boatdisaster	proven (archive index Murmur3 matches); combo (verify by eye)
+0x8ee000	0x350f056c	bodybuilderfemaledumbbell	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x8f3000	0x176ea50d	bodybuilderhenchmanahenchmanblegpress	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x8f8000	0x30cbd02c	bodybuilderhenchmanaleaderbenchpress	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed: "growthbible" matched only the joaat, archive index Murmur3 disagrees (2026-12-09); was: combo (verify by eye); out of alphabetical order (sorts outside billionairevisitlawyerintro .. busybodyneighbournemesis): likely a chance match (2026-12-09)
+0x8fd000	0x96780152	bodybuilderhenchmanasquat	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x907000	0x53144c8a	bodybuilderhenchmanbdips	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x90c000	0xba8933e4	bodybuilderleaderdeadlift	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x915000	0x0e59c2c1	bodybuilderworkout	proven (archive index Murmur3 matches); combo (verify by eye)
+0x91c000	0xe29ed539	bridgejumpers	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed: "callsessionrotate" matched only the joaat, archive index Murmur3 disagrees (2026-12-09); was: combo (verify by eye); out of alphabetical order (sorts outside billionairevisitlawyerintro .. busybodyneighbournemesis): likely a chance match (2026-12-09)
+0x939000	0x2106b619	brokendowncarracer	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x951000	0xcb3c169b	brokendowncarshady	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x963000	0xb90c3361	brokendowncarwanted	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x980000	0x4a7a98ec	bulletproofdemonstration	proven (archive index Murmur3 matches); combo (verify by eye)
+0x9a3000	0x07de3dee	bustedcheater	proven (archive index Murmur3 matches); combo (verify by eye)
+0x9a7000	0x91a04f49	busybodyneighbourcollectrum	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x9af000	0x3c428ac5	busybodyneighbourcollectscooter	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x9c3000	0x767db466	busybodyneighbournemesis	proven (archive index Murmur3 matches); dictionary
+0x9cc000	0x44605999	busybodyneighbourshoppingtask	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0x9f0000	0xa175fe13	carbomb	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed: "newsthreelegal" matched only the joaat, archive index Murmur3 disagrees (2026-12-09); was: combo (verify by eye); out of alphabetical order (sorts outside busybodyneighbournemesis .. clubdealintro): likely a chance match (2026-12-09)
+0x9f3000	0x72708a7d	carcrash	proven (archive index Murmur3 matches); combo (verify by eye)
+0x9ff000	0x12eb4cc4	carjackingadvancedai	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0xa06000	0xcf622c02	carjackingbodyintrunk	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0xa1a000	0xab0000a4	carjackingcat	proven (archive index Murmur3 matches); combo (verify by eye)
+0xa20000	0x5b7112b4	carjackingfightback	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0xa35000	0xe9d5c1ec	cartelkidnapaftermath	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0xa37000	0x3d093ae9	carthieffail	proven (archive index Murmur3 matches); combo (verify by eye)
+0xa43000	0xf6983b24	carthiefplayervehiclehotwiring	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0xa53000	0xa6b43607	carthiefplayervehicletrunk	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0xa5f000	0x00434cc1	cashiercooperates	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed: "buckskinbaseheight" matched only the joaat, archive index Murmur3 disagrees (2026-12-09); was: combo (verify by eye); out of alphabetical order (sorts outside busybodyneighbournemesis .. clubdealintro): likely a chance match (2026-12-09)
+0xa6c000	0x8b655c1c	cashierquits	proven (archive index Murmur3 matches); combo (verify by eye)
+0xa74000	0xe236abc5	cashierrobberyreactionsholdgun	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed: "hrsfocusedindex" matched only the joaat, archive index Murmur3 disagrees (2026-12-09); was: combo (verify by eye); out of alphabetical order (sorts outside busybodyneighbournemesis .. clubdealintro): likely a chance match (2026-12-09)
+0xa89000	0xceaccd56	cashierrobberyreactionspanicattack	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0xa95000	0x63a03a9c	cashierselfie	proven (archive index Murmur3 matches); combo (verify by eye)
+0xaa2000	0x1cce7d2b	circlesofhelldrugtrip	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0xaac000	0xc7f64ce1	circlesofhellhouse	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0xab5000	0xbafc0738	clubdancerdirecting	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0xabd000	0x098c0329	clubdeal	proven (archive index Murmur3 matches); combo (verify by eye)
+0xaec000	0x20453fde	clubdealintro	proven (archive index Murmur3 matches); crack 2026-12-09, verify by eye: sorts between busybodyneighbournemesis and clubgetevidence (2.5% of the alphabet)
+0xaef000	0x8035bc3a	clubgetevidence	proven (archive index Murmur3 matches); crack 2026-12-09, strong: sorts between clubdealintro and clubgetevidenceintro (0.0% of the alphabet)
+0xb13000	0x8dde888a	clubgetevidenceintro	proven (archive index Murmur3 matches); crack 2026-12-09, strong: sorts between clubgetevidence and clubheliintro (0.0% of the alphabet)
+0xb15000	0x21734ac6	clubheli	proven (archive index Murmur3 matches); combo (verify by eye)
+0xb35000	0x3eba52c6	clubheliintro	proven (archive index Murmur3 matches); crack 2026-12-09, strong: sorts between clubgetevidenceintro and clubpromoterintro (0.0% of the alphabet)
+0xb39000	0xda8b7054	clublaunchparty	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0xb6f000	0x91780d4d	clublaunchpartyintro	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0xb74000	0x93c25f1f	clubmeet	proven (archive index Murmur3 matches); combo (verify by eye)
+0xb8a000	0xb6e4c285	clubproducerworking	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0xb8e000	0x54e02ca3	clubpromoter	proven (archive index Murmur3 matches); combo (verify by eye)
+0xba6000	0xabae0954	clubpromoterintro	proven (archive index Murmur3 matches); crack 2026-12-09, strong: sorts between clubheliintro and clubstealcar (0.0% of the alphabet)
+0xba9000	0x8e8549d8	clubregularargument	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0xbb0000	0x022daa7f	clubregularconversation	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0xbb6000	0x6bda3a96	clubscuffle	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0xbdd000	0x8dbc06b2	clubscuffleaftermath	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0xbe0000	0xafc38917	clubscuffleintro	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0xbe3000	0xedfb7f73	clubstealcar	proven (archive index Murmur3 matches); crack 2026-12-09, strong: sorts between clubpromoterintro and clubstealcarintro (0.0% of the alphabet)
+0xbf000	0x62eb4163	airportheistarmouredtruckintro	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0xc04000	0xd935dbed	clubstealcarintro	proven (archive index Murmur3 matches); crack 2026-12-09, strong: sorts between clubstealcar and clubtowerblock (0.0% of the alphabet)
+0xc06000	0x4049d28b	clubtowerblock	proven (archive index Murmur3 matches); dictionary
+0xc4000	0xa2845437	airportheistbondbeach	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0xc43000	0x884944c2	clubtowerblockintro	proven (archive index Murmur3 matches); crack 2026-12-09, strong: sorts between clubtowerblock and clubvideoaftermath (0.0% of the alphabet)
+0xc47000	0x3a73c1ad	clubvideo	proven (archive index Murmur3 matches); combo (verify by eye)
+0xc65000	0x339e3dc1	clubvideoaftermath	proven (archive index Murmur3 matches); crack 2026-12-09, strong: sorts between clubtowerblockintro and clubvideointro (0.0% of the alphabet)
+0xc68000	0x695a2b04	clubvideointro	proven (archive index Murmur3 matches); crack 2026-12-09, strong: sorts between clubvideoaftermath and coastguardraid (0.3% of the alphabet)
+0xc6c000	0x91247c37	coastguardcargoship	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0xc95000	0xa38f3719	coastguardraid	proven (archive index Murmur3 matches); crack 2026-12-09, strong: sorts between clubvideointro and cubanatmrobbery (1.1% of the alphabet)
+0xcd1000	0xa71512e5	coastguardsnifferdog	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0xce8000	0x368ee7b8	coastguardsnifferdogintro	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0xcea000	0x1ad09e00	coastguardstealhelis	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0xd22000	0x988fe28b	collectmotorcycle	proven (archive index Murmur3 matches); combo (verify by eye)
+0xd24000	0xe0ba051e	compoundbikerdrugfacility	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0xd25000	0xc41c3def	compoundcriminalcartheftring	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0xd32000	0x4058221e	compoundcriminaldrugkingpin	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0xd3b000	0x865ff13b	compoundcriminalecstasygarage	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0xd40000	0xc6168629	compoundcriminalgraffitilab	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed: "declinedipsof" matched only the joaat, archive index Murmur3 disagrees (2026-12-09); was: combo (verify by eye); out of alphabetical order (sorts outside coastguardraid .. cubanatmrobbery): likely a chance match (2026-12-09)
+0xd47000	0x4b3cabc3	compoundcriminalindustrialweedgrow	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0xd4c000	0xe1be0096	compoundcriminalmushroomgrow	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed: "coveredgrapes" matched only the joaat, archive index Murmur3 disagrees (2026-12-09); was: combo (verify by eye)
+0xd51000	0xd8e66f3b	compoundcriminalnarcoboatrunner	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0xd55000	0x2654c81a	compoundcriminalprisoncontraband	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0xd57000	0x28173bc2	compoundcriminalvehiclechopshop	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0xd5b000	0x5fe3c3ea	compoundcriminalweaponsexport	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0xd61000	0x9571600d	compoundfinalchaptercarwash	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0xd63000	0x7bdf2ca6	compoundfinalchapterclubhouse	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0xd69000	0x43cbea22	compoundfinalchaptermethfacility	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0xd74000	0xf7cab3c1	compoundguardiabrothersboatyard	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0xd7e000	0xae6567c4	compoundguardiabrothersdistributioncenter	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0xd84000	0x2163727e	compoundguardiabrothersstagingpoint	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0xd8c000	0x96c8a5c5	compoundkingfishersbreedingcamp	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0xd98000	0x2e7a0f25	compoundkingfishersfishingshacks	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0xd9e000	0x0043448f	compoundkingfishersseedymotel	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0xda5000	0xd07a0139	compoundkoltabandonedhotel	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0xdac000	0xab25ee93	compoundkoltbowlingalley	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0xdb8000	0x8d5605c5	compoundkoltdocks	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0xdc1000	0x4a01380e	compoundkoltstashhouse	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0xdd4000	0x3953cce8	compoundkoltworkvangarage	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0xddd000	0xdfbba237	compoundlapolillanegrafishwarehouse	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0xde4000	0x70e97b95	compoundlapolillanegrasafehouse	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0xdea000	0x8e304ce4	compoundm7junkyard	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0xdf3000	0x2c2805fa	compoundm7weedgrow	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0xe00000	0xcbc14f15	compoundpttyabandonedcommunitycenter	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0xe0a000	0x889f3695	compoundpttyhouselockup	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0xe0d000	0x4f0275f5	compoundpttyillegalgoodsstore	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0xe12000	0x67370147	compoundsan4sandrughouse	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0xe18000	0x0199cf00	compoundsan4sanimportgarage	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed: "callocking" matched only the joaat, archive index Murmur3 disagrees (2026-12-09); was: combo (verify by eye); out of alphabetical order (sorts outside coastguardraid .. cubanatmrobbery): likely a chance match (2026-12-09)
+0xe1f000	0xae66d898	compoundsan4sanrecordingstudio	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0xe2a000	0x0c5eab74	compoundsan4santowerblock	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0xe38000	0x98e27987	conciergeguesthelp	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0xe3f000	0xd489493b	conciergeinteractions	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0xe45000	0xea776004	conveniencestoregator	proven (archive index Murmur3 matches); combo (verify by eye)
+0xe5000	0x0b2814e6	airportheistbondbeachintro	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0xe58000	0x3382cc09	-	unnamed
+0xe65000	0x9d877d9e	-	unnamed
+0xe7000	0x31db86d3	airportheistbondbus	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed: "peelingtough" matched only the joaat, archive index Murmur3 disagrees (2026-12-09); was: combo (verify by eye); out of alphabetical order (sorts outside aftermathintroairboat .. airportheistfinale): likely a chance match (2026-12-09)
+0xe7a000	0xd7327fbb	-	unnamed
+0xe87000	0xea479ccd	-	unnamed
+0xe90000	0x354022b2	coppatdown	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0xea6000	0x7e299cb7	copscatter	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0xebc000	0x1e17f5a3	-	unnamed
+0xecb000	0xe5b42696	couchloader	proven (archive index Murmur3 matches); crack 2026-12-09, dictionary words: sorts between coastguardraid and cubanatmrobbery
+0xeda000	0x45cffc98	creepyclownelevator	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0xedc000	0xca6d261c	criminalfail	proven (archive index Murmur3 matches); combo (verify by eye)
+0xeef000	0x440d2da0	criminalseaplaneimport	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0xf01000	0x3f825ed2	cryptonut	proven (archive index Murmur3 matches); combo (verify by eye)
+0xf15000	0x0b12a071	cryptonutauthored	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0xf21000	0xfc0274bb	cubanatmrobbery	proven (archive index Murmur3 matches); crack 2026-12-09, strong: sorts between coastguardraid and cubanintrointro (0.8% of the alphabet)
+0xf24000	0x579326b5	cubanbankrobberydowntown	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0xf25000	0x57612abc	-	unnamed
+0xf26000	0xdf4ef86f	cubanbankrobberyshorefronthqdowntown	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed: "stardrawbridge" matched only the joaat, archive index Murmur3 disagrees (2026-12-09); was: combo (verify by eye); out of alphabetical order (sorts outside cubanatmrobbery .. cubanintrointro): likely a chance match (2026-12-09)
+0xf27000	0x20f3cf59	cubanbankrobberyshorefrontoceanbeach	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0xf28000	0x13eaf9d3	cubancontact	proven (archive index Murmur3 matches); combo (verify by eye)
+0xf32000	0xc00be7f1	cubanintro	proven (archive index Murmur3 matches); combo (verify by eye)
+0xf4c000	0x3e98463b	cubanintrointro	proven (archive index Murmur3 matches); crack 2026-12-09, strong: sorts between cubanatmrobbery and cubanvaultrobbery (0.0% of the alphabet)
+0xf4f000	0xc785865f	cubanjewelrysearchrockridge	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0xf53000	0x3820e152	cubanjewelrytipbase	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0xf56000	0xda769e21	-	unnamed
+0xf5a000	0x40cccf6c	-	unnamed
+0xf5d000	0x0b3b63a5	-	unnamed
+0xf60000	0x8dfa0ed6	-	unnamed
+0xf61000	0x65ae2ca7	-	unnamed
+0xf62000	0xb01828c8	cubanvaultrobbery	proven (archive index Murmur3 matches); crack 2026-12-09, strong: sorts between cubanintrointro and defaultgamemode (1.5% of the alphabet)
+0xf6a000	0x0068a77e	dealercontact	proven (archive index Murmur3 matches); combo (verify by eye)
+0xf75000	0xda75f60c	dealerintro	proven (archive index Murmur3 matches); combo (verify by eye)
+0xf78000	0x4deb9a45	dealermissingperson	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0xf89000	0x28497506	-	unnamed
+0xf97000	0x21e8b892	dealershiptheft	proven (archive index Murmur3 matches); combo (verify by eye)
+0xfa5000	0xfa91b547	dealersyntheticscook	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0xfba000	0x67db9792	dealersyntheticscookaftermath	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0xfbd000	0x404c7603	dealersyntheticscookintro	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0xfbe0d0	0x31b22b23	DefaultGameMode	proven (archive index Murmur3 matches); dictionary
+0xfbf000	0xc2143d0d	deviantcomplete	proven (archive index Murmur3 matches); combo (verify by eye)
+0xfc2000	0x02724635	dirtdiggerdatatheft	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0xfc8000	0x7f887c17	dirtdiggerdatatheftintro	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0xfcb000	0xf88ecfb8	dirtracerconvoyrobbery	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0xfdf000	0x30696415	dirtracerconvoyrobberyaftermath	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0xfe000	0xe5b35080	airportheistbondbusintro	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0xfe2000	0xd8551f3f	dirtracerconvoyrobberyintro	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed
+0xfe4000	0x32bc00f2	dirtracerfinale	proven (joaat + archive index Murmur3; exhaustive search 2026-12-09); unnamed

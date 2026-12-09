@@ -1,0 +1,6 @@
+numpy
+Pillow
+PySide6
+PyOpenGL
+pefile
+unicorn
