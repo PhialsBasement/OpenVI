@@ -120,6 +120,20 @@ const char *func_ref_name(Lifter *L, int page, uint32_t off);
 const char *class_name(Lifter *L, uint32_t id);
 const char *hash_comment(Lifter *L, uint32_t v);
 
+// statement tidying before printing (scrdec_tidy.c, scrdec_tidy_handles.c, scrdec_tidy_locals.c)
+#define TIDY_MAX_IDENT 32
+void tidy_hash_boxes(Lifter *L);
+void tidy_locals(Lifter *L);
+int tidy_count_in(const char *text, const char *name);           // whole-identifier occurrences
+int tidy_read_var(const char *s, const char *prefix, char *out); // "<prefix><digits>" at s; its length
+const char *tidy_replace_ident(Lifter *L, const char *text, const char *name, const char *with); // first one
+void tidy_compact(BlockOut *bo);                                 // drops NULL statements
+const char *tidy_bit_test(Lifter *L, const char *e, int truth_context); // single-bit (x & m) == m
+int tidy_writes_name(const char *stmt, const char *name); // assigns, steps or takes the address of name
+int tidy_has_call(const char *v, size_t len);             // the first len chars call something
+void tidy_handles(Lifter *L);
+int tidy_escaped_slots(const Lifter *L, const unsigned char **out); // slots a call can reach via &lK
+
 // per-opcode lifting
 int lift_insn(Lifter *L, const Insn *in, const Effect *e);
 void lift_raw(Lifter *L, const Insn *in);

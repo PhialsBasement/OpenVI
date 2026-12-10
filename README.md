@@ -12,7 +12,12 @@ the keys it needs from your own copy of the game executable. No keys or game dat
 gcc -O2 -o build/find_keybank tools/find_keybank.c
 gcc -O2 -o build/cryptfind    tools/cryptfind.c -lcapstone
 gcc -O2 -o build/vmfind       tools/vmfind.c    -lcapstone -lm
+gcc -O2 -o build/exe_strings  tools/exe_strings.c -lcapstone
 ```
+
+`build/exe_strings "$RPF9_EXE" > strings.tsv` decodes the executable's XOR-obfuscated strings (decoder
+loops `byte ^ (index + C)`), one row per decode site: decoder address, string address or `code`, length,
+C, text.
 
 ## Settings
 

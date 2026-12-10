@@ -4,6 +4,8 @@
 //   -n script_names.tsv   -c natives_catalog.tsv   -m natives.md
 //   -e engine_methods.tsv -t engine_types.tsv
 //   -H hashnames.tsv (hex hash, name)   -w words.txt (one name per line, joaat-hashed)
+//   -T text.tsv (text table dump: file, index, label hash, label, text; shown as "text" comments)
+//   -X script_context.tsv (script offset, hash, context from the script data; tools/script_context.py)
 //   -s 0xOFFSET (only this script)      -k (check stack balance only, no output)
 //   -v (with -k: list functions whose stack does not balance)
 #include <stdlib.h>
@@ -16,9 +18,9 @@
 
 typedef struct {
 	const char *cfg, *dir, *out;
-	const char *script_names, *catalog, *natives_md, *engine, *engine_types;
-	const char *hash_tsv[MAX_SOURCES], *words[MAX_SOURCES];
-	int nhash, nwords;
+	const char *script_names, *catalog, *natives_md, *engine, *engine_types, *context;
+	const char *hash_tsv[MAX_SOURCES], *words[MAX_SOURCES], *text[MAX_SOURCES];
+	int nhash, nwords, ntext;
 	uint32_t only;
 	int check_only, verbose;
 } Options;
@@ -54,6 +56,8 @@ static int parse_args(int argc, char **argv, Options *o) {
 		case 's': o->only = (uint32_t)strtoul(v, NULL, 16); break;
 		case 'H': if (o->nhash < MAX_SOURCES) o->hash_tsv[o->nhash++] = v; break;
 		case 'w': if (o->nwords < MAX_SOURCES) o->words[o->nwords++] = v; break;
+		case 'T': if (o->ntext < MAX_SOURCES) o->text[o->ntext++] = v; break;
+		case 'X': o->context = v; break;
 		default: return -1;
 		}
 	}
@@ -69,6 +73,12 @@ static void load_names(const Options *o) {
 	}
 	for (int i = 0; i < o->nhash; i++) {
 		names_load_hash_tsv(o->hash_tsv[i]);
+	}
+	for (int i = 0; i < o->ntext; i++) {
+		names_load_text_tsv(o->text[i]);
+	}
+	if (o->context) {
+		names_load_script_context(o->context); // last: it embeds the names loaded above
 	}
 	if (o->natives_md) {
 		names_load_natives_md(o->natives_md);
@@ -269,6 +279,7 @@ static int run_decompile(const Options *o) {
 		}
 		DecStats st = {0};
 		ScriptInfo info;
+		names_set_script(g_progs[p].file_off);
 		decompile_program(p, out, &st, &info);
 		fclose(out);
 		index_row(idx, p, &info, &st);
@@ -313,6 +324,7 @@ int main(int argc, char **argv) {
 	load_names(&o);
 	name_programs();
 	collect_function_starts();
+	tidy_find_setters();
 	resolve_interface_returns();
 	effect_resolve_votes();
 	infer_all(o.only);

@@ -733,11 +733,42 @@ static int ends_flow(Structurer *S, const Node *n) {
 	return n->kind == N_BLOCK && S->f->blocks[n->block].term == T_RET && S->L->bo[n->block].lifted;
 }
 
+// Length of c to print inside "if (...)", skipping one pair of parentheses around the whole of it.
+// The caller has already simplified it as a truth test (tidy_bit_test).
+static int bare_cond(const char **c) {
+	int len = (int)strlen(*c);
+	if (len < 2 || (*c)[0] != '(' || (*c)[len - 1] != ')') {
+		return len;
+	}
+	int depth = 0, quoted = 0;
+	for (int k = 0; k + 1 < len; k++) {
+		char ch = (*c)[k];
+		if (quoted && ch == '\\') {
+			k++;
+			continue;
+		}
+		if (ch == '"') {
+			quoted = !quoted;
+		}
+		if (quoted) {
+			continue;
+		}
+		depth += (ch == '(') - (ch == ')');
+		if (depth == 0) {
+			return len; // the first group closes before the end
+		}
+	}
+	(*c)++;
+	return len - 2;
+}
+
 static void print_if(Structurer *S, const Node *n, FILE *out, int depth, int is_else_if) {
 	if (!is_else_if) {
 		indent(out, depth);
 	}
-	fprintf(out, "if (%s) {  // @%05x\n", n->cond, n->addr);
+	const char *cond = tidy_bit_test(S->L, n->cond, 1);
+	int len = bare_cond(&cond);
+	fprintf(out, "if (%.*s) {  // @%05x\n", len, cond, n->addr);
 	print_seq_body(S, n->then, out, depth + 1);
 	indent(out, depth);
 	if (empty_seq(n->els)) {
@@ -799,7 +830,9 @@ static void print_node(Structurer *S, const Node *n, FILE *out, int depth) {
 	case N_WHILE:
 		indent(out, depth);
 		if (strcmp(n->cond, "true")) {
-			fprintf(out, "while (%s) {  // @%05x\n", n->cond, n->addr);
+			const char *cond = tidy_bit_test(S->L, n->cond, 1);
+			int len = bare_cond(&cond);
+			fprintf(out, "while (%.*s) {  // @%05x\n", len, cond, n->addr);
 		} else {
 			fputs("while (true) {\n", out);
 		}
@@ -807,13 +840,16 @@ static void print_node(Structurer *S, const Node *n, FILE *out, int depth) {
 		indent(out, depth);
 		fputs("}\n", out);
 		return;
-	case N_DOWHILE:
+	case N_DOWHILE: {
 		indent(out, depth);
 		fputs("do {\n", out);
 		print_seq_body(S, n->then, out, depth + 1);
 		indent(out, depth);
-		fprintf(out, "} while (%s);  // @%05x\n", n->cond, n->addr);
+		const char *cond = tidy_bit_test(S->L, n->cond, 1);
+		int len = bare_cond(&cond);
+		fprintf(out, "} while (%.*s);  // @%05x\n", len, cond, n->addr);
 		return;
+	}
 	}
 }
 
@@ -832,8 +868,33 @@ static long count_gotos(const Node *n) {
 // one of B's targets is A's other target X. Then A goes to X on (!a || b) and to Y on (a && !b),
 // where a = A's condition for reaching B, b = B's condition for reaching X.
 
+// Whether `s` occurs in the code of `c`, outside /* */ comments.
+static int code_has(const char *c, const char *s) {
+	size_t n = strlen(s);
+	while (*c) {
+		if (c[0] == '/' && c[1] == '*') {
+			const char *end = strstr(c + 2, "*/");
+			if (!end) {
+				return 0;
+			}
+			c = end + 2;
+			continue;
+		}
+		if (!strncmp(c, s, n)) {
+			return 1;
+		}
+		c++;
+	}
+	return 0;
+}
+
 static const char *paren(Lifter *L, const char *c, const char *weak) {
-	return strstr(c, weak) || strchr(c, '?') ? afmt(L, "(%s)", c) : c;
+	return code_has(c, weak) || code_has(c, "?") ? afmt(L, "(%s)", c) : c;
+}
+
+// An operand of || or &&: a truth test, parenthesised if it holds a weaker operator.
+static const char *operand(Lifter *L, const char *c, const char *weak) {
+	return paren(L, tidy_bit_test(L, c, 1), weak);
 }
 
 static int replace_succ(Block *bl, int from, int to) {
@@ -895,8 +956,8 @@ static int merge_once(Lifter *L, int a) {
 		const char *na = side == 0 ? oa->cond_fall : oa->cond_taken;
 		const char *cb = bx == 0 ? ob->cond_taken : ob->cond_fall;    // B reaches X
 		const char *nb = bx == 0 ? ob->cond_fall : ob->cond_taken;
-		const char *to_x = afmt(L, "%s || %s", paren(L, na, "?"), paren(L, cb, "?"));
-		const char *to_y = afmt(L, "%s && %s", paren(L, ca, "||"), paren(L, nb, "||"));
+		const char *to_x = afmt(L, "%s || %s", operand(L, na, "?"), operand(L, cb, "?"));
+		const char *to_y = afmt(L, "%s && %s", operand(L, ca, "||"), operand(L, nb, "||"));
 		ba->succ[0] = y;
 		ba->succ[1] = x;
 		oa->cond_taken = to_y;

@@ -294,6 +294,8 @@ static void decompile_function(int prog, const Insn *ins, int nins, FILE *out, D
 	for (int k = 0; k < n; k++) {
 		lift_block(&L, order[k]);
 	}
+	tidy_hash_boxes(&L);
+	tidy_locals(&L);
 	print_function(&L, out);
 	if (L.decl_len) {
 		fprintf(out, "    var %s;\n", L.decl);

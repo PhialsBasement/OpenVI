@@ -8,18 +8,22 @@
 #define HASH_MAP_BITS 20
 #define HASH_MAP_SIZE (1u << HASH_MAP_BITS)
 #define MAX_NAME 160
+#define MAX_TEXT 96 // bytes of English text shown in a comment
 #define MAX_ENGINE_TYPES 256
 #define MAX_ENGINE_METHODS 128
 #define MAX_SCRIPT_NAMES 1024
 
 typedef struct {
-	uint32_t key;
+	uint64_t key;
 	int used;
 	char *name;
 } NameSlot;
 
-static NameSlot *g_hash_names;   // joaat -> name
-static NameSlot *g_native_names; // rva -> name
+static NameSlot *g_hash_names;     // joaat -> name
+static NameSlot *g_text_labels;    // localization label hash -> quoted English text
+static NameSlot *g_script_context; // script offset << 32 | hash -> name and script data context
+static NameSlot *g_native_names;   // rva -> name
+static uint32_t g_current_script;  // file offset of the script being decompiled
 
 typedef struct {
 	int argc, retc, valid;
@@ -57,11 +61,13 @@ uint32_t joaat(const char *s) {
 }
 
 // Inserts unless the key is already named (first source wins).
-static void map_put(NameSlot **map, uint32_t key, const char *name) {
+static uint32_t slot_of(uint64_t key) { return (uint32_t)((key * 0x9E3779B97F4A7C15ull) >> (64 - HASH_MAP_BITS)); }
+
+static void map_put(NameSlot **map, uint64_t key, const char *name) {
 	if (!*map) {
 		*map = calloc(HASH_MAP_SIZE, sizeof(NameSlot));
 	}
-	uint32_t h = (key * 2654435761u) >> (32 - HASH_MAP_BITS);
+	uint32_t h = slot_of(key);
 	for (uint32_t i = 0; i < HASH_MAP_SIZE; i++, h = (h + 1) & (HASH_MAP_SIZE - 1)) {
 		NameSlot *s = &(*map)[h];
 		if (s->used && s->key == key) {
@@ -77,11 +83,11 @@ static void map_put(NameSlot **map, uint32_t key, const char *name) {
 	}
 }
 
-static const char *map_get(const NameSlot *map, uint32_t key) {
+static const char *map_get(const NameSlot *map, uint64_t key) {
 	if (!map) {
 		return NULL;
 	}
-	uint32_t h = (key * 2654435761u) >> (32 - HASH_MAP_BITS);
+	uint32_t h = slot_of(key);
 	for (uint32_t i = 0; i < HASH_MAP_SIZE; i++, h = (h + 1) & (HASH_MAP_SIZE - 1)) {
 		const NameSlot *s = &map[h];
 		if (!s->used) {
@@ -197,7 +203,95 @@ int names_load_words(const char *path) {
 	return n;
 }
 
+/* Text as a one-line comment: format codes (~o~, ~BLIP_X~) dropped, control characters and
+ * comment terminators removed, cut at MAX_TEXT bytes. */
+static void comment_text(const char *s, char *out, size_t cap) {
+	size_t n = 0;
+	out[n++] = '"';
+	for (; *s && n + 5 < cap; s++) {
+		const char *close = *s == '~' ? strchr(s + 1, '~') : NULL;
+		if (close && !memchr(s + 1, ' ', (size_t)(close - s - 1))) {
+			s = close;
+			continue;
+		}
+		if ((uint8_t)*s < 0x20 || (*s == '*' && s[1] == '/')) {
+			continue;
+		}
+		out[n++] = *s;
+	}
+	if (*s) {
+		out[n++] = '.';
+		out[n++] = '.';
+	}
+	out[n++] = '"';
+	out[n] = 0;
+}
+
+// Text table dump: file, index, label hash (hex), label name, text
+int names_load_text_tsv(const char *path) {
+	FILE *f = fopen(path, "r");
+	if (!f) {
+		perror(path);
+		return -1;
+	}
+	char line[8192];
+	char *fld[6];
+	char text[MAX_TEXT + 8];
+	int n = 0;
+	while (fgets(line, sizeof(line), f)) {
+		chomp(line);
+		if (split_tabs(line, fld, 6) < 5 || !isxdigit((uint8_t)fld[2][0]) || !fld[4][0]) {
+			continue;
+		}
+		comment_text(fld[4], text, sizeof(text));
+		map_put(&g_text_labels, (uint32_t)strtoul(fld[2], NULL, 16), text);
+		n++;
+	}
+	fclose(f);
+	return n;
+}
+
 const char *hash_name(uint32_t h) { return map_get(g_hash_names, h); }
+
+static const char *name_or_text(uint32_t h) {
+	const char *n = map_get(g_hash_names, h);
+	return n ? n : map_get(g_text_labels, h);
+}
+
+/* script_context.tsv (tools/script_context.py): script offset, hex hash, context. Load after the
+ * other name sources: each entry is stored with the hash's name or text in front of the context. */
+int names_load_script_context(const char *path) {
+	FILE *f = fopen(path, "r");
+	if (!f) {
+		perror(path);
+		return -1;
+	}
+	char line[1024];
+	char *fld[4];
+	char text[MAX_NAME + 1024];
+	int n = 0;
+	while (fgets(line, sizeof(line), f)) {
+		chomp(line);
+		if (strncmp(line, "0x", 2) || split_tabs(line, fld, 4) < 3 || !isxdigit((uint8_t)fld[1][0])) {
+			continue;
+		}
+		uint64_t script = strtoull(fld[0], NULL, 16);
+		uint32_t h = (uint32_t)strtoul(fld[1], NULL, 16);
+		const char *base = name_or_text(h);
+		snprintf(text, sizeof(text), "%s%s%s", base ? base : "", base ? "; " : "", fld[2]);
+		map_put(&g_script_context, script << 32 | h, text);
+		n++;
+	}
+	fclose(f);
+	return n;
+}
+
+void names_set_script(uint32_t file_off) { g_current_script = file_off; }
+
+const char *hash_label(uint32_t h) {
+	const char *c = map_get(g_script_context, (uint64_t)g_current_script << 32 | h);
+	return c ? c : name_or_text(h);
+}
 
 const char *native_name(uint32_t rva) { return map_get(g_native_names, rva); }
 
@@ -232,10 +326,6 @@ int names_load_natives_catalog(const char *path) {
 		chomp(line);
 		int nf;
 		if (strncmp(line, "0x", 2) || (nf = split_tabs(line, fld, 8)) < 5 || !is_native_ident(fld[4])) {
-			continue;
-		}
-		/* descriptive `_` names that are only a best guess stay out of the decompiles */
-		if (fld[4][0] == '_' && nf > 5 && !strcmp(fld[5], "candidate")) {
 			continue;
 		}
 		map_put(&g_native_names, (uint32_t)strtoul(fld[0], NULL, 16), fld[4]);
@@ -279,7 +369,8 @@ int names_load_natives_md(const char *path) {
 			name[k++] = *s++;
 		}
 		name[k] = 0;
-		if (k < 3 || !is_native_ident(name)) {
+		/* a name cut short by a placeholder ("SET_ENTITY_<flag A>") is not a name; the catalog's is used */
+		if (k < 3 || name[k - 1] == '_' || !is_native_ident(name)) {
 			continue;
 		}
 		map_put(&g_native_names, (uint32_t)strtoul(cols[0] + 1, NULL, 16), name);

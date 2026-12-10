@@ -8,6 +8,7 @@
 #define ARENA_CHUNK (1u << 20)
 #define CASES 530
 #define SMALL_INT_LIMIT 0x10000
+#define DECIMAL_LIMIT 1000000 // unnamed values below print in decimal (a hash is this small 1 time in 4,300)
 #define FLOAT_EXP_MIN 0x70 // 2^-15
 #define FLOAT_EXP_MAX 0x98 // 2^25
 
@@ -117,7 +118,7 @@ static int looks_float(uint32_t c) {
 }
 
 const char *hash_comment(Lifter *L, uint32_t v) {
-	const char *n = v >= SMALL_INT_LIMIT ? hash_name(v) : NULL;
+	const char *n = v >= SMALL_INT_LIMIT ? hash_label(v) : NULL;
 	return n ? afmt(L, " /*%s*/", n) : "";
 }
 
@@ -130,14 +131,15 @@ static const char *int_text(Lifter *L, uint64_t c, int bits) {
 		                           : afmt(L, "0x%llxll", (unsigned long long)c);
 	}
 	uint32_t v = (uint32_t)c;
-	const char *name = hash_name(v);
+	const char *name = hash_label(v);
 	if (v >= SMALL_INT_LIMIT && name) {
 		return afmt(L, "0x%08x /*%s*/", v, name);
 	}
 	if (v >= 0xFFFF0000u) {
 		return afmt(L, "%d", (int32_t)v);
 	}
-	return v < SMALL_INT_LIMIT ? afmt(L, "%u", v) : afmt(L, "0x%08x", v);
+	int single_bit = (v & (v - 1)) == 0;
+	return v < SMALL_INT_LIMIT || (v < DECIMAL_LIMIT && !single_bit) ? afmt(L, "%u", v) : afmt(L, "0x%08x", v);
 }
 
 // Text of a value; constants are rendered as floats when used as floats (or when they look like one).

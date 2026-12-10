@@ -105,6 +105,10 @@ uint16_t rd16(const uint8_t *b);
 uint32_t rd32(const uint8_t *b);
 uint64_t rd64(const uint8_t *b);
 
+// ---- scrdec_tidy.c
+// Finds the setter functions (body `a0->u32_0 = a1;`) of every program; call once after loading.
+void tidy_find_setters(void);
+
 // ---- scrdec_names.c
 int names_load_script_names(const char *path);
 int names_load_hash_tsv(const char *path);
@@ -115,7 +119,14 @@ int names_load_engine_methods(const char *path);
 int names_load_engine_types(const char *path);
 int engine_vmethod(int type, int slot, int *owner, int *method);
 uint32_t engine_type_hash(int type);
+int names_load_text_tsv(const char *path);
+int names_load_script_context(const char *path);
+// Selects the script whose context hash_label uses.
+void names_set_script(uint32_t file_off);
 const char *hash_name(uint32_t h);
+/* The current script's context for a hash (with its name or text in front), else its name, else its
+ * English text in quotes (localization label), else NULL. */
+const char *hash_label(uint32_t h);
 const char *native_name(uint32_t rva);
 int engine_method(int type, int method, int *argc, int *retc, uint32_t *ret_type, uint32_t *name_hash);
 uint32_t joaat(const char *s);
