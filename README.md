@@ -6,18 +6,33 @@ the keys it needs from your own copy of the game executable. No keys or game dat
 ## Requirements
 
 - Python (tested with 3.14) with `pip install -r requirements.txt` (numpy, Pillow, PySide6, PyOpenGL, pefile, unicorn).
-- gcc and Capstone (`libcapstone`) for the C tools.
+- gcc and Capstone (`libcapstone`) for the C tools, libopus for `awc2wav`.
 
 ```
 gcc -O2 -o build/find_keybank tools/find_keybank.c
 gcc -O2 -o build/cryptfind    tools/cryptfind.c -lcapstone
 gcc -O2 -o build/vmfind       tools/vmfind.c    -lcapstone -lm
 gcc -O2 -o build/exe_strings  tools/exe_strings.c -lcapstone
+gcc -O2 -o build/awcids       tools/awcids.c
+gcc -O2 -o build/awc2wav      tools/awc2wav.c   -lopus
 ```
 
 `build/exe_strings "$RPF9_EXE" > strings.tsv` decodes the executable's XOR-obfuscated strings (decoder
 loops `byte ^ (index + C)`), one row per decode site: decoder address, string address or `code`, length,
 C, text.
+
+Audio banks (`ADAT`) are stored raw, so both audio tools read them in place from the archive, with the
+offsets from a decrypted `index.tsv`:
+
+```
+awk -F'\t' '$7=="41444154"{sub(/^0x/,"",$1); sub(/^0x/,"",$4); print $1, $4}' INDEX/index.tsv |
+    build/awcids "$RPF9_GAME/audio.rpf" > streams.tsv
+echo "out.wav BANK DATA_OFFSET DATA_SIZE" | build/awc2wav "$RPF9_GAME/audio.rpf"
+```
+
+`awcids` writes one row per stream: bank offset, 29-bit stream id, codec, samples, rate, data offset and
+size. `awc2wav` takes `out.wav bank data_offset data_size` lines (the first, sixth and seventh columns)
+and decodes Opus streams (codec `0b`, nearly all of them) to 16 kHz mono WAV.
 
 ## Settings
 
