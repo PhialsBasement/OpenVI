@@ -23,6 +23,9 @@ CHUNK = 0x10000
 MAX_MEMBER = 2 * 1024 * 1024 * 1024
 ZLIB_SECOND = (0x01, 0x5E, 0x9C, 0xDA)
 ENCRYPTION_RECORD = 0x286030A358A789FB
+# Per-member compressed-stream description {u32 offset to chunk descriptors, u16 count, u8, u8 mode}; the
+# reader takes the chunked path whenever a member has one and no ENCRYPTION_RECORD (sub_14141D8A0).
+COMPRESSION_RECORD = 0xE0C12D7A5D4884C5
 ZLIB_WBITS, DEFLATE_WBITS = 15, -15
 
 

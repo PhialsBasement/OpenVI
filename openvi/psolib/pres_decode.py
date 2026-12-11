@@ -3,8 +3,9 @@
 A parsed resource is a PSO laid out as a resource: instead of PSIN/LSCH/LENM sections, a header holds
 pointers (virtual base 0x50000000) to the same tables. Members, values and block | offset << 20
 references are exactly as in PSO, so decoding is pso_decode.Pso's.
-Header: +0x28 struct defs, +0x30 enum defs, +0x38 data blocks; their counts are u16 at +0x48, +0x4a,
-+0x4c. The first struct def has no instance; the root is the struct block no data references.
+Header: +0x20 the root's block number (1-based; equal to the one unreferenced struct block in all 400
+vehicle_metadata members checked), +0x28 struct defs, +0x30 enum defs, +0x38 data blocks; their counts
+are u16 at +0x48, +0x4a, +0x4c. The first struct def has no instance.
 
 usage: pres_decode.py FILE [names.json]
 """
@@ -19,7 +20,7 @@ from pso_decode import Pso  # noqa: E402
 VIRTUAL_BASE = 0x50000000   # system part
 GRAPHICS_BASE = 0x60000000  # graphics part, stored after the system part
 TAG, TAG_OFFSET = b'0DRP', 0x10
-STRUCTS_PTR, ENUMS_PTR, BLOCKS_PTR, COUNTS = 0x28, 0x30, 0x38, 0x48
+ROOT_BLOCK, STRUCTS_PTR, ENUMS_PTR, BLOCKS_PTR, COUNTS = 0x20, 0x28, 0x30, 0x38, 0x48
 STRUCT_DEF, ENUM_DEF, BLOCK_DEF, MEMBER, ENUM_VALUE = 32, 24, 16, 16, 16
 
 
@@ -39,6 +40,17 @@ class ParsedResource(Pso):
         self.enums = self._enums(enum_count)
         self.blocks = self._blocks(block_count)
         self.visiting, self.referenced = set(), set()
+
+    def root_block(self):
+        """The root's block (header +0x20, 1-based)."""
+        number = struct.unpack_from('<I', self.data, ROOT_BLOCK)[0]
+        if not 1 <= number <= len(self.blocks):
+            raise ValueError('root block %d out of range (%d blocks)' % (number, len(self.blocks)))
+        return self.blocks[number - 1]
+
+    def root(self):
+        block = self.root_block()
+        return self.struct_at(block['type'], block['pos'])
 
     def _position(self, address, size=0):
         """File position of a virtual address; raises on anything outside the file.

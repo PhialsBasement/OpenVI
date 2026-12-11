@@ -6,7 +6,7 @@ the keys it needs from your own copy of the game executable. No keys or game dat
 ## Requirements
 
 - Python (tested with 3.14) with `pip install -r requirements.txt` (numpy, Pillow, PySide6, PyOpenGL, pefile, unicorn).
-- gcc and Capstone (`libcapstone`) for the C tools, libopus for `awc2wav`.
+- gcc and Capstone (`libcapstone`) for the C tools, libopus for `awc2wav`, `7z` for `patch_stock_member.py`.
 
 ```
 gcc -O2 -o build/find_keybank tools/find_keybank.c
@@ -15,6 +15,7 @@ gcc -O2 -o build/vmfind       tools/vmfind.c    -lcapstone -lm
 gcc -O2 -o build/exe_strings  tools/exe_strings.c -lcapstone
 gcc -O2 -o build/awcids       tools/awcids.c
 gcc -O2 -o build/awc2wav      tools/awc2wav.c   -lopus
+gcc -O2 -o build/rpf9_algscan tools/rpf9_algscan.c
 ```
 
 `build/exe_strings "$RPF9_EXE" > strings.tsv` decodes the executable's XOR-obfuscated strings (decoder
@@ -129,7 +130,21 @@ cut 8e-5 m), and the header bounds equal the leaves. Mean time is 11 ms per stru
 terrain tiles are refused by the title (CRC and bounds fit, geometry hashes changed) or fit no drawable
 in this build.
 
+## Add-on packs and archive writing
+
+Tools to write RPF9 archives the game loads and to add a vehicle as its own pack, listed in
+`common.rpf`'s dlclist, without replacing a stock one: `rpf9_patch.py` (exe patches, table conversion
+and restore), `rpf9_write.py`, `rpf9_fixchains.py`, `rpf9_clone.py`, `patch_stock_member.py`,
+`build_addon_pack.py`, `revert_addon.sh`. Method, steps, what each part is for, and current limits
+(detail levels crash the spawn; add-on textures are open): [docs/ADDON.md](docs/ADDON.md).
+
+`rpf7.py` reads GTA V RPF7 archives left unencrypted (`OPEN`) by OpenIV, nested archives and resources
+included: `python3 rpf7.py dlc.rpf` lists, `python3 rpf7.py dlc.rpf PATH OUT` extracts.
+
 ## Tests
 
 Each `openvi/test_*.py` checks its reader against the game files (all settings above must be set):
-`for t in openvi/test_*.py; do python3 "$t"; done`. On Xbox 1.0.2.1 all 20 suites pass.
+`for t in openvi/test_*.py; do python3 "$t"; done`. Two take arguments and print their usage without
+them: `test_rpf9_fixchains.py FIXED.rpf PRISTINE.rpf` (a table-converted archive against stock) and
+`test_rpf9_clone.py DONOR NEW OUT/pack/NEW` (a built add-on pack). `test_rpf7.py` needs no game files.
+On Xbox 1.0.2.1 all 23 suites pass.
