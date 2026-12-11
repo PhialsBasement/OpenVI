@@ -135,7 +135,9 @@ in this build.
 Tools to write RPF9 archives the game loads and to add a vehicle as its own pack, listed in
 `common.rpf`'s dlclist, without replacing a stock one: `rpf9_patch.py` (exe patches, table conversion
 and restore), `rpf9_write.py`, `rpf9_fixchains.py`, `rpf9_clone.py`, `patch_stock_member.py`,
-`build_addon_pack.py`, `revert_addon.sh`. Method, steps, what each part is for, and current limits
+`build_addon_pack.py`, `revert_addon.sh`. Under larp, converted archives also need
+`patches/larp/0001-rpf9-identity.patch` (the exe patches applied in memory; see its README). Method,
+steps, what each part is for, and current limits
 (detail levels crash the spawn; add-on textures are open): [docs/ADDON.md](docs/ADDON.md).
 
 `rpf7.py` reads GTA V RPF7 archives left unencrypted (`OPEN`) by OpenIV, nested archives and resources

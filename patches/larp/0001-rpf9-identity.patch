@@ -1,0 +1,89 @@
+diff --git a/apps/larp/src/main.rs b/apps/larp/src/main.rs
+index 72baa046..aad62417 100644
+--- a/apps/larp/src/main.rs
++++ b/apps/larp/src/main.rs
+@@ -18,6 +18,7 @@ mod mods;
+ #[cfg(windows)]
+ mod nvprofile;
+ mod pieces;
++mod rpf_identity;
+ mod run;
+ mod shader;
+ mod startup_report;
+diff --git a/apps/larp/src/rpf_identity.rs b/apps/larp/src/rpf_identity.rs
+new file mode 100644
+index 00000000..bcb16c4f
+--- /dev/null
++++ b/apps/larp/src/rpf_identity.rs
+@@ -0,0 +1,59 @@
++//! Lets the title read RPF9 archives whose tables of contents were rewritten
++//! by the rpf9 toolset (`rpf9_patch.py toc-all`): their tables are in the
++//! identity (running-XOR) form, which the title reads once its table cipher
++//! is the identity and the archive signature check passes. Applied in memory,
++//! so the executable on disk (and its hash, which picks the hooks) is the
++//! original. Only when the install says its archives were converted: the
++//! marker file [`MARKER`] in the game folder, which the toolset's revert
++//! removes. A stock install is never patched.
++
++use std::path::Path;
++
++/// The marker file in the game folder.
++const MARKER: &str = "rpf9-identity";
++
++/// One in-memory code patch: title RVA, the bytes there, what replaces them.
++struct Patch {
++    rva: usize,
++    old: &'static [u8],
++    new: &'static [u8],
++    what: &'static str,
++}
++
++/// Build 1.0.2.1 (the hooks' build). The signature check returns 1
++/// (`mov eax, 1; ret`); the table cipher copies its 16-byte block
++/// unchanged (`movups xmm0, [rcx]; movups [rdx], xmm0; ret`).
++const PATCHES: [Patch; 2] = [
++    Patch {
++        rva: 0x28C_E530,
++        old: &[0x56, 0x48, 0x83, 0xEC, 0x20, 0x83],
++        new: &[0xB8, 0x01, 0x00, 0x00, 0x00, 0xC3],
++        what: "archive signature check",
++    },
++    Patch {
++        rva: 0x564_2C50,
++        old: &[0x48, 0x89, 0x5C, 0x24, 0x08, 0x48, 0x89],
++        new: &[0x0F, 0x10, 0x01, 0x0F, 0x11, 0x02, 0xC3],
++        what: "archive table cipher",
++    },
++];
++
++/// Patches the title for converted archives when `game_dir` has [`MARKER`].
++/// Call before the title runs.
++pub fn install(blake3_hex: &str, base: usize, game_dir: &Path) {
++    if !game_dir.join(MARKER).exists() {
++        return;
++    }
++    if larp_game::hooks::hooks(blake3_hex).is_none() {
++        tracing::warn!("rpf9 identity: {MARKER} is there but this build is unknown; archives left as they are");
++        return;
++    }
++    for p in &PATCHES {
++        // SAFETY: the known build, mapped at `base`, no title code running yet;
++        // `patch` checks the bytes before it writes.
++        match unsafe { larp_loader::patch(base + p.rva, p.old, p.new) } {
++            Ok(()) => println!("rpf9 identity  {} patched (title+{:#x})", p.what, p.rva),
++            Err(e) => tracing::warn!("rpf9 identity: {} at title+{:#x} not patched: {e}", p.what, p.rva),
++        }
++    }
++}
+diff --git a/apps/larp/src/run.rs b/apps/larp/src/run.rs
+index a2f48542..a0b63580 100644
+--- a/apps/larp/src/run.rs
++++ b/apps/larp/src/run.rs
+@@ -293,6 +293,7 @@ pub fn run(
+     crate::hooks::speech(&hash, image.base());
+     crate::hooks::video_planes(&hash, image.base());
+     crate::heap_events::heap_events(&hash, image.base());
++    crate::rpf_identity::install(&hash, image.base(), title_dir);
+     // Direct 1:1 mouse camera (`LARP_MOUSE_CAMERA=direct`), before the title runs.
+     // SAFETY: the mapped title image; no title thread runs yet.
+     unsafe { larp_hle::mousehook::install(image.base()) };

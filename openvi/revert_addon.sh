@@ -1,7 +1,7 @@
 #!/bin/sh
 # Undo an add-on pack on an install: unlist it from common.rpf's dlclist and delete its folder.
-# With --all, also put back every converted archive table (*.rpf.tocbak journals) and an exe patched
-# on disk (game_scarlett_master.exe.orig), returning the install to stock.
+# With --all, also put back every converted archive table (*.rpf.tocbak journals), an exe patched
+# on disk (game_scarlett_master.exe.orig) and remove the larp marker file, returning the install to stock.
 # usage: sh revert_addon.sh GAME_DIR NEW [--all]      (run from openvi/, with the RPF9_* settings set)
 set -e
 L="${1:?usage: revert_addon.sh GAME_DIR NEW [--all]}"
@@ -25,5 +25,6 @@ if [ "$3" = "--all" ]; then
     mv -f "$L/game_scarlett_master.exe.orig" "$L/game_scarlett_master.exe"
     echo "exe restored"
   fi
+  rm -f "$L/rpf9-identity"
 fi
 echo done

@@ -7,8 +7,10 @@ Two exe patches, both sites found from the exe itself (no build-specific offsets
     rpf9_roles.py) becomes `movups xmm0,[rcx]; movups [rdx],xmm0; ret`.
 With the cipher patched, every archive table must be re-encoded for it (rpf9_fixchains: the game decrypts
 a table as three CBC chains); `toc-all` does that in place, keeping member data untouched, and journals
-the original table bytes so `restore` can put them back. A loader that applies these patches in memory
-instead can skip `exe` (an exe changed on disk has a different hash).
+the original table bytes so `restore` can put them back. Under larp, do not use `exe`: an exe changed on
+disk has a different hash and larp then places none of its hooks; larp applies the same two patches in
+memory instead (patches/larp/0001-rpf9-identity.patch, enabled by an `rpf9-identity` file in the game
+folder).
 
 usage:
   rpf9_patch.py exe     GAME/game_scarlett_master.exe     # patch the exe (writes .orig backup)

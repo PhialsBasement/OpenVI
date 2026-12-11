@@ -25,14 +25,19 @@ add-on textures are not solved yet (see "Limits and open questions").
 Settings as in the README (`RPF9_GAME`, `RPF9_EXE`, `RPF9_CRYPT_CFG`, `RPF9_KEYBANK`); run from
 `openvi/`. Needs `7z` for `patch_stock_member.py`.
 
-1. Once per install, with the game closed:
+1. Once per install, with the game closed, convert every archive's tables:
 
-       python3 rpf9_patch.py exe "$RPF9_GAME/game_scarlett_master.exe"     # writes .orig
        for f in "$RPF9_GAME"/*.rpf "$RPF9_GAME"/pack/*/*.rpf; do python3 rpf9_patch.py toc-all "$f"; done
 
    `toc-all` converts the archive's tables (nested ones too) in place and journals the original bytes
-   in `ARCHIVE.rpf.tocbak`; `rpf9_patch.py restore ARCHIVE.rpf` puts them back. A loader that applies
-   the two exe patches in memory can skip the `exe` step.
+   in `ARCHIVE.rpf.tocbak`; `rpf9_patch.py restore ARCHIVE.rpf` puts them back. Then the exe must read
+   them, with two patches (signature check returns 1, table cipher becomes the identity):
+   - **under larp**: apply `patches/larp/0001-rpf9-identity.patch` to larp and create the marker file
+     `"$RPF9_GAME/rpf9-identity"`; larp then patches the exe in memory. Do **not** patch the exe on disk:
+     its hash changes, larp places none of its hooks, and the game does not boot.
+   - otherwise: `python3 rpf9_patch.py exe "$RPF9_GAME/game_scarlett_master.exe"` (writes `.orig`).
+
+   Without one of the two, the converted archives cannot be read and the game does not boot.
 2. Build and check (no game needed):
 
        python3 build_addon_pack.py ambulance NEW OUT
@@ -46,7 +51,7 @@ Settings as in the README (`RPF9_GAME`, `RPF9_EXE`, `RPF9_CRYPT_CFG`, `RPF9_KEYB
 
 4. Launch and spawn model `NEW` (its 64-bit murmur name hash, `rpf9_namehash.name_hash`).
 5. Revert: `sh revert_addon.sh "$RPF9_GAME" NEW` (unlist and delete the pack); add `--all` to also
-   restore every converted table and the exe.
+   restore every converted table and the exe and remove the larp marker.
 
 ## Why each part is needed
 
