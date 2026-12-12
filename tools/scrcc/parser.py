@@ -1,0 +1,371 @@
+"""Recursive-descent parser: tokens -> AST (plain classes, one per construct)."""
+from lexer import CompileError
+
+VALUE_TYPES = ("int", "float", "bool", "var")
+BUILTIN_TYPES = VALUE_TYPES + ("void",)
+
+
+class Node:
+    def __init__(self, line, **fields):
+        self.line = line
+        self.__dict__.update(fields)
+
+
+class Program:
+    def __init__(self):
+        self.name = None
+        self.statics = []      # Node(name, type)
+        self.natives = {}      # name -> Node(ret, params, rva)
+        self.funcs = []        # Node(name, ret, params, body)
+        self.entry = None
+        self.imports = []      # Node(hash, alias)
+        self.classes = []      # Node(name, base, fields, methods)
+        self.template = None   # Node(offset)
+        self.replaces = {}     # template code offset -> our function name
+
+
+# binary operators by precedence level, lowest first
+LEVELS = [["||"], ["&&"], ["|"], ["^"], ["&"], ["==", "!="], ["<", ">", "<=", ">="], ["+", "-"], ["*", "/", "%"]]
+
+
+class Parser:
+    def __init__(self, tokens):
+        self.tokens, self.pos = tokens, 0
+        self.consts = {}       # name -> literal Node, substituted where the name is used
+
+    # --- token helpers ---
+    def peek(self, offset=0):
+        return self.tokens[self.pos + offset]
+
+    def next(self):
+        tok = self.tokens[self.pos]
+        self.pos += 1
+        return tok
+
+    def at(self, text):
+        return self.peek().text == text and self.peek().kind in ("keyword", "symbol")
+
+    def accept(self, text):
+        if self.at(text):
+            return self.next()
+        return None
+
+    def expect(self, text):
+        tok = self.next()
+        if tok.text != text or tok.kind not in ("keyword", "symbol"):
+            raise CompileError(tok.line, "expected %r, found %r" % (text, tok.text))
+        return tok
+
+    def expect_name(self):
+        tok = self.next()
+        if tok.kind != "name":
+            raise CompileError(tok.line, "expected a name, found %r" % tok.text)
+        return tok
+
+    def expect_type(self, allow_void=False):
+        tok = self.next()
+        if tok.kind == "name":
+            return tok.text                      # a class name: checked by the code generator
+        allowed = VALUE_TYPES + (("void",) if allow_void else ())
+        if tok.text not in allowed:
+            raise CompileError(tok.line, "expected a type, found %r" % tok.text)
+        return tok.text
+
+    def class_ref(self):
+        """A class: own `Name`, `object` (the engine root), or `alias[0xIDX]` (a library's class by index)."""
+        tok = self.next()
+        if tok.text == "object":
+            return Node(tok.line, kind="root")
+        if tok.kind != "name":
+            raise CompileError(tok.line, "expected a class, found %r" % tok.text)
+        if self.accept("["):
+            index = self.integer()
+            self.expect("]")
+            return Node(tok.line, kind="libclass", lib=tok.text, index=index)
+        return Node(tok.line, kind="ownclass", name=tok.text)
+
+    def integer(self):
+        tok = self.next()
+        if tok.kind not in ("int", "hex"):
+            raise CompileError(tok.line, "expected a number, found %r" % tok.text)
+        return int(tok.text, 0)
+
+    # --- top level ---
+    def program(self):
+        prog = Program()
+        while self.peek().kind != "end":
+            self.declaration(prog)
+        return prog
+
+    def declaration(self, prog):
+        tok = self.peek()
+        if self.accept("script"):
+            name = self.next()
+            if name.kind != "string":
+                raise CompileError(name.line, "script name must be a string")
+            prog.name = name.text.strip('"')
+            self.expect(";")
+        elif self.accept("const"):
+            self.const_decl(tok.line)
+        elif self.accept("static"):
+            vtype = self.expect_type()
+            name = self.expect_name()
+            self.expect(";")
+            prog.statics.append(Node(tok.line, name=name.text, type=vtype))
+        elif self.accept("native"):
+            prog_native = self.native_decl(tok.line)
+            prog.natives[prog_native.name] = prog_native
+        elif self.accept("func"):
+            prog.funcs.append(self.func_decl(tok.line))
+        elif self.accept("template"):
+            prog.template = Node(tok.line, offset=self.integer())
+            self.expect(";")
+        elif self.accept("replace"):
+            offset = self.integer()
+            self.expect("=")
+            prog.replaces[offset] = self.expect_name().text
+            self.expect(";")
+        elif self.accept("class"):
+            prog.classes.append(self.class_decl(tok.line))
+        elif self.accept("import"):
+            name_hash = self.integer()
+            self.expect("as")
+            prog.imports.append(Node(tok.line, hash=name_hash, alias=self.expect_name().text))
+            self.expect(";")
+        elif self.accept("entry"):
+            prog.entry = Node(tok.line, name=self.expect_name().text)
+            self.expect(";")
+        else:
+            raise CompileError(tok.line, "expected a declaration, found %r" % tok.text)
+
+    def params(self):
+        self.expect("(")
+        params = []
+        while not self.accept(")"):
+            if params:
+                self.expect(",")
+            vtype = self.slot_type()
+            name = self.peek().text if self.peek().kind == "name" else None
+            if name:
+                self.next()
+            params.append(Node(self.peek().line, name=name, type=vtype))
+        return params
+
+    def class_decl(self, line):
+        name = self.expect_name().text
+        self.expect(":")
+        base = self.class_ref()
+        self.expect("{")
+        fields, methods = [], []
+        while not self.accept("}"):
+            tok = self.peek()
+            if self.accept("method"):
+                slot = "new" if self.accept("new") else self.integer()
+                self.expect("=")
+                methods.append(Node(tok.line, slot=slot, func=self.expect_name().text))
+            else:
+                vtype = self.expect_type()
+                fields.append(Node(tok.line, name=self.expect_name().text, type=vtype))
+            self.expect(";")
+        return Node(line, name=name, base=base, fields=fields, methods=methods)
+
+    def const_decl(self, line):
+        vtype = self.expect_type()
+        name = self.expect_name().text
+        self.expect("=")
+        negative = self.accept("-")
+        value = self.primary()
+        if value.kind not in ("int", "float") or (vtype == "float") != (value.kind == "float"):
+            raise CompileError(line, "const %s %s needs a %s literal" % (vtype, name, vtype))
+        if name in self.consts:
+            raise CompileError(line, "const %s defined twice" % name)
+        value.value = -value.value if negative else value.value
+        self.consts[name] = value
+        self.expect(";")
+
+    def slot_type(self, allow_void=False):
+        """A type, or var[N] for an N-slot value."""
+        vtype = self.expect_type(allow_void=allow_void)
+        if self.accept("["):
+            vtype = "blk:%d" % self.integer()
+            self.expect("]")
+        return vtype
+
+    def native_decl(self, line):
+        ret = self.slot_type(allow_void=True)
+        name = self.expect_name().text
+        params = self.params()
+        self.expect("=")
+        rva = self.integer()
+        self.expect(";")
+        return Node(line, name=name, ret=ret, params=params, rva=rva)
+
+    def func_decl(self, line):
+        ret = self.slot_type(allow_void=True)
+        name = self.expect_name().text
+        params = self.params()
+        return Node(line, name=name, ret=ret, params=params, body=self.block())
+
+    # --- statements ---
+    def block(self):
+        self.expect("{")
+        body = []
+        while not self.accept("}"):
+            body.append(self.statement())
+        return body
+
+    def statement(self):
+        tok = self.peek()
+        is_class_local = tok.kind == "name" and self.peek(1).kind == "name"
+        if (tok.text in VALUE_TYPES and tok.kind == "keyword") or is_class_local:
+            vtype = self.next().text
+            name = self.expect_name().text
+            if self.accept("["):
+                vtype = "blk:%d" % self.integer()
+                self.expect("]")
+            init = self.expression() if self.accept("=") else None
+            self.expect(";")
+            return Node(tok.line, kind="local", name=name, type=vtype, init=init)
+        if self.accept("if"):
+            self.expect("(")
+            cond = self.expression()
+            self.expect(")")
+            then = self.block()
+            other = None
+            if self.accept("else"):
+                other = [self.statement()] if self.at("if") else self.block()
+            return Node(tok.line, kind="if", cond=cond, then=then, other=other)
+        if self.accept("while"):
+            self.expect("(")
+            cond = self.expression()
+            self.expect(")")
+            return Node(tok.line, kind="while", cond=cond, body=self.block())
+        if self.accept("return"):
+            if self.accept("{"):
+                values = [self.expression()]
+                while self.accept(","):
+                    values.append(self.expression())
+                self.expect("}")
+                self.expect(";")
+                return Node(tok.line, kind="return_multi", values=values)
+            value = None if self.at(";") else self.expression()
+            self.expect(";")
+            return Node(tok.line, kind="return", value=value)
+        if self.accept("break") or self.accept("continue"):
+            self.expect(";")
+            return Node(tok.line, kind=tok.text)
+        if tok.kind == "name" and self.peek(1).text in ("=", "+=", "-=", "*=", "/="):
+            name = self.next().text
+            op = self.next().text
+            value = self.expression()
+            self.expect(";")
+            if op != "=":
+                value = Node(tok.line, kind="binary", op=op[0], left=Node(tok.line, kind="name", name=name),
+                             right=value)
+            return Node(tok.line, kind="assign", name=name, value=value)
+        expr = self.expression()
+        if expr.kind == "field" and self.accept("="):
+            value = self.expression()
+            self.expect(";")
+            return Node(tok.line, kind="setfield", target=expr, value=value)
+        self.expect(";")
+        return Node(tok.line, kind="expr", expr=expr)
+
+    # --- expressions ---
+    def expression(self, level=0):
+        if level == len(LEVELS):
+            return self.unary()
+        left = self.expression(level + 1)
+        while self.peek().kind == "symbol" and self.peek().text in LEVELS[level]:
+            op = self.next()
+            right = self.expression(level + 1)
+            left = Node(op.line, kind="binary", op=op.text, left=left, right=right)
+        return left
+
+    def unary(self):
+        tok = self.peek()
+        if self.accept("-") or self.accept("!"):
+            return Node(tok.line, kind="unary", op=tok.text, operand=self.unary())
+        if self.accept("&"):
+            return Node(tok.line, kind="addr", name=self.expect_name().text)
+        expr = self.primary()
+        while self.at("."):
+            dot = self.next()
+            expr = Node(dot.line, kind="field", obj=expr, name=self.expect_name().text)
+        return expr
+
+    def call_args(self):
+        args = []
+        while not self.accept(")"):
+            if args:
+                self.expect(",")
+            args.append(self.expression())
+        return args
+
+    def primary(self):
+        tok = self.next()
+        if tok.text == "new" and tok.kind == "keyword":
+            cls = self.class_ref()
+            self.expect("(")
+            self.expect(")")
+            return Node(tok.line, kind="new", cls=cls)
+        if tok.text in ("new_with", "box") and tok.kind == "name" and self.accept("("):
+            cls = self.class_ref()
+            args = []
+            if self.accept(","):
+                args = self.call_args()
+            else:
+                self.expect(")")
+            return Node(tok.line, kind=tok.text, cls=cls, args=args)
+        if tok.text == "vcall" and tok.kind == "name" and self.accept("("):
+            obj = self.expression()
+            self.expect(",")
+            cls = self.class_ref()
+            self.expect(",")
+            slot = self.integer()
+            args = []
+            if self.accept(","):
+                args = self.call_args()
+            else:
+                self.expect(")")
+            return Node(tok.line, kind="vcall", obj=obj, cls=cls, slot=slot, args=args)
+        if tok.kind in ("int", "hex"):
+            return Node(tok.line, kind="int", value=int(tok.text, 0))
+        if tok.kind == "float":
+            return Node(tok.line, kind="float", value=float(tok.text.rstrip("f")))
+        if tok.text in ("true", "false"):
+            return Node(tok.line, kind="int", value=int(tok.text == "true"), bool=True)
+        if tok.text == "(":
+            expr = self.expression()
+            self.expect(")")
+            return expr
+        if tok.kind == "name" and tok.text in self.consts and not self.at("("):
+            literal = self.consts[tok.text]
+            return Node(tok.line, kind=literal.kind, value=literal.value)
+        is_cast = tok.text in ("int", "float") and tok.kind == "keyword"
+        if (tok.kind == "name" or is_cast) and self.at("("):
+            self.next()
+            args = []
+            while not self.accept(")"):
+                if args:
+                    self.expect(",")
+                args.append(self.expression())
+            return Node(tok.line, kind="call", name=tok.text, args=args)
+        if tok.kind == "name" and self.accept("::"):
+            func = self.expect_name()
+            if not func.text.startswith("func_"):
+                raise CompileError(func.line, "library calls are written <import>::func_<hex offset>")
+            self.expect("(")
+            args = []
+            while not self.accept(")"):
+                if args:
+                    self.expect(",")
+                args.append(self.expression())
+            return Node(tok.line, kind="libcall", lib=tok.text, offset=int(func.text[5:], 16), args=args)
+        if tok.kind == "name":
+            return Node(tok.line, kind="name", name=tok.text)
+        raise CompileError(tok.line, "unexpected %r" % tok.text)
+
+
+def parse(tokens):
+    return Parser(tokens).program()

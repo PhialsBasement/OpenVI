@@ -1,0 +1,546 @@
+// Deathwish ending, part 1: runs alongside the modded billionairefinale (Xbox). When the finale's
+// release block marks the player (decor SIGNAL_KEY = SIGNAL), this switches to Jason, puts a Dodo at
+// the Maroon Key docks and gives the objective "Go to the location" on it, then "Get in the plane" within
+// 30 m. Patterns: objectives as missions/beacon.scr (0x2d39000 func_023c3) with the text in line +0x84
+// (stuntpromoterplane func at @048c6), vehicle creation as gta6-mod-menu script/spawner.scr.
+script "deathwish";
+
+import 0x08d17348 as shared;
+import 0x48391b87 as s2049000;
+import 0xbab1b2fb as WorldEvents;
+
+native var[2] PLAYER_PED_ID() = 0x04504480;
+native var[2] GET_ENTITY_COORDS(var[2] entity, int alive) = 0x03c09d00;
+native void SET_TICK(var delegate) = 0x03ddf310;
+native var[2] CREATE_NEW_SCRIPTED_CONVERSATION() = 0x04bf3240;
+native void ADD_PED_FOR_DIALOGUE(var[2] conversation, int slot, var[2] ped) = 0x04bf0ae0;
+native void CLEAR_SCRIPTED_SCENE_SLOT(var[2] conversation, int slot) = 0x04bf2a40;
+native void PLAY_SCRIPTED_SCENE_SLOT(var[2] conversation, var definition, var text, int slot, int a, int b) = 0x04bf99b0;
+native int DECOR_GET_INT(var[2] entity, int key) = 0x03cda430;
+native int DECOR_SET_INT(var[2] entity, int key, int value) = 0x03cda220;
+native int GET_PLAYER_INDEX() = 0x04501320;
+native var[2] GET_VEHICLE_PED_IS_IN(var[2] ped, int entering) = 0x04bf5050;
+native int GET_CURRENT_PROTAGONIST() = 0x044fefd0;
+native void SET_PLAYER_ACTION_SCRIPT_FLAG(int action, int flag, int reason) = 0x044fd680;
+native void FREEZE_ENTITY_POSITION(var[2] entity, int frozen) = 0x03c08a00;
+native void DETACH_ENTITY(var[2] entity, int dynamic, int collision) = 0x03c071e0;
+native int IS_ENTITY_ATTACHED(var[2] entity) = 0x03c0dc90;   // as func_163d1 tests before its DETACH_ENTITY
+native var[2] GET_PED_GROUP_INDEX(var[2] ped) = 0x04bcc890;
+native void SET_PED_AS_GROUP_MEMBER(var[2] ped, var[2] group) = 0x04bd7b80;
+native void SET_PED_WANTED_LEVEL(var[2] ped, int level) = 0x03e91db0;
+native int IS_ENTITY_DEAD(var[2] entity) = 0x03c0ddb0;
+native void SET_ENTITY_INVINCIBLE(var[2] entity, int invincible) = 0x03c14370;
+native void CLEAR_PED_WANTED_LEVEL(var[2] ped) = 0x03e83400;
+native int TRIGGER_MUSIC_EVENT(int event) = 0x04bfa2b0;
+// (weather, set_current, set_next, timed, seconds, no_temporal_history, reset_transition), as scripts call it
+native void SET_WEATHER_TYPE_OVERRIDE(int weather, int current, int next, int timed, float seconds, int p5,
+                                      int p6) = 0x03e920d0;   // also TRUE when the entity is gone (sub_140437550)
+native var CREATE_UI_MESSAGE_WITH_ARGS(int flags, int message, var args) = 0x037589b0;   // args may be 0 (sub_143758B00)
+native void UI_SEND_MESSAGE(var message) = 0x044cd4f0;
+native void UI_SET_DISPLAY_TIME(int milliseconds) = 0x044ccca0;
+native void CLEAR_PED_PRIMARY_AND_SECONDARY_TASKS(var[2] ped, int stop_anims, int p2) = 0x044bd630;
+native void SET_PED_CONFIG_FLAG(var[2] ped, int flag, int value) = 0x04bd8670;
+// Unnamed natives the finale's mission cleanup calls on Jason, with its arguments (func_163d1).
+native void CLEANUP_04BC9C30(var[2] ped, int p1, float p2) = 0x04bc9c30;
+native void CLEANUP_04BF8080(var[2] ped, int hash) = 0x04bf8080;
+native int PED_PLAYER_ACTION(var[2] ped) = 0x04c14c00;          // sub_144C1DF30: the ped's action slot - 1
+native void CLEANUP_044FD720(int action, int value) = 0x044fd720;  // sub_14451B700 on that action
+native void RESET_PED_VEHICLE_STATE(var[2] ped) = 0x04bf3760;   // sub_144C0C290: vehicle component +1232, state 4
+native var[2] GET_VEHICLE_DRIVER(var[2] vehicle) = 0x04a82e70;
+// Handler sub_1444C9F90: ped +0x00, vehicle +0x10, position +0x20, speed +0x30, style +0x38, stop +0x40,
+// mode +0x48 -> sub_1444D7470. s151c000 func_10525f drives companions with it.
+native void TASK_VEHICLE_DRIVE_TO_COORD(var[2] ped, var[2] vehicle, var[2] position, float speed, int style,
+                                        float stop_distance, int mode) = 0x044c9f90;
+native int GET_PLAYER_CHARACTER(int player) = 0x04500a90;
+native var CHANGE_PLAYER_CHARACTER(int character, int a, int b, int c, var awaiter, int tag) = 0x044fce20;
+native void CLEAR_AREA(var[2] position, float radius, int flags) = 0x03e82f40;
+native void MODEL_ASSET_ID(int model, var asset_out, var index_out) = 0x04a8c4f0;
+native var CREATE_VEHICLE(var[12] params, var awaiter, int tag) = 0x04a80260;
+
+class Deathwish : object {
+    int state;
+    int waited;
+    int dodo_lo;               // the Dodo's handle, from the CREATE_VEHICLE request (+0x28, as gta6-mod-menu's spawner)
+    int dodo_hi;
+    int lucia_lo;              // Lucia's ped, saved while she is still the player (at the focus-end signal)
+    int lucia_hi;
+    var request;               // the vehicle request while waiting
+    var objective_lo;          // the objective's conversation handle, two slots
+    var objective_hi;
+    int closing_in;            // set once within CLOSE_IN_DISTANCE of Camila (action music)
+}
+
+// The finale's release block sets this decor on the player (billionairefinale mod).
+const int SIGNAL_KEY = 0x4c481189;
+const int SIGNAL = 0x7777;
+
+const int PLAYER_JASON = 0x072b3ff4;
+const int DODO = 0xca495705;
+
+// Where the Maroon Key docks dinghy spawns (read in game 2026-12-12); heading in degrees for CREATE_VEHICLE.
+const float DODO_X = -4228.772;
+const float DODO_Y = -6736.181;
+const float DODO_Z = 0.896;
+const float DODO_HEADING = 10.37;       // the dinghy's 280.37, turned 90 degrees counter-clockwise
+const float CLEAR_RADIUS = 5.0;          // metres; removes the dinghy (console test 2026-12-12)
+const int CLEAR_FLAGS = 0xb5c0583;
+const float NEAR_PLANE = 30.0;           // metres: "Get in the plane" from here
+
+// Labels from the always-loaded "global" text block; mission blocks (mtl_pain's "Go to the docks",
+// csc_stu_plane's "Get in the plane") aren't loaded in the finale and show nothing.
+const int GO_TO_DOCKS = 0x734a6b58;      // "Go to the ~o~location~s~"
+const int GET_IN_PLANE = 0x2dd2690f;     // "Get in the ~o~plane~s~"
+const int LINE_ID = 0x67e4d2d0;          // the usual objective line id
+const int TEXT_ID = 0x79301c77;          // the text record's default id
+
+// s2049000 classes in this program's numbering: its first class id (29309, one own class) + index.
+const int VEHICLE_PROMISE = 32119;       // + 2810, as CREATE_VEHICLE callers pass
+const int SWITCH_PROMISE = 29559;        // + 250, as _CHANGE_PLAYER_CHARACTER callers pass
+
+const int WAIT_SIGNAL = 0;
+const int SWITCHING = 2;
+const int SPAWNING = 3;
+const int TO_DOCKS = 4;
+const int AT_PLANE = 5;
+const int BOARDED = 6;                   // Jason is in the Dodo, waiting for Lucia
+const int FLEEING = 7;                   // both aboard: "Lose the cops"
+const int ESCAPED = 8;                   // cops lost: take out Camila at the VDPD
+const int LEAVING = 9;                   // Camila is dead: "Leave the area"
+const int DONE = 10;                     // far enough: the finale rolls the credits
+
+
+
+// Jason's drive from the focus end to the docks; style, stop distance and mode as s151c000 @1052d3.
+const float DRIVE_SPEED = 25.0;          // m/s
+const int DRIVE_STYLE = 0x800000;
+const float DRIVE_STOP = 15.0;           // metres
+const int DRIVE_MODE = 4;
+
+const int SWITCH_FRAMES = 300;           // ~10 s
+const int SPAWN_FRAMES = 300;
+
+// Diagnostic: the state, as 100 + state, in a decor on the player, read with the ViceHook console
+// (DECOR_GET_INT player 0x4ae1a221). Unregistered keys don't stick; 0x4ae1a221 is the registered int
+// decor scripts use as a "busy until" game time on peds, and 100..105 ms is long past, so it's inert.
+const int DEBUG_KEY = 0x4ae1a221;
+const int DEBUG_BASE = 100;
+
+func void set_state(Deathwish self, int state) {
+    self.state = state;
+    DECOR_SET_INT(PLAYER_PED_ID(), DEBUG_KEY, DEBUG_BASE + state);
+}
+
+func var[2] objective_of(Deathwish self) {
+    var handle[2];
+    store64(&handle, 0, self.objective_lo);
+    store64(&handle, 8, self.objective_hi);
+    return handle;
+}
+
+func var objective_text(int label) {
+    var lines = box(s2049000[0x63e], 1);
+    var line = aref(lines, 0);
+    s2049000::func_11e2b(line, LINE_ID);
+    store32(line, 0x84, label);
+    var text = new s2049000[0x4b7]();
+    s2049000::func_11e2b(ptradd(text, 8), TEXT_ID);
+    store_ref(text, 0xf8, lines);
+    store32(text, 0x6c, 2);
+    return text;
+}
+
+func var position_target(float x, float y, float z) {
+    var position = new s2049000[0x27]();
+    store32(position, 8, 0);
+    store32(position, 0xa8, x);
+    store32(position, 0xac, y);
+    store32(position, 0xb0, z);
+    var styles = box(s2049000[0xf84], 3);
+    aset(styles, 0, 0x6097d231);
+    aset(styles, 1, 0xda5e1f53);
+    aset(styles, 2, 0xedf7d6cb);
+    storeblk(position, 0x18, WorldEvents::func_142a3(1, 1, 0, 0, 1, 0, styles, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+                                                    0, 0, 0, 0, 0, 0, 0, 0));
+    var target = new shared[0x4373]();
+    store_ref(target, 0x28, position);
+    var flags = new s2049000[0xc1f]();
+    store32(flags, 8, 0);
+    store32(flags, 0xc, 0);
+    store_ref(target, 0x30, flags);
+    return target;
+}
+
+// The dialogue the objectives play on: made once with the player as speaker 0, then reused
+// (0x2d39000 func_023c3 does the same; it never deletes it between objectives).
+func void make_dialogue(Deathwish self) {
+    if (self.objective_lo != 0 || self.objective_hi != 0) {
+        return;
+    }
+    var handle[2] = CREATE_NEW_SCRIPTED_CONVERSATION();
+    ADD_PED_FOR_DIALOGUE(handle, 0, PLAYER_PED_ID());
+    self.objective_lo = load64(&handle, 0);
+    self.objective_hi = load64(&handle, 8);
+}
+
+// Replaces whatever objective plays in slot 0 with this one.
+func void show_objective_at(Deathwish self, int label, float x, float y, float z) {
+    make_dialogue(self);
+    var handle[2] = objective_of(self);
+    CLEAR_SCRIPTED_SCENE_SLOT(handle, 0);
+    var target = position_target(x, y, z);
+    var text = objective_text(label);
+    vcall(target, s2049000[0x7ba], 4, handle, 0);
+    PLAY_SCRIPTED_SCENE_SLOT(handle, vcall(target, s2049000[0x7ba], 5), text, 0, -1, 0);
+}
+
+func void show_objective(Deathwish self, int label) {
+    show_objective_at(self, label, DODO_X, DODO_Y, DODO_Z);
+}
+
+func bool player_within(float x, float y, float radius) {
+    var at[2] = GET_ENTITY_COORDS(PLAYER_PED_ID(), 0);
+    float dx = load32(&at, 0);
+    float dy = load32(&at, 4);
+    dx = dx - x;
+    dy = dy - y;
+    return dx * dx + dy * dy < radius * radius;
+}
+
+// Jason keeps driving the player's car, now toward the Dodo's spot (the finale's release cleared his
+// drive task). He is taken as the car's driver: _GET_CHARACTER_BY_NAME would claim his character for
+// this thread, which sets the switch controller's "other protagonist held" bit and blocks the switch.
+func void drive_jason_to_docks() {
+    var car[2] = GET_VEHICLE_PED_IS_IN(PLAYER_PED_ID(), 0);
+    var jason[2] = GET_VEHICLE_DRIVER(car);
+    var at[2];
+    store32(&at, 0, DODO_X);
+    store32(&at, 4, DODO_Y);
+    store32(&at, 8, DODO_Z);
+    TASK_VEHICLE_DRIVE_TO_COORD(jason, car, at, DRIVE_SPEED, DRIVE_STYLE, DRIVE_STOP, DRIVE_MODE);
+}
+
+// The finale's release block (mod13) frees Lucia, the protagonist at focus end; after the switch Jason
+// gets the same: unfrozen, detached, and the finale's action script flags 0-2 set back on him.
+const int FINALE = 0xde343eee;           // billionairefinale, the reason tag of its action flags
+
+// The ped config flags the finale's mission cleanup (func_163d1 @166d6..@16da6) clears on Jason.
+func void clear_finale_ped_flags(var[2] ped) {
+    var flags = box(s2049000[0xf84], 13);
+    aset(flags, 0, 528);
+    aset(flags, 1, 527);
+    aset(flags, 2, 135);
+    aset(flags, 3, 811);
+    aset(flags, 4, 530);
+    aset(flags, 5, 12);
+    aset(flags, 6, 509);
+    aset(flags, 7, 98);
+    aset(flags, 8, 255);
+    aset(flags, 9, 268);
+    aset(flags, 10, 339);
+    aset(flags, 11, 241);
+    aset(flags, 12, 6);
+    int i = 0;
+    while (i < 13) {
+        SET_PED_CONFIG_FLAG(ped, aget(flags, i), 0);
+        i = i + 1;
+    }
+}
+
+func void free_jason() {
+    var jason[2] = PLAYER_PED_ID();
+    CLEAR_PED_PRIMARY_AND_SECONDARY_TASKS(jason, 1, 0);   // the drive to the docks; as the finale's release
+    clear_finale_ped_flags(jason);
+    CLEANUP_04BC9C30(jason, 0, 1.0);                      // func_163d1 @16696
+    CLEANUP_04BF8080(jason, 0x62f33665);                  // @167e6
+    CLEANUP_044FD720(PED_PLAYER_ACTION(jason), 0);        // @1682f
+    RESET_PED_VEHICLE_STATE(jason);                       // @1684c
+    FREEZE_ENTITY_POSITION(jason, 0);
+    DETACH_ENTITY(jason, 1, 1);
+    int protagonist = GET_CURRENT_PROTAGONIST();
+    SET_PLAYER_ACTION_SCRIPT_FLAG(protagonist, 0, FINALE);
+    SET_PLAYER_ACTION_SCRIPT_FLAG(protagonist, 1, FINALE);
+    SET_PLAYER_ACTION_SCRIPT_FLAG(protagonist, 2, FINALE);
+}
+
+const int WANTED_STARS = 5;
+
+// After the switch: Lucia joins Jason's group (as the game's companions do, e.g. the follower setup
+// GET_PED_GROUP_INDEX(PLAYER_PED_ID()) -> SET_PED_AS_GROUP_MEMBER), so she follows him out of the car and
+// into the next one; and Jason gets 5 stars (the finale's police-ignore is undone by its own release, mod17).
+func void recruit_lucia_and_alert_police(Deathwish self) {
+    var lucia[2];
+    store64(&lucia, 0, self.lucia_lo);
+    store64(&lucia, 8, self.lucia_hi);
+    var jason[2] = PLAYER_PED_ID();
+    SET_PED_AS_GROUP_MEMBER(lucia, GET_PED_GROUP_INDEX(jason));
+    SET_PED_WANTED_LEVEL(jason, WANTED_STARS);
+}
+
+// The escape. Global labels (the "global" text block is always loaded).
+const int LOSE_THE_COPS = 0x086b47c2;            // "Lose the cops"
+const int ABANDONED_LUCIA = 0x714850d5;          // "You abandoned Lucia."
+const int PLANE_DESTROYED = 0x2ee1a986;          // "The plane was destroyed."
+const int WAIT_FOR_COMPANION = 0xb7381ccd;       // "Wait for your ~o~companion~s~"
+// billionairepenthouse cue 5 (func_14f1d), triggered once the player is in the car ("Attack the penthouse")
+const int DRIVE_MUSIC = 0x1aa170d2;
+// airportheistscope cue at @04a37: the player goes in disguised (police ignore them); the planning feel
+const int PLANNING_MUSIC = 0xbcf69c1f;
+const int TAKE_OUT_TARGETS = 0x336d0066;         // "Take out all ~e~targets~s~"
+const int CAMILA_DEAD = 0x7778;                  // ScriptSwap puts this in the player's SIGNAL_KEY decor
+const int LEAVE_THE_AREA = 0x81f24724;           // "Leave the area"
+const int ROLL_CREDITS = 0x7779;                 // to the finale (mod20) in SIGNAL_KEY: pass as the brian strand
+
+// After the escape: heavy rain, and Camila waits outside the VDPD (ScriptSwap spawns her car when near).
+const int HEAVY_RAIN = 0xc989b7ca;               // AM_HeavyRain (data/weather_types.tsv)
+const float RAIN_SECONDS = 30.0;                 // blend time
+const float VDPD_X = -782.0;                     // from the map, 2026-12-13; z is only for the blip
+const float VDPD_Y = 702.0;
+const float VDPD_Z = 10.0;
+const int MESSAGE_MS = 7500;                     // as the scripts' _UI_SET_DISPLAY_TIME after a message
+const float ABANDON_DISTANCE = 50.0;             // metres the Dodo may move from its spot without Lucia
+const float ESCAPE_DISTANCE = 200.0;             // metres from the spot at which the cops are lost
+const float CLOSE_IN_DISTANCE = 1000.0;          // metres from the VDPD at which the action music returns
+const float LEAVE_DISTANCE = 500.0;              // metres from the VDPD at which the credits roll
+const int ON_FOOT = 0;
+
+func var[2] dodo_of(Deathwish self) {
+    var dodo[2];
+    store64(&dodo, 0, self.dodo_lo);
+    store64(&dodo, 8, self.dodo_hi);
+    return dodo;
+}
+
+func bool in_dodo(Deathwish self, var[2] ped) {
+    var vehicle[2] = GET_VEHICLE_PED_IS_IN(ped, ON_FOOT);
+    return load64(&vehicle, 0) == self.dodo_lo && load64(&vehicle, 8) == self.dodo_hi;
+}
+
+func bool lucia_in_dodo(Deathwish self) {
+    var lucia[2];
+    store64(&lucia, 0, self.lucia_lo);
+    store64(&lucia, 8, self.lucia_hi);
+    return in_dodo(self, lucia);
+}
+
+func bool dodo_beyond(Deathwish self, float metres) {
+    var at[2] = GET_ENTITY_COORDS(dodo_of(self), 0);
+    float dx = load32(&at, 0);
+    float dy = load32(&at, 4);
+    dx = dx - DODO_X;
+    dy = dy - DODO_Y;
+    return dx * dx + dy * dy > metres * metres;
+}
+
+func void show_message(int label) {
+    UI_SEND_MESSAGE(CREATE_UI_MESSAGE_WITH_ARGS(0, label, 0));
+    UI_SET_DISPLAY_TIME(MESSAGE_MS);
+}
+
+// The finale (mod18) fails the mission with the reason label it finds in this decor on the player.
+func void fail_mission(Deathwish self, int reason) {
+    DECOR_SET_INT(PLAYER_PED_ID(), SIGNAL_KEY, reason);
+    set_state(self, ESCAPED);
+}
+
+func void tick_boarded(Deathwish self) {
+    if (!in_dodo(self, PLAYER_PED_ID())) {
+        show_objective(self, GET_IN_PLANE);
+        set_state(self, AT_PLANE);
+        return;
+    }
+    if (lucia_in_dodo(self)) {
+        SET_ENTITY_INVINCIBLE(dodo_of(self), 0);
+        show_message(LOSE_THE_COPS);
+        set_state(self, FLEEING);
+        return;
+    }
+    if (dodo_beyond(self, ABANDON_DISTANCE)) {
+        fail_mission(self, ABANDONED_LUCIA);
+    }
+}
+
+// 200 m out the escape is made: the wanted level goes.
+func void tick_fleeing(Deathwish self) {
+    if (!dodo_beyond(self, ESCAPE_DISTANCE)) {
+        return;
+    }
+    CLEAR_PED_WANTED_LEVEL(PLAYER_PED_ID());
+    SET_WEATHER_TYPE_OVERRIDE(HEAVY_RAIN, 1, 1, 1, RAIN_SECONDS, 0, 1);
+    TRIGGER_MUSIC_EVENT(PLANNING_MUSIC);
+    self.closing_in = 0;
+    show_objective_at(self, TAKE_OUT_TARGETS, VDPD_X, VDPD_Y, VDPD_Z);
+    set_state(self, ESCAPED);
+}
+
+func bool player_near_vdpd(float metres) {
+    var at[2] = GET_ENTITY_COORDS(PLAYER_PED_ID(), 0);
+    float dx = load32(&at, 0);
+    float dy = load32(&at, 4);
+    dx = dx - VDPD_X;
+    dy = dy - VDPD_Y;
+    return dx * dx + dy * dy < metres * metres;
+}
+
+// On the way to Camila: planning music until within CLOSE_IN_DISTANCE, then the action music.
+func void tick_escaped(Deathwish self) {
+    if (self.closing_in == 0 && player_near_vdpd(CLOSE_IN_DISTANCE)) {
+        TRIGGER_MUSIC_EVENT(DRIVE_MUSIC);
+        self.closing_in = 1;
+    }
+    if (DECOR_GET_INT(PLAYER_PED_ID(), SIGNAL_KEY) != CAMILA_DEAD) {
+        return;
+    }
+    DECOR_SET_INT(PLAYER_PED_ID(), SIGNAL_KEY, 0);
+    show_objective_at(self, LEAVE_THE_AREA, VDPD_X, VDPD_Y, VDPD_Z);
+    set_state(self, LEAVING);
+}
+
+func void tick_leaving(Deathwish self) {
+    if (player_near_vdpd(LEAVE_DISTANCE)) {
+        return;
+    }
+    CLEAR_SCRIPTED_SCENE_SLOT(objective_of(self), 0);
+    DECOR_SET_INT(PLAYER_PED_ID(), SIGNAL_KEY, ROLL_CREDITS);
+    set_state(self, DONE);
+}
+
+func void start_switch(Deathwish self) {
+    CHANGE_PLAYER_CHARACTER(PLAYER_JASON, 1, 1, 0, 0, SWITCH_PROMISE);
+    self.waited = 0;
+    set_state(self, SWITCHING);
+}
+
+// Removes the dinghy (or anything else) parked on the Dodo's spot.
+func void clear_dodo_spot() {
+    var at[2];
+    store32(&at, 0, DODO_X);
+    store32(&at, 4, DODO_Y);
+    store32(&at, 8, DODO_Z);
+    CLEAR_AREA(at, CLEAR_RADIUS, CLEAR_FLAGS);
+}
+
+// The parameter block of CREATE_VEHICLE (the spawn cheat's func_0d151, gta6-mod-menu spawn_params.c).
+func void start_spawn(Deathwish self) {
+    clear_dodo_spot();
+    var asset[1];
+    var index[1];
+    store64(&asset, 0, 0);
+    store64(&index, 0, -1);
+    MODEL_ASSET_ID(DODO, &asset, &index);
+    var params[12];
+    store64(&params, 0x00, load64(&asset, 0));
+    store32(&params, 0x08, DODO);
+    store32(&params, 0x1c, -1);
+    store32(&params, 0x20, DODO_X);
+    store32(&params, 0x24, DODO_Y);
+    store32(&params, 0x28, DODO_Z);
+    store32(&params, 0x30, DODO_HEADING);
+    store32(&params, 0x38, 0x010101);        // three flag bytes 1, 1, 1
+    store32(&params, 0x3c, load32(&index, 0));
+    store32(&params, 0x44, 0x100);           // byte +0x45 = 1
+    store32(&params, 0x48, 1);
+    store32(&params, 0x54, -1.0);
+    self.request = CREATE_VEHICLE(params, 0, VEHICLE_PROMISE);
+    self.waited = 0;
+    set_state(self, SPAWNING);
+}
+
+// Detaches the player from the car whenever attached. At the switch itself DETACH_ENTITY can be refused
+// (sub_143C351A0 skips a ped whose vehicle component +2828 is set), which left Jason stuck in the car;
+// a console detach afterwards worked (2026-12-13).
+func void keep_player_detached() {
+    var player[2] = PLAYER_PED_ID();
+    if (IS_ENTITY_ATTACHED(player)) {
+        DETACH_ENTITY(player, 1, 1);
+    }
+}
+
+func void tick(Deathwish self) {
+    if (self.state >= SPAWNING) {
+        keep_player_detached();
+    }
+    if (self.state >= ESCAPED) {
+        CLEAR_PED_WANTED_LEVEL(PLAYER_PED_ID());   // the cops stay lost after the escape
+    }
+    if (self.state == WAIT_SIGNAL) {
+        if (DECOR_GET_INT(PLAYER_PED_ID(), SIGNAL_KEY) == SIGNAL) {
+            DECOR_SET_INT(PLAYER_PED_ID(), SIGNAL_KEY, 0);
+            var lucia[2] = PLAYER_PED_ID();
+            self.lucia_lo = load64(&lucia, 0);
+            self.lucia_hi = load64(&lucia, 8);
+            drive_jason_to_docks();
+            start_switch(self);
+        }
+        return;
+    }
+    if (self.state == SWITCHING) {
+        self.waited = self.waited + 1;
+        if (GET_PLAYER_CHARACTER(GET_PLAYER_INDEX()) == PLAYER_JASON) {
+            free_jason();
+            recruit_lucia_and_alert_police(self);
+            TRIGGER_MUSIC_EVENT(DRIVE_MUSIC);
+            start_spawn(self);
+            return;
+        }
+        if (self.waited > SWITCH_FRAMES) {
+            start_spawn(self);
+        }
+        return;
+    }
+    if (self.state == SPAWNING) {
+        self.waited = self.waited + 1;
+        if (self.request == 0 || load64(self.request, 0x28) != 0 || self.waited > SPAWN_FRAMES) {
+            if (self.request != 0) {
+                self.dodo_lo = load64(self.request, 0x28);
+                self.dodo_hi = load64(self.request, 0x30);
+                SET_ENTITY_INVINCIBLE(dodo_of(self), 1);   // until Lucia is aboard: the cops shoot it while you wait
+            }
+            show_objective(self, GO_TO_DOCKS);
+            set_state(self, TO_DOCKS);
+        }
+        return;
+    }
+    if (self.state >= TO_DOCKS && self.state < ESCAPED && self.dodo_lo != 0 && IS_ENTITY_DEAD(dodo_of(self))) {
+        fail_mission(self, PLANE_DESTROYED);
+        return;
+    }
+    if ((self.state == TO_DOCKS || self.state == AT_PLANE) && self.dodo_lo != 0 && in_dodo(self, PLAYER_PED_ID())) {
+        CLEAR_SCRIPTED_SCENE_SLOT(objective_of(self), 0);
+        show_message(WAIT_FOR_COMPANION);
+        set_state(self, BOARDED);
+        return;
+    }
+    if (self.state == TO_DOCKS) {
+        if (!player_within(DODO_X, DODO_Y, NEAR_PLANE)) {
+            return;
+        }
+        show_objective(self, GET_IN_PLANE);
+        set_state(self, AT_PLANE);
+        return;
+    }
+    if (self.state == BOARDED) {
+        tick_boarded(self);
+        return;
+    }
+    if (self.state == FLEEING) {
+        tick_fleeing(self);
+        return;
+    }
+    if (self.state == ESCAPED) {
+        tick_escaped(self);
+        return;
+    }
+    if (self.state == LEAVING) {
+        tick_leaving(self);
+    }
+}
+
+// No statics: the thread is started from ScriptSwap, outside the script's own thread setup.
+func void main() {
+    Deathwish deathwish = new Deathwish();
+    DECOR_SET_INT(PLAYER_PED_ID(), SIGNAL_KEY, 0);   // a signal left from an earlier attempt
+    set_state(deathwish, WAIT_SIGNAL);
+    SET_TICK(engine_new(2, 0, deathwish, &tick));
+}
+
+entry main;

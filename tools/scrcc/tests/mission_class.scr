@@ -1,0 +1,25 @@
+// A class on s35b000's mission base (its class 0x97; finalecontinue's C82de), with fields after the
+// base's 64 slots: the descriptor needs the +0x170 bitmap block (kind 4), as finalecontinue's does.
+script "scrcc_mission_class";
+
+import 0xb63fe7d7 as s35b000;
+
+class Mission : s35b000[0x97] {
+    int stage;
+    var target;
+    int arrived;
+    var marker;
+    method 12 = mission_info;       // finalecontinue overrides slot 12 (its info block)
+}
+
+func var mission_info(Mission self) {
+    return self.target;
+}
+
+func void main() {
+    Mission m = new Mission();
+    m.stage = 1;
+    m.target = m;
+}
+
+entry main;

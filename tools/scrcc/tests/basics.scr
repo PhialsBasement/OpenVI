@@ -1,0 +1,45 @@
+// Phase 1 constructs: statics, args, locals, int/float arithmetic, comparisons, if/else, while,
+// break/continue, && and ||, calls, conversions, the entry.
+script "scrcc_basics";
+
+static int counter;
+static float total;
+
+func int add(int a, int b) {
+    return a + b;
+}
+
+func int clamp_count(int value, int low, int high) {
+    if (value < low) {
+        return low;
+    } else if (value > high) {
+        return high;
+    }
+    return value;
+}
+
+func float average(float a, float b) {
+    return (a + b) / 2.0;
+}
+
+func void main() {
+    int i = 0;
+    int sum = 0;
+    while (i < 10) {
+        i += 1;
+        if (i == 3 || i == 5) {
+            continue;
+        }
+        if (i > 8 && sum > 20) {
+            break;
+        }
+        sum = add(sum, i);
+    }
+    counter = clamp_count(sum, 0, 100);
+    total = average(float(counter), 1.5);
+    if (!(counter >= 0)) {
+        counter = -1;
+    }
+}
+
+entry main;

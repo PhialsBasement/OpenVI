@@ -1,0 +1,15 @@
+// Phase 2: an import and calls into it. s35b000 (0xb63fe7d7) pulls in shared and five more
+// libraries: the page table, statics layout and GC bitmap must match finalecontinue's.
+script "scrcc_library_call";
+
+import 0xb63fe7d7 as s35b000;
+
+static int calls;
+
+func void main() {
+    s35b000::func_0b724(1, 0);
+    s35b000::func_17cdd(calls);
+    calls = calls + 1;
+}
+
+entry main;

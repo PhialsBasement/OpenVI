@@ -1,0 +1,43 @@
+// Phase 3: own classes on the engine root, a subclass, fields (values and references), new,
+// field loads and stores (references with the GC barrier), a method added and called virtually.
+script "scrcc_classes";
+
+class Counter : object {
+    int count;
+    var owner;
+    method new = counter_bump;      // slot 4: after the root's 4 engine methods
+}
+
+class NamedCounter : Counter {
+    int name_hash;
+    Counter next;
+    method 4 = named_bump;          // replaces Counter's bump
+}
+
+static Counter last;
+
+func int counter_bump(Counter self, int by) {
+    self.count = self.count + by;
+    return self.count;
+}
+
+func int named_bump(NamedCounter self, int by) {
+    self.count = self.count + by * 2;
+    return self.count;
+}
+
+func void main() {
+    Counter c = new Counter();
+    c.count = 1;
+    c.owner = c;
+    NamedCounter n = new NamedCounter();
+    n.name_hash = 0x1234;
+    n.next = c;
+    last = c;
+    int total = vcall(c, Counter, 4, 5) + vcall(n, Counter, 4, 5);
+    if (total > 0) {
+        c.count = total;
+    }
+}
+
+entry main;
