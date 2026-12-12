@@ -16,6 +16,9 @@ gcc -O2 -o build/exe_strings  tools/exe_strings.c -lcapstone
 gcc -O2 -o build/awcids       tools/awcids.c
 gcc -O2 -o build/awc2wav      tools/awc2wav.c   -lopus
 gcc -O2 -o build/rpf9_algscan tools/rpf9_algscan.c
+gcc -O2 -o build/scrasm_dis   tools/scrasm_dis.c tools/scrasm_blocks.c tools/scrasm_ops.c
+gcc -O2 -o build/scrasm       tools/scrasm.c tools/scrasm_layout.c tools/scrasm_ops.c
+gcc -O2 -o build/vmcheck      tools/vmcheck.c
 ```
 
 `build/exe_strings "$RPF9_EXE" > strings.tsv` decodes the executable's XOR-obfuscated strings (decoder
@@ -45,7 +48,8 @@ Everything is configured through environment variables. A missing setting is rep
 | `RPF9_EXE` | the game executable (`game_scarlett_master.exe`) |
 | `RPF9_KEYBANK` | the key package folder written by `find_keybank` |
 | `RPF9_CRYPT_CFG` | the crypt config written by `cryptfind` and completed by `rpf9_roles.py` |
-| `RPF9_VM_CFG` | the script VM config written by `vmfind` (Script tab only) |
+| `RPF9_VM_CFG` | the script VM config written by `vmfind` (Script tab, scrasm, scrcc) |
+| `RPF9_SCRIPT_ARCHIVE` | the decrypted `story000_script` folder (scrcc's libraries) |
 | `RPF9_TOC_DIR` | decrypted table cache (default `~/.cache/openvi/toc`) |
 
 ## Recovering the keys (once per build)
@@ -142,6 +146,15 @@ steps, what each part is for, and current limits
 
 `rpf7.py` reads GTA V RPF7 archives left unencrypted (`OPEN`) by OpenIV, nested archives and resources
 included: `python3 rpf7.py dlc.rpf` lists, `python3 rpf7.py dlc.rpf PATH OUT` extracts.
+
+## Script modding
+
+`scrasm_dis` writes a script program as text and `scrasm` assembles it back, byte-identical when unedited
+and with any growth relaid out ([tools/SCRASM.md](tools/SCRASM.md)); `vmcheck` checks every instruction
+decodes. `tools/scrcc` compiles a C-like language to scrasm text
+([COMPILER.md](tools/scrcc/COMPILER.md)). `tools/script_swap` is a ViceHook plugin that swaps modified
+story scripts in and starts new ones under larp. Worked example, a new ending for the last mission:
+[docs/DEATHWISH.md](docs/DEATHWISH.md).
 
 ## Tests
 
