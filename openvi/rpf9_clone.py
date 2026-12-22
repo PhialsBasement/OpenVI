@@ -50,13 +50,15 @@ def chunk_descriptors(plain, table, row, column):
     return bytes(plain[start + offset:start + offset + 8 * count])
 
 
-def chunked(content):
-    """(stored bytes, descriptor bytes) of content in the stock chunked form, mode 2."""
+def chunked(content, system_size=None):
+    """(stored bytes, descriptor bytes) of content in the stock chunked form, mode 2. A resource's graphics part,
+    after its system_size bytes, starts a chunk of its own: the game loads the two parts to different places."""
     if len(content) % BLOCK:
         raise ValueError('chunked content must be a multiple of %d bytes' % BLOCK)
     stored, descriptors = bytearray(CHUNKED_PREFIX), bytearray()
-    for at in range(0, len(content), CHUNK):
-        piece = content[at:at + CHUNK]
+    system_size = len(content) if system_size is None else system_size
+    parts = (content[:system_size], content[system_size:])
+    for piece in (part[at:at + CHUNK] for part in parts for at in range(0, len(part), CHUNK)):
         packed = zlib.compress(piece, 9)
         method, data = (METHOD_ZLIB, packed) if len(packed) < len(piece) else (METHOD_RAW, piece)
         pad = (-len(data)) % BLOCK
