@@ -65,7 +65,9 @@ static inline long inflate_one(const uint8_t *in, size_t avail, uint8_t *out, si
 }
 
 // Decode a member (stored -> decoded bytes into out). Returns decoded length, or -1.
-static inline long decode_member(const uint8_t *stored, size_t slen, size_t dlen, uint8_t *out) {
+// system: bytes of a resource's first part, 0 for other files. Its parts are chunked separately, so a chunk that is stored
+// as it is ends with its part.
+static inline long decode_resource(const uint8_t *stored, size_t slen, size_t system, size_t dlen, uint8_t *out) {
 	size_t start = next_nonzero(stored, 0, slen);
 	int wbits = 15;
 	if (!is_zlib(stored, start, slen)) {
@@ -91,7 +93,8 @@ static inline long decode_member(const uint8_t *stored, size_t slen, size_t dlen
 			pos = (skip + used + RPF9_ALIGN - 1) & ~(size_t)(RPF9_ALIGN - 1);
 			continue;
 		}
-		size_t n = dlen - total < RPF9_CHUNK ? dlen - total : RPF9_CHUNK;
+		size_t left = (total < system && system < dlen ? system : dlen) - total;
+		size_t n = left < RPF9_CHUNK ? left : RPF9_CHUNK;
 		if (pos + n > slen) {
 			n = slen - pos;
 		}
@@ -100,6 +103,10 @@ static inline long decode_member(const uint8_t *stored, size_t slen, size_t dlen
 		pos = (pos + n + RPF9_ALIGN - 1) & ~(size_t)(RPF9_ALIGN - 1);
 	}
 	return (long)total;
+}
+
+static inline long decode_member(const uint8_t *stored, size_t slen, size_t dlen, uint8_t *out) {
+	return decode_resource(stored, slen, 0, dlen, out);
 }
 
 // Pointer to tab-separated column col of line, or NULL.

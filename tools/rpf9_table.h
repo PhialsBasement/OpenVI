@@ -26,6 +26,7 @@ struct rpf9_table {
 
 struct rpf9_location {
 	uint64_t offset, stored, decoded; // offset is relative to the archive that owns the table
+	uint64_t system;                  // bytes of a resource's first part, which is chunked by itself; 0 for other files
 	int valid;
 };
 
@@ -119,7 +120,8 @@ static inline struct rpf9_location rpf9_decode_location(uint64_t name_hash, cons
 		uint32_t system = t_rd32(r), graphics = t_rd32(r + 4);
 		l.stored = 16ull * t_rd32(r + 8);
 		l.offset = 16ull * t_rd32(r + 12);
-		l.decoded = (uint64_t)(system & 0x7FFFFFF0u) + (graphics & 0xFFFFFFF0u);
+		l.system = system & 0x7FFFFFF0u;
+		l.decoded = l.system + (graphics & 0xFFFFFFF0u);
 		l.valid = 1;
 	} else if (name_hash == RPF9_LOCATION_WIDE && size >= 24) {
 		l.offset = (16 * t_rd64(r)) & RPF9_MASK_40_BITS_X16;
