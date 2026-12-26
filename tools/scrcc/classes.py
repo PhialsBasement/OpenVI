@@ -19,6 +19,8 @@ ENGINE_ROOT = 0x80000000
 ENGINE_PAGE = 0xFF
 SLOT = 8
 ROOT_METHODS = [(ENGINE_PAGE, 1), (ENGINE_PAGE, 2), (ENGINE_PAGE, 4), (ENGINE_PAGE, 6)]   # every root-derived class
+VALUE_METHODS = [(ENGINE_PAGE, m) for m in (0x1, 0x103, 0x102, 0x100, 0x101)]           # every struct: base engine[1]
+VALUE_BASE, FLAG_VALUE = ENGINE_ROOT | 1, 0x4
 KIND_NO_REFS, KIND_ALL_REFS, KIND_INLINE, KIND_TABLE = 1, 2, 3, 4
 INLINE_REF_SLOTS = 52                     # kind 3: bits 12..63 hold the reference bitmap
 INLINE_MAX_SLOTS = 0x1FF                  # kind 3: bits 3..11 hold the slot count
@@ -134,6 +136,10 @@ class OwnClass:
         return descriptor_kind(self.nslots, self.refs)
 
     def flags(self):
+        if self.decl.flags is not None:
+            return self.decl.flags
+        if self.base_id == VALUE_BASE:
+            return 0x100002 | FLAG_VALUE | (self.kind() == KIND_NO_REFS)
         table = FLAGS_SCRIPT_BASE if self.base_is_script else FLAGS_ROOT
         return table[self.kind()]
 

@@ -1,0 +1,20 @@
+// Methods that the engine has: one that returns a value which nobody wants, one without, one whose value is used.
+script "scrcc_engine_class";
+
+import 0x48391b87 as native_;
+
+native var CREATE_HUD_SWITCH() = 0x022d3120;
+
+func int toggle(int context) {
+    var hud = CREATE_HUD_SWITCH();
+    vcall(hud, native_[0xe38], 0, context, 1);
+    int on = vcall(hud, native_[0xe38], 2);
+    vcall(hud, native_[0xe38], 1);
+    return on;
+}
+
+func void main() {
+    toggle(0xbd879435);
+}
+
+entry main;

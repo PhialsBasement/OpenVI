@@ -4,7 +4,7 @@ import re
 KEYWORDS = {
     "script", "static", "const", "native", "func", "entry", "var", "int", "float", "bool", "void",
     "if", "else", "while", "return", "true", "false", "break", "continue", "import", "as", "class", "new", "method", "object", "template", "replace",
-    "original", "reuse", "skip", "to", "set",
+    "original", "goto", "reuse", "skip", "to", "set",
 }
 SYMBOLS = ["::", "[", "]", ".", ":", "==", "!=", "<=", ">=", "&&", "||", "+=", "-=", "*=", "/=",
            "+", "-", "*", "/", "%", "<", ">", "=", "!", "(", ")", "{", "}", ",", ";", "&", "|", "^"]

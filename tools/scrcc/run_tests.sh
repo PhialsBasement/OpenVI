@@ -29,6 +29,8 @@ for src in "$here"/tests/*.scr; do
 	for f in $libs; do cp "$archive/$f" "$dir/in/"; done
 	python3 "$here/scrcc.py" --bin "$bin" "$src" "$dir/$name.sasm"
 	"$bin/scrasm" "$cfg" "$dir/$name.sasm" "$dir/in/0x9990000.bin"
+	python3 "$here/check_pair_ends.py" "$dir/in/0x9990000.bin" || fail=1
+	python3 "$here/check_static_refs.py" "$dir/in/0x9990000.bin" "$archive" || fail=1
 	check=$("$bin/vmcheck" "$cfg" "$dir/in" | tail -1)
 	stack=$("$bin/scrdec" -k -s 0x9990000 "$cfg" "$dir/in" "$dir/out" 2>&1 | tail -1)
 	echo "$name: $check | $stack"

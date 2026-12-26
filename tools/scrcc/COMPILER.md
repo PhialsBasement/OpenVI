@@ -28,7 +28,8 @@ entry main;                             // the thread's entry: returns nothing; 
 - Statements: `int x = e;`, `x = e;`, `x += e;` (`-= *= /=`), `if`/`else if`/`else`, `while`,
   `break`, `continue`, `return`, expression statements (calls).
 - Operators: `|| && | ^ & == != < > <= >= + - * / %`, unary `-` and `!`. `&&` and `||` short-circuit.
-- At most 15 arguments and 15 locals per function (the `enter` byte).
+- A function takes up to 255 arguments. Its locals share places when they aren't needed at the same time (`slots.py`), and may need 536 at once:
+  the engine doesn't check, and a frame of 1,857 overwrote the stack beside it. A variable without a value starts as 0, a struct (`var x[4];`) as zeros.
 
 ## Code generation (VERIFIED by scrdec round trip and vmcheck)
 
@@ -58,7 +59,10 @@ From the smallest real script (moteltasks, 0x1fb0000) and the PS5 thread setup `
 | +0x24 | `rol(hash ^ C, 12)`, C = 0x01D109B0 Xbox (all 300 files checked), 0x041987F0 PS5 (Story000). The engine compares `ror(+0x24, 12)` with the hash; on mismatch it recomputes its native base. |
 | +0xC8 / +0x100 | entry count / entry table `{u32 hash, u32 code offset, u32 arg}`; zero start arguments match the entry `{0, code, 0}` |
 | +0x110 | flags: bit 1 = the statics hold GC references, described by the bitmap at data block + `+0x124` |
+| +0x114 | the program's identity: different in all 745 scripts, 0 only in the one without classes, statics and libraries (moteltasks); an importer's page table has it as the library's tag. Ours is a hash of the name |
 | +0x118 / +0x120 | statics size (own + every imported library's block) / alignment |
+| +0x11C | the program's own statics in bytes: in all 743 scripts with libraries, the first library's block is there, rounded up to its alignment |
+| +0xBC | code offset of the function that fills the statics, -1 without one (`static init name;`); the engine calls it before the entry (sub_141C18200), after those of the libraries |
 | +0x124 | byte offset in the data block of the GC bitmap: one bit per 8-byte static slot |
 | +0x140 / +0x144 / +0x148 | page count (twice) / page table |
 
@@ -89,7 +93,8 @@ u32 end class id}`; page 0 is the program itself (all zero). Rules, checked on a
 - class ids: own classes from 0, then each library's fixed id span in page order;
 - the tag is a per-library constant, the same in every importer.
 
-GC bitmap: the library part is one bit per slot and moves with the library's offset (150 of 154
+GC bitmap: each library's part is one bit per slot and moves with **that library's own** offset; the gaps between libraries change with the size
+of the own statics (a shift of the whole map crashed the collector as soon as there were 21 own statics). `check_static_refs.py` tests it. Found (150 of 154
 comparisons equal; the 4 others have an incomplete library part in one file). For 515 of 516 pairs
 of importers with the same page set and own size it is identical. scrcc takes the most common
 pattern among the archive's importers of the same page set, and refuses a page set no script uses.
@@ -136,6 +141,12 @@ re-encode exactly:
 
 Kinds 5 and 6 (arrays, engine layouts) are not generated and can't be used as a base.
 
+**Method entries**: code offset, page << 32, and bit 40 on the own methods of a struct (all 6 in Story000, none of its other classes): the
+engine then hands over the address behind the 8-byte header (sub_143DE2550 at 0x143DE5D4A).
+
+**Pair lists end with class id -1.** The engine has a second search (sub_1453D4600) that ignores the count at +0x80. Without the -1 it reads on
+into the next classes' lists and finds interfaces that the class does not have.
+
 **Inheritance** (VERIFIED against finalecontinue's mission class and its s35b000 base): the method
 table is the base's with the base library's pages translated to ours; the pairs are the base's
 ancestors (slot 0), the base itself at slot 0, then the base's interfaces; class ids in the base
@@ -147,6 +158,26 @@ finalecontinue's class 12, apart from finalecontinue's own overrides and its own
 field load 423 / store 443 / reference store with the GC barrier 444, `<u16 offset>` from the
 object (fields start at +8, after the class pointer); virtual call 136 `<u8 argc incl. the object,
 u16 id, u8 slot>` (135 with a u32 id).
+
+## Library objects, structs and more (`tests/library_use.scr`, `tests/wide_frame.scr`)
+
+```
+include "part.scr";                     // the declarations of another file, by its path from this one
+p.u32_10 = 1;                           // a field by its offset: u8 s8 u16 s16 u32 u64, ref (with the GC barrier), blk16 (2 slots); (&x).u16_4 for a variable's own bytes
+lib::static_1c0, lib::static4_1c0       // 8 or 4 bytes of a library's static; the first can be set
+class A : object, lib[0x12] at 4 {      // interfaces, each with its first method slot
+    flags = 0x102;                      // record +0x6C, when it isn't the usual value
+    method new = lib::func_1234;        // a library's function as the method
+}
+class S : engine[1] { }                 // a struct
+vcall_open(returns, object, class, slot, ...)      // a method without code: say how many slots it returns
+engine_call(type, method, ...), engine_vcall(returns, type, slot, object, ...), call_delegate(returns, delegate, ...)
+class_id(class)                         // its number in this program, which typeof engine_call(5, 1, n) and engine_call(0x2e, 13, ...) take: never write it as a number
+cast(class, x), typeof(class), box_copy(class, x), guid(low, high), memeq(bytes, a, b), ugt, uge, same (64 bits), vec3(x, y, z)
+goto name;  name:
+```
+
+`if` and `while` test 64 bits of a reference (or `var`) and 32 of everything else; `int(x)` says which is meant.
 
 ## Template mode
 

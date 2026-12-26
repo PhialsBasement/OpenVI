@@ -1,0 +1,49 @@
+// Fields and statics of a library's objects by offset, interfaces, flags, labels, engine calls, and an included file.
+script "scrcc_library_use";
+
+import 0x08d17348 as shared;
+import 0x48391b87 as s2049000;
+import 0xe435bf6c as scriptbase;
+
+include "included/shared_part.scr";
+
+class Runner : object, scriptbase[0x7d2] at 4 {
+    flags = 0x102;
+    var gate;
+    method new = begin;
+}
+
+func void begin(Runner self) {
+    self.gate = engine_call(0x2e, 12);
+}
+
+func int find(var list, int wanted) {
+    int at = 0;
+    while (1) {
+        if (at >= list.u32_8) {
+            goto missing;
+        }
+        if (aget(list, at) == wanted) {
+            return at;
+        }
+        at += 1;
+    }
+    missing:
+    return -1;
+}
+
+func void main() {
+    var id[2] = guid(1, 2);
+    var place[4];
+    place.blk16_8 = id;
+    place.u8_1c = 1;
+    var runner = new Runner();
+    vcall_open(0, runner, scriptbase[0x7d2], 0);
+    if (s2049000::static4_1c0 == 0 && place.u8_1c != 0) {
+        s2049000::static_1c0 = engine_new(0x25, 0);
+    }
+    engine_call(5, 1, class_id(scriptbase[0x7d2]));
+    find(box_engine(2, twice(2)), 1);
+}
+
+entry main;

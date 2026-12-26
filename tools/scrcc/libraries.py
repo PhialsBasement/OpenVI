@@ -79,8 +79,9 @@ class Libraries:
         return out, end
 
     def library_ref_slots(self, pages):
-        """Slots (relative to the first library's statics offset) that hold references, taken from the
-        most common pattern among the archive's importers of exactly these pages; None if no importer."""
+        """For each library, its slots that hold references, from its own first one on: the most common answer
+        among the archive's importers of exactly these pages; None if no importer. The gaps between libraries
+        depend on the size of what is before them, so a slot has no fixed distance to another library's."""
         patterns = collections.Counter()
         for data in self.files.values():
             pattern = self.importer_pattern(data, pages)
@@ -104,6 +105,7 @@ class Libraries:
             return None
         block = struct.unpack_from("<Q", data, HDR_DATA)[0] - PAGE_BASE
         bitmap = data[block + u32(HDR_BITMAP): block + u32(HDR_DATA_SIZE)]
-        first = entries[0][2] // SLOT
-        total = u32(HDR_STATICS) // SLOT
-        return tuple(s - first for s in range(first, total) if s // 8 < len(bitmap) and bitmap[s // 8] >> (s % 8) & 1)
+        starts = [entry[2] // SLOT for entry in entries]
+        ends = starts[1:] + [u32(HDR_STATICS) // SLOT]
+        is_reference = lambda s: s // 8 < len(bitmap) and bitmap[s // 8] >> (s % 8) & 1
+        return tuple(tuple(s - start for s in range(start, end) if is_reference(s)) for start, end in zip(starts, ends))

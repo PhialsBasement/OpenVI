@@ -1,4 +1,6 @@
 """Recursive-descent parser: tokens -> AST (plain classes, one per construct)."""
+import re
+
 from lexer import CompileError
 
 VALUE_TYPES = ("int", "float", "bool", "var")
@@ -18,6 +20,7 @@ class Program:
         self.natives = {}      # name -> Node(ret, params, rva)
         self.funcs = []        # Node(name, ret, params, body)
         self.entry = None
+        self.fills_statics = None   # Node(name): the function that the engine calls before the entry
         self.imports = []      # Node(hash, alias)
         self.classes = []      # Node(name, base, fields, methods)
         self.template = None   # Node(offset)
@@ -85,6 +88,8 @@ class Parser:
         if self.accept("["):
             index = self.integer()
             self.expect("]")
+            if tok.text == "engine":
+                return Node(tok.line, kind="engineclass", index=index)
             return Node(tok.line, kind="libclass", lib=tok.text, index=index)
         return Node(tok.line, kind="ownclass", name=tok.text)
 
@@ -112,6 +117,11 @@ class Parser:
         elif self.accept("const"):
             self.const_decl(tok.line)
         elif self.accept("static"):
+            if self.peek().text == "init" and self.peek(1).kind == "name":
+                self.next()
+                prog.fills_statics = Node(tok.line, name=self.expect_name().text)
+                self.expect(";")
+                return
             vtype = self.expect_type()
             name = self.expect_name()
             self.expect(";")
@@ -191,19 +201,33 @@ class Parser:
         name = self.expect_name().text
         self.expect(":")
         base = self.class_ref()
+        interfaces = []                         # (class, its first slot in the method table)
+        while self.accept(","):
+            interface = self.class_ref()
+            if self.expect_name().text != "at":
+                raise CompileError(line, "an interface is written: class at its first slot")
+            interfaces.append((interface, self.integer()))
         self.expect("{")
-        fields, methods = [], []
+        fields, methods, flags = [], [], None
         while not self.accept("}"):
             tok = self.peek()
             if self.accept("method"):
                 slot = "new" if self.accept("new") else self.integer()
                 self.expect("=")
-                methods.append(Node(tok.line, slot=slot, func=self.expect_name().text))
+                name_or_library = self.expect_name().text
+                if self.accept("::"):               # a library's function as the method
+                    methods.append(Node(tok.line, slot=slot, func=None, lib=name_or_library, offset=self.library_offset("func_")))
+                else:
+                    methods.append(Node(tok.line, slot=slot, func=name_or_library))
+            elif tok.text == "flags" and self.peek(1).text == "=":
+                self.next()
+                self.next()
+                flags = self.integer()
             else:
                 vtype = self.expect_type()
                 fields.append(Node(tok.line, name=self.expect_name().text, type=vtype))
             self.expect(";")
-        return Node(line, name=name, base=base, fields=fields, methods=methods)
+        return Node(line, name=name, base=base, interfaces=interfaces, fields=fields, methods=methods, flags=flags)
 
     def const_decl(self, line):
         vtype = self.expect_type()
@@ -290,6 +314,14 @@ class Parser:
         if self.accept("break") or self.accept("continue"):
             self.expect(";")
             return Node(tok.line, kind=tok.text)
+        if self.accept("goto"):
+            name = self.expect_name().text
+            self.expect(";")
+            return Node(tok.line, kind="goto", name=name)
+        if tok.kind == "name" and self.peek(1).text == ":" and self.peek(1).kind == "symbol":
+            self.next()
+            self.next()
+            return Node(tok.line, kind="label", name=tok.text)
         if tok.kind == "name" and self.peek(1).text in ("=", "+=", "-=", "*=", "/="):
             name = self.next().text
             op = self.next().text
@@ -300,7 +332,7 @@ class Parser:
                              right=value)
             return Node(tok.line, kind="assign", name=name, value=value)
         expr = self.expression()
-        if expr.kind == "field" and self.accept("="):
+        if expr.kind in ("field", "libstatic") and self.accept("="):
             value = self.expression()
             self.expect(";")
             return Node(tok.line, kind="setfield", target=expr, value=value)
@@ -323,12 +355,21 @@ class Parser:
         if self.accept("-") or self.accept("!"):
             return Node(tok.line, kind="unary", op=tok.text, operand=self.unary())
         if self.accept("&"):
-            return Node(tok.line, kind="addr", name=self.expect_name().text)
+            name = self.expect_name().text
+            if self.accept("::"):
+                return Node(tok.line, kind="libaddr", lib=name, offset=self.library_offset("func_"))
+            return Node(tok.line, kind="addr", name=name)
         expr = self.primary()
         while self.at("."):
             dot = self.next()
             expr = Node(dot.line, kind="field", obj=expr, name=self.expect_name().text)
         return expr
+
+    def library_offset(self, prefix):
+        name = self.expect_name()
+        if not name.text.startswith(prefix):
+            raise CompileError(name.line, "%s<hex offset> expected after the library's name" % prefix)
+        return int(name.text[len(prefix):], 16)
 
     def call_args(self):
         args = []
@@ -345,7 +386,7 @@ class Parser:
             self.expect("(")
             self.expect(")")
             return Node(tok.line, kind="new", cls=cls)
-        if tok.text in ("new_with", "box") and tok.kind == "name" and self.accept("("):
+        if tok.text in ("new_with", "box", "cast", "typeof", "class_id", "box_copy") and tok.kind == "name" and self.accept("("):
             cls = self.class_ref()
             args = []
             if self.accept(","):
@@ -353,7 +394,11 @@ class Parser:
             else:
                 self.expect(")")
             return Node(tok.line, kind=tok.text, cls=cls, args=args)
-        if tok.text == "vcall" and tok.kind == "name" and self.accept("("):
+        if tok.text in ("vcall", "vcall_open") and tok.kind == "name" and self.accept("("):
+            returns = None                       # vcall_open says itself how many slots an abstract method returns
+            if tok.text == "vcall_open":
+                returns = self.integer()
+                self.expect(",")
             obj = self.expression()
             self.expect(",")
             cls = self.class_ref()
@@ -364,7 +409,7 @@ class Parser:
                 args = self.call_args()
             else:
                 self.expect(")")
-            return Node(tok.line, kind="vcall", obj=obj, cls=cls, slot=slot, args=args)
+            return Node(tok.line, kind="vcall", obj=obj, cls=cls, slot=slot, args=args, returns=returns)
         if tok.kind in ("int", "hex"):
             return Node(tok.line, kind="int", value=int(tok.text, 0))
         if tok.kind == "float":
@@ -388,16 +433,18 @@ class Parser:
                 args.append(self.expression())
             return Node(tok.line, kind="call", name=tok.text, args=args)
         if tok.kind == "name" and self.accept("::"):
-            func = self.expect_name()
-            if not func.text.startswith("func_"):
-                raise CompileError(func.line, "library calls are written <import>::func_<hex offset>")
+            static = re.match(r"(static(\d*)_)", self.peek().text)
+            if static:                           # static_ is 8 bytes, static4_ is 4 and so on
+                return Node(tok.line, kind="libstatic", lib=tok.text, bytes=int(static[2] or 8),
+                            offset=self.library_offset(static[1]))
+            offset = self.library_offset("func_")
             self.expect("(")
             args = []
             while not self.accept(")"):
                 if args:
                     self.expect(",")
                 args.append(self.expression())
-            return Node(tok.line, kind="libcall", lib=tok.text, offset=int(func.text[5:], 16), args=args)
+            return Node(tok.line, kind="libcall", lib=tok.text, offset=offset, args=args)
         if tok.kind == "name":
             return Node(tok.line, kind="name", name=tok.text)
         raise CompileError(tok.line, "unexpected %r" % tok.text)

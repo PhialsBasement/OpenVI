@@ -6,7 +6,7 @@ Rules (COMPILER.md "Classes", checked against finalecontinue's mission class and
   slot N, `method new = f` appends;
 - pairs: the base's ancestors (slot 0), then the base itself at slot 0, then the base's interfaces;
 - fields follow the base's slots; the GC references are the base's plus our reference-typed fields."""
-from classes import (ENGINE_PAGE, ENGINE_ROOT, ROOT_METHODS, SLOT, LibraryClass, OwnClass)
+from classes import (ENGINE_PAGE, ENGINE_ROOT, ROOT_METHODS, SLOT, VALUE_BASE, VALUE_METHODS, LibraryClass, OwnClass)
 from lexer import CompileError
 from vmdecode import PAGE_BASE
 import struct
@@ -55,6 +55,7 @@ def build_classes(prog, unit):
             raise CompileError(decl.line, "class %s is declared twice" % decl.name)
         cls = OwnClass(decl, own_id)
         inherit(cls, decl.base, unit, out)
+        cls.pairs += [(unit.class_id(interface)[0], slot) for interface, slot in getattr(decl, "interfaces", [])]
         for field in decl.fields:
             if cls.field(field.name):
                 raise CompileError(field.line, "%s.%s is declared twice" % (decl.name, field.name))
@@ -72,6 +73,12 @@ def inherit(cls, base, unit, done):
         cls.methods = list(ROOT_METHODS)
         cls.pairs = [(ENGINE_ROOT, 0)]
         return
+    if base.kind == "engineclass":
+        if ENGINE_ROOT | base.index != VALUE_BASE:
+            raise CompileError(base.line, "of the engine's classes, only engine[1] (a struct) can be a base")
+        cls.methods, cls.base_id = list(VALUE_METHODS), VALUE_BASE
+        cls.pairs = [(ENGINE_ROOT, 0), (VALUE_BASE, 0)]
+        return
     if base.kind == "ownclass":
         parent = done.get(base.name)
         if parent is None:
@@ -88,7 +95,7 @@ def inherit(cls, base, unit, done):
         lc = view.cls(base.index)
     except KeyError as err:
         raise CompileError(base.line, "%s[0x%x]: %s" % (base.lib, base.index, err))
-    if lc.ref_slots is None or lc.size % SLOT:
+    if lc.ref_slots is None:
         raise CompileError(base.line, "%s[0x%x] has a layout scrcc can't extend" % (base.lib, base.index))
     cls.methods = [(view.our_page(p), off) for p, off in lc.methods]
     pairs = [(view.our_id(cid), slot) for cid, slot in lc.pairs]
@@ -96,22 +103,26 @@ def inherit(cls, base, unit, done):
     interfaces = [p for p in pairs if p[1] != 0]
     cls.base_id = view.our_id(base.index)
     cls.pairs = ancestors + [(cls.base_id, 0)] + interfaces
-    cls.base_slots, cls.refs = lc.size // SLOT, set(lc.ref_slots)
+    cls.base_slots, cls.refs = (lc.size + SLOT - 1) // SLOT, set(lc.ref_slots)
     cls.align_log2, cls.base_is_script = max(3, lc.align_log2), True
     cls.base_view, cls.base_class = view, lc
 
 
 def bind_methods(cls, decl, unit):
     for m in decl.methods:
-        if m.func not in unit.funcs:
+        if m.func is None:
+            entry = (unit.import_page(m.lib, m.line)[0], m.offset)
+        elif m.func not in unit.funcs:
             raise CompileError(m.line, "unknown function %r" % m.func)
-        entry = (0, m.func)
+        else:
+            entry = (0, m.func)
         if m.slot == "new":
             cls.methods.append(entry)
             continue
         if not 0 <= m.slot < len(cls.methods):
             raise CompileError(m.line, "%s has no method slot %d (it has %d)" % (decl.name, m.slot, len(cls.methods)))
-        check_override(cls, m, unit)
+        if m.func is not None:
+            check_override(cls, m, unit)
         cls.methods[m.slot] = entry
 
 
@@ -120,17 +131,17 @@ def check_override(cls, m, unit):
     want = unit.method_signature(cls, m.slot)
     if want is None:
         return
-    func = unit.funcs[m.func]
-    if len(func.params) != want[0]:
+    if unit.target_signature(0, m.func)[0] != want[0]:
         raise CompileError(m.line, "%s replaces slot %d, which takes %d argument slots (this included); %s takes %d"
-                           % (m.func, m.slot, want[0], m.func, len(func.params)))
+                           % (m.func, m.slot, want[0], m.func, unit.target_signature(0, m.func)[0]))
 
 
 def method_table_lines(cls):
     lines = ["D_methods_%d:" % cls.id]
     for page, target in cls.methods:
         if page == 0 and isinstance(target, str):
-            lines += ["    code32 F_%s" % target, "    zero 0x4"]
+            contents = cls.base_id == VALUE_BASE           # a struct's own method gets the address of what is in the box, not of the box
+            lines += ["    code32 F_%s" % target, "    data 00 01 00 00" if contents else "    zero 0x4"]
         else:
             value = target | page << 32
             lines.append("    data " + " ".join("%02x" % (value >> (8 * i) & 0xFF) for i in range(8)))
@@ -142,4 +153,4 @@ def pair_lines(cls):
     for cid, slot in cls.pairs:
         value = cid | slot << 32
         lines.append("    data " + " ".join("%02x" % (value >> (8 * i) & 0xFF) for i in range(8)))
-    return lines
+    return lines + ["    data ff ff ff ff 00 00 00 00"]       # the engine searches until -1, not by the count

@@ -72,7 +72,15 @@ def page_order_bytes(layout):
     return raw + bytes(align_up(len(raw), SLOT) - len(raw))
 
 
-def header(name_hash, static_bytes, platform, flags, static_align, has_classes, has_bitmaps, order_bytes):
+def fnv1a32(name_hash):
+    """The program's identity: any number of its own but 0. How the game's own are made is not known."""
+    h = 0x811C9DC5
+    for byte in struct.pack("<I", name_hash):
+        h = (h ^ byte) * 0x01000193 & 0xFFFFFFFF
+    return h
+
+
+def header(name_hash, static_bytes, own_static_bytes, fills_statics, platform, flags, static_align, has_classes, has_bitmaps, order_bytes):
     check = rol(name_hash ^ HEADER_CHECK[platform], 12)
     return [
         "block header pad 0x0 align 16",
@@ -82,7 +90,8 @@ def header(name_hash, static_bytes, platform, flags, static_align, has_classes, 
         "    data %s %s" % (HEADER_WORD_20, le32(check)),                                    # +0x20
         *(["    count32 classes 136", "    count32 classes 136", "    ptr classes", "    zero 0x78"]
           if has_classes else ["    zero 0x88"]),                                               # +0x28 .. +0xAF
-        "    data 00 00 00 00 00 00 00 00 00 00 00 00 ff ff ff ff",                           # +0xB0
+        "    data 00 00 00 00 00 00 00 00 00 00 00 00%s" % ("" if fills_statics else " ff ff ff ff"),   # +0xB0
+        *(["    code32 F_%s" % fills_statics] if fills_statics else []),                       # +0xBC: called before the entry
         "    data ff ff ff ff 01 00 00 00 %s 00 00 00 00" % le32(1),                          # +0xC0: +0xC8 entries
         "    zero 0x18",                                                                      # +0xD0
         "    ptr code",                                                                       # +0xE8
@@ -91,7 +100,7 @@ def header(name_hash, static_bytes, platform, flags, static_align, has_classes, 
         "    size32 data",
         "    ptr entries",                                                                    # +0x100
         "    zero 0x8",
-        "    data %s 00 00 00 00 %s 00 00 00 00" % (le32(flags), le32(static_bytes)),      # +0x110
+        "    data %s %s %s %s" % (le32(flags), le32(fnv1a32(name_hash)), le32(static_bytes), le32(own_static_bytes)),   # +0x110; +0x114 identity; +0x11C the program's own
         "    data %s %s 00 00 00 00 %s" % (le32(static_align), le32(len(order_bytes)), le32(8)),  # +0x124 bitmap
         "    data %s 00 00 00 00 00 00 00 00 00 00 00 00" % le32(PAGE_ORDER_AT if order_bytes else 0xFFFFFFFF),  # +0x130
         "    count32 pages 24",                                                               # +0x140
@@ -159,9 +168,8 @@ def statics_plan(prog, libraries):
     if lib_refs is None:
         raise CompileError(prog.imports[0].line, "no script in the archive imports exactly these libraries: "
                            "the GC bitmap for their statics is unknown (%s)" % " ".join("%08x" % h for h in pages))
-    first = layout[0][1] // SLOT
     align = max([SLOT] + [lib.align for lib, _, _, _ in layout])
-    return pages, layout, align_up(total, align), align, own_refs + [first + s for s in lib_refs]
+    return pages, layout, align_up(total, align), align, own_refs + [place // SLOT + s for (_, place, _, _), slots in zip(layout, lib_refs) for s in slots]
 
 
 def template_text(prog, platform, libraries, args):
@@ -205,7 +213,10 @@ def program_text(prog, platform, libraries):
     classes = sorted(unit.classes.values(), key=lambda c: c.id)
     bitmaps = assign_bitmap_chunks(classes)
     order_bytes = page_order_bytes(layout)
-    lines += header(joaat(prog.name), static_bytes, platform, flags, static_align, bool(classes), bool(bitmaps),
+    fills = prog.fills_statics
+    if fills and (fills.name not in unit.funcs or unit.funcs[fills.name].params or unit.funcs[fills.name].ret != "void"):
+        raise CompileError(fills.line, "static init needs a function without arguments that returns nothing")
+    lines += header(joaat(prog.name), static_bytes, SLOT * len(prog.statics), fills.name if fills else None, platform, flags, static_align, bool(classes), bool(bitmaps),
                     order_bytes)
     lines += ["block pagemap pad 0x0 align 16", "    pagemap", "end"]
     lines += page_lines(layout)
@@ -225,6 +236,25 @@ def program_text(prog, platform, libraries):
     return "\n".join(lines) + "\n"
 
 
+def read_source(path, seen=()):
+    """The tokens of a file, with those of each file it includes in place of: include "file";"""
+    if path in seen:
+        raise CompileError(1, "%s includes itself" % path)
+    out, tokens, at = [], tokenize(open(path).read()), 0
+    while at < len(tokens):
+        if tokens[at].text == "include" and tokens[at + 1].kind == "string":
+            name = os.path.join(os.path.dirname(path), tokens[at + 1].text.strip('"'))
+            try:
+                out += read_source(name, seen + (path,))[:-1]          # without its end mark
+            except CompileError as err:
+                raise CompileError(tokens[at].line, "%s: %s" % (name, err))
+            at += 3                                 # include, the name, the semicolon
+            continue
+        out.append(tokens[at])
+        at += 1
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--platform", choices=sorted(HEADER_CHECK), default="xbox")
@@ -239,7 +269,7 @@ def main():
         print("scrcc: set RPF9_SCRIPT_ARCHIVE (or --archive) and RPF9_VM_CFG (see README)", file=sys.stderr)
         return 1
     try:
-        prog = parse(tokenize(open(args.source).read()))
+        prog = parse(read_source(args.source))
         libraries = Libraries(args.archive, VmConfig(vm_cfg))
         if prog.template:
             text = template_text(prog, args.platform, libraries, args)

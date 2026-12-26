@@ -53,13 +53,13 @@ class Script:
         return op, self.cfg.operands(self.code[pos + 2:pos + 2 + n]), 2 + n
 
     def signature(self, off):
-        """(argument slots, return slots) of the function starting at off, or None if no enter is there."""
+        """(argument slots, return slots) of the function starting at off, or None if no code is there. One without an enter op has no arguments."""
         first = self.insn(off)
-        if first is None or first[0] not in (OP_ENTER, OP_ENTER_WIDE, OP_ENTER_ALIGNED):
+        if first is None:
             return None
         op, o, length = first
-        nargs = o[0] if op == OP_ENTER_ALIGNED else o[0] >> 4
-        pos = off + length
+        nargs = o[0] if op == OP_ENTER_ALIGNED else o[0] >> 4 if op in (OP_ENTER, OP_ENTER_WIDE) else 0
+        pos = off + length if op in (OP_ENTER, OP_ENTER_WIDE, OP_ENTER_ALIGNED) else off
         while True:
             cur = self.insn(pos)
             if cur is None or cur[0] in (OP_ENTER, OP_ENTER_WIDE, OP_ENTER_ALIGNED):
