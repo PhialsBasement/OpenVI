@@ -435,14 +435,15 @@ class SceneWriter:
         before = self.seen[section].get(role, (start, end))
         self.seen[section][role] = min(start, before[0]), max(end, before[1])
 
-    def add_actor(self, name, clips, end, model=None, kind='ped', clip=None, start=0.0, preset=None, outfit=0):
+    def add_actor(self, name, clips, end, model=None, kind='ped', clip=None, start=0.0, preset=None, outfit=0, is_made=True):
         """name: the role. model: the name of the model for the scene to make, None if the script binds something to the role.
+        is_made: False if the script brings a thing of this model; stock scenes name the model of such vehicles too
         clip: its name in the clip dictionary `clips`, the role's own if not given
         preset: joaat of a vehicle's preset, its paint and parts; outfit: of a person's, 0 for the usual one"""
         s, role = self.schema, self.new_role(name)
         entity = self.copy_of(self.entity_pattern, MODEL_KINDS[kind])
         s.put(entity, [MODEL], '8s', name_hash(model) if model else bytes(8))
-        s.put(entity, [CREATE_ENTITY], 'B', model is not None)
+        s.put(entity, [CREATE_ENTITY], 'B', model is not None and is_made)
         if kind == 'ped':
             s.put(entity, [OUTFIT], 'I', outfit)
         s.put_link(entity, [CONDITIONS], None)
@@ -530,7 +531,7 @@ class SceneWriter:
 
     def finish(self, length):
         s = self.schema
-        if not self.actor_events and not self.camera_events:
+        if not self.actor_events and not self.camera_events and not self.sound_events:
             raise ValueError('a scene without roles')
         late = max(struct.unpack_from('<f', e.data, s.member(e.block_type, END)[1])[0] for e in self.actor_events + self.camera_events + self.sound_events)
         if late > length + 1e-3:
