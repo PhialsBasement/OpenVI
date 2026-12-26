@@ -22,6 +22,10 @@ class Program:
         self.classes = []      # Node(name, base, fields, methods)
         self.template = None   # Node(offset)
         self.replaces = {}     # template code offset -> our function name
+        self.originals = []    # Node(name, ret, params, offset): functions of the template that ours can call
+        self.reuses = {}       # name of our class -> the template class whose place it takes
+        self.skips = []        # Node(start, end): template code that is jumped over
+        self.sets = []         # Node(offset, values): constants pushed by template code
 
 
 # binary operators by precedence level, lowest first
@@ -125,6 +129,23 @@ class Parser:
             self.expect("=")
             prog.replaces[offset] = self.expect_name().text
             self.expect(";")
+        elif self.accept("original"):
+            ret, name, params = self.slot_type(allow_void=True), self.expect_name().text, self.params()
+            self.expect("=")
+            prog.originals.append(Node(tok.line, name=name, ret=ret, params=params, offset=self.integer()))
+            self.expect(";")
+        elif self.accept("reuse"):
+            index = self.integer()
+            self.expect("=")
+            prog.reuses[self.expect_name().text] = index
+            self.expect(";")
+        elif self.accept("skip"):
+            start = self.integer()
+            self.expect("to")
+            prog.skips.append(Node(tok.line, start=start, end=self.integer()))
+            self.expect(";")
+        elif self.accept("set"):
+            prog.sets.append(self.set_decl(tok.line))
         elif self.accept("class"):
             prog.classes.append(self.class_decl(tok.line))
         elif self.accept("import"):
@@ -137,6 +158,21 @@ class Parser:
             self.expect(";")
         else:
             raise CompileError(tok.line, "expected a declaration, found %r" % tok.text)
+
+    def set_decl(self, line):
+        offset = self.integer()
+        self.expect("=")
+        values = []
+        while not self.accept(";"):
+            if values:
+                self.expect(",")
+            negative = self.accept("-")
+            value = self.primary()
+            if value.kind not in ("int", "float"):
+                raise CompileError(line, "set needs numbers")
+            value.value = -value.value if negative else value.value
+            values.append(value)
+        return Node(line, offset=offset, values=values)
 
     def params(self):
         self.expect("(")

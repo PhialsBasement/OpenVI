@@ -1,0 +1,22 @@
+// Template mode on Story000: a class of ours in the place of one of its own, a call to one of its functions, code skipped, numbers changed.
+script "scrcc_template_class";
+template 0x2bdd000;
+
+import 0x17ca1d94 as gamemodes;
+
+set 0x4bd41 = 0x072b3ff4;
+set 0x33546 = 1.0, -2.0, 3.5;
+skip 0x52641 to 0x526ec;                 // makes the only object of class 8
+reuse 0x8 = Step;
+replace 0x2a3a3 = make_step;
+original var stock_step(var services) = 0x2a3a3;
+
+class Step : gamemodes[0x1313] {
+    var stock;
+}
+
+func var make_step(var services) {
+    Step step = new Step();
+    step.stock = stock_step(services);
+    return step;
+}

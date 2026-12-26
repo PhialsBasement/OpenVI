@@ -590,7 +590,7 @@ class Unit:
         self.libraries = libraries
         self.views = {}
         self.natives = prog.natives
-        self.funcs = {f.name: f for f in prog.funcs}
+        self.funcs = {f.name: f for f in prog.funcs + prog.originals}
         self.statics = {s.name: (8 * i, s.type) for i, s in enumerate(prog.statics)}
         self.labels = 0
         self.classes = build_classes(prog, self)

@@ -27,7 +27,7 @@ for src in "$here"/tests/*.scr; do
 	rm -rf "$dir" && mkdir -p "$dir/in" "$dir/out"
 	# with the libraries, checking only our script (-s)
 	for f in $libs; do cp "$archive/$f" "$dir/in/"; done
-	python3 "$here/scrcc.py" "$src" "$dir/$name.sasm"
+	python3 "$here/scrcc.py" --bin "$bin" "$src" "$dir/$name.sasm"
 	"$bin/scrasm" "$cfg" "$dir/$name.sasm" "$dir/in/0x9990000.bin"
 	check=$("$bin/vmcheck" "$cfg" "$dir/in" | tail -1)
 	stack=$("$bin/scrdec" -k -s 0x9990000 "$cfg" "$dir/in" "$dir/out" 2>&1 | tail -1)

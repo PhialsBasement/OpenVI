@@ -49,7 +49,8 @@ class LibraryView:
 def build_classes(prog, unit):
     """OwnClass objects for every declared class, in declaration order (their ids)."""
     out = {}
-    for own_id, decl in enumerate(prog.classes):
+    for index, decl in enumerate(prog.classes):
+        own_id = prog.reuses.get(decl.name, index)
         if decl.name in out:
             raise CompileError(decl.line, "class %s is declared twice" % decl.name)
         cls = OwnClass(decl, own_id)

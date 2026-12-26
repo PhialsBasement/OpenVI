@@ -166,9 +166,10 @@ def statics_plan(prog, libraries):
 
 def template_text(prog, platform, libraries, args):
     """Template mode: our functions linked into the template's frame."""
-    if prog.statics or prog.classes or prog.entry:
-        raise CompileError(prog.template.line, "in template mode the frame (statics, classes, entry) is the "
-                           "template's: declare only functions (and imports, as aliases of its libraries)")
+    if prog.statics or prog.entry:
+        raise CompileError(prog.template.line, "in template mode the statics and the entry are the template's")
+    if {decl.name for decl in prog.classes} != set(prog.reuses):
+        raise CompileError(prog.template.line, "in template mode every class takes the place of one: reuse 0xINDEX = Name;")
     lines, layout = tmpl.load(prog, args.archive, args.bin, libraries, os.path.dirname(os.path.abspath(args.out)))
     pages = {lib.name_hash for lib, _, _, _ in layout}
     for imp in prog.imports:
@@ -178,8 +179,14 @@ def template_text(prog, platform, libraries, args):
     for offset, name in prog.replaces.items():
         if name not in unit.funcs:
             raise CompileError(prog.template.line, "replace 0x%x: unknown function %r" % (offset, name))
+    classes = sorted(unit.classes.values(), key=lambda c: c.id)
+    if any(cls.kind() == KIND_TABLE for cls in classes):
+        raise CompileError(prog.template.line, "a class this large can't take the place of a template's")
     name_hash = joaat(prog.name)
-    return "\n".join(tmpl.link(lines, unit.code(), prog.replaces, name_hash,
+    lines = tmpl.edit_code(lines, prog.skips, prog.sets)
+    lines = tmpl.put_classes(lines, {cls.id: cls.record_lines(prog.name) for cls in classes}, class_table_lines(classes))
+    code = tmpl.call_originals(unit.code(), lines, prog.originals)
+    return "\n".join(tmpl.link(lines, code, prog.replaces, name_hash,
                                 rol(name_hash ^ HEADER_CHECK[platform], 12))) + "\n"
 
 
@@ -191,8 +198,8 @@ def program_text(prog, platform, libraries):
     if prog.entry is None or prog.entry.name not in unit.funcs:
         raise CompileError(prog.entry.line if prog.entry else 1, "missing or unknown entry function")
     entry = unit.funcs[prog.entry.name]
-    if entry.params or entry.ret != "void":
-        raise CompileError(entry.line, "the entry function takes no arguments and returns void")
+    if len(entry.params) > 1 or entry.ret != "void":
+        raise CompileError(entry.line, "the entry function takes at most the object given to the script and returns void")
     lines = ["; compiled by scrcc from script \"%s\"" % prog.name, "format 2"]
     flags = FLAGS_NO_STATIC_INIT | (FLAG_STATIC_REFS if ref_slots else 0)
     classes = sorted(unit.classes.values(), key=lambda c: c.id)
@@ -213,7 +220,7 @@ def program_text(prog, platform, libraries):
         lines += ["block bitmaps pad 0x0 align 16"] + ["    data " + " ".join("%02x" % b for b in bitmaps[k:k + 16])
                                                        for k in range(0, len(bitmaps), 16)] + ["end"]
     lines += ["block entries pad 0x0 align 16", "    zero 0x4", "    code32 F_%s" % entry.name,
-              "    zero 0x4", "end"]
+              "    data %02x 00 00 00" % len(entry.params), "end"]
     lines += ["fileend tail 0x0"]
     return "\n".join(lines) + "\n"
 

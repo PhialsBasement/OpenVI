@@ -19,7 +19,8 @@ static int counter;                     // script statics: 8-byte slots, zeroed 
 native int NAME(int, float) = 0x4503d50;  // a native by its Xbox RVA (scrasm maps it for PS5)
 func int add(int a, int b) { return a + b; }
 func void main() { ... }
-entry main;                             // the thread's entry: no arguments, returns nothing
+entry main;                             // the thread's entry: returns nothing; takes no argument, or the one object
+                                        //   (var) that native 0x03ddf420 (name, object, entry hash, flag) starts it with
 ```
 
 - Types: `int`, `bool` (i32 ops), `float` (f32 ops). No implicit conversion between float and int:
@@ -146,6 +147,13 @@ finalecontinue's class 12, apart from finalecontinue's own overrides and its own
 field load 423 / store 443 / reference store with the GC barrier 444, `<u16 offset>` from the
 object (fields start at +8, after the class pointer); virtual call 136 `<u8 argc incl. the object,
 u16 id, u8 slot>` (135 with a u32 id).
+
+## Template mode
+
+`template 0xOFFSET;` links our functions into a stock script, which keeps its classes, data, statics and entry; the result has our name.
+`template.py` lists the declarations: `replace`, `original`, `skip`, `set`, and `reuse`, which gives a class of ours the record of one that
+nothing uses any more. The library class ids follow the script's own, so its number of classes can't change.
+`tests/template_class.scr` uses them all. It needs `scrasm_dis` in the `--bin` folder.
 
 ## Status and next steps
 
