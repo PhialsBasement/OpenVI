@@ -63,6 +63,9 @@ MADE_LIKE_STOCK = {PED: ((PHYSICAL_FLAGS, 9), (joaat('pedFlags', False), 3381662
 MOVED_BY, LOOK, LOOK_TYPE, PRESET = 0x03EFD81F, 0x3B375F9E, 0x02C7975A, 0xF879D446     # the first two are pointers that most of them lack
 SOUND_SET, SOUND_OFFSET, PLAIN_SOUND = joaat('SoundSetName', False), joaat('OffsetTime', False), 0xDDB12FE3      # the last is 1 in 2,037 of 2,097
 OFFSET = joaat('offsetTime', False)
+# What a vehicle does as an event begins and as it ends; the actions have the arguments of SET_VEHICLE_ENGINE_ON: on, instantly, and a third
+VEHICLE_EVENT, AT_START, AT_END, ENGINE_ACTION, ENGINE_ARGUMENTS = 0xB95EFA8B, 0x2DC134C8, 0x8758E6E9, 0x90E02E97, (0x4568EBBD, 0x54D85F05, 0xF9A465AF)
+OVERRIDE_DURATION, USUAL_DURATION = joaat('overrideDuration', False), -1.0       # as stock engine actions have it
 CAMERA_LIKE_STOCK = ((joaat('cameraSettings', False), 'I', 7), (0xB58AA50B, 'B', 1))
 NO_PLACE = 1e10                                  # what stock files have in an entity's places if nobody measured them
 # Names in the stock template; the engine compares them only with one another
@@ -313,6 +316,7 @@ class Schema:
             part = waiting.pop(0)
             if id(part) in places:
                 continue
+            self.refuse_other_things(part)
             block = blocks.setdefault(part.block_type, bytearray())
             places[id(part)] = self.numbers[part.block_type] | len(block) << REF_BLOCK_BITS
             part.place = len(block)
@@ -331,6 +335,11 @@ class Schema:
         if places[id(root)] >> REF_BLOCK_BITS:
             raise ValueError('the root is not the first in its block')
         return self.with_blocks(blocks)
+
+    def refuse_other_things(self, part):
+        """The game writes a vtable into each object of a struct's block as it loads the file, so nothing else can be in there"""
+        if part.block_type in self.resource.structs and len(part.data) % self.size(part.block_type):
+            raise ValueError('%d bytes that are no struct %#x in its block' % (len(part.data), part.block_type))
 
     def with_blocks(self, blocks):
         out = bytearray(self.data)
@@ -450,6 +459,20 @@ class SceneWriter:
         self.play_plainly(event, PLAY_LIKE_STOCK)
         self.actor_events.append(event)
         self.note(ACTORS_SECTION, role, start, end)
+
+    def add_running_engine(self, name, start, end):
+        """The engine of a vehicle runs from the start on; a helicopter's rotors turn by it, and stock clips leave them out"""
+        s = self.schema
+        event = self.new_event(VEHICLE_EVENT, joaat(name), start, end)
+        action = next((a for a in s.list_items(event, [AT_START]) if a.block_type == ENGINE_ACTION), None)
+        if action is None or s.list_items(event, [AT_END]):
+            raise ValueError("the stock scene's vehicle event does not just start an engine")
+        for argument, value in zip(ENGINE_ARGUMENTS, (1, 1, 0)):
+            s.put(action, [argument], 'B', value)
+        s.put(action, [OVERRIDE_DURATION], 'f', USUAL_DURATION)
+        s.put_list(event, [AT_START], T_POINTER, [action])
+        self.actor_events.append(event)
+        self.note(ACTORS_SECTION, joaat(name), start, end)
 
     def play_plainly(self, event, fields):
         """Without what the stock event had for its own scene"""

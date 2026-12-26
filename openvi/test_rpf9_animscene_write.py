@@ -7,7 +7,7 @@ import struct
 import sys
 
 import rpf9_animscene as animscene
-from rpf9_animscene_write import FADE, PLAY_LIKE_STOCK, SceneWriter, Schema
+from rpf9_animscene_write import AT_START, ENGINE_ACTION, FADE, PLAY_LIKE_STOCK, SceneWriter, Schema
 from rpf9_anim_write import CHUNK
 from rpf9_namehash import name_hash
 from rpf9_rename import joaat
@@ -134,6 +134,30 @@ def check_wrong_scenes_are_refused(template):
     return refused == 3
 
 
+def check_a_helicopters_engine_runs_from_the_start(template):
+    """As in the stock scenes with flying helicopters; the template needs such an event"""
+    scene = SceneWriter(template)
+    scene.add_actor('helicopter', CLIPS, LENGTH, model='maverick', kind='vehicle')
+    scene.add_running_engine('helicopter', 0.0, LENGTH)
+    event = next(e for e in animscene.read(scene.finish(LENGTH), NAMES)[None].events() if e.kind == '0xb95efa8b')
+    stock_engine_on = {'_type': '0x90e02e97', '0x4568ebbd': 1, '0x54d85f05': 1, '0xf9a465af': 0, 'overrideDuration': -1.0}
+    return (event.entity, event.start, event.data['0x2dc134c8'], event.data['0x8758e6e9']) == (role_key('helicopter'), 0.0, [stock_engine_on], [])
+
+
+def check_a_list_in_a_block_of_structs_is_refused(template):
+    """It crashed the game: the vtables went over the list"""
+    scene = SceneWriter(template)
+    scene.add_actor('helicopter', CLIPS, LENGTH, model='maverick', kind='vehicle')
+    scene.add_running_engine('helicopter', 0.0, LENGTH)
+    event = scene.actor_events[-1]
+    scene.schema.put_list(event, [AT_START], ENGINE_ACTION, scene.schema.list_items(event, [AT_START]))
+    try:
+        scene.finish(LENGTH)
+    except ValueError as refusal:
+        return 'no struct' in str(refusal)
+    return False
+
+
 NAMES = animscene.load_names()
 
 if __name__ == '__main__':
@@ -141,7 +165,8 @@ if __name__ == '__main__':
         stock_scene = source_file.read()
     results = [(check_stock_scenes_survive_the_way_through_objects.__name__, check_stock_scenes_survive_the_way_through_objects(sys.argv[1:]))]
     for check in (check_our_scene_reads_back_as_asked, check_every_name_that_is_used_exists, check_many_roles_are_found,
-                  check_the_file_is_one_piece_with_the_stock_structs, check_wrong_scenes_are_refused):
+                  check_the_file_is_one_piece_with_the_stock_structs, check_wrong_scenes_are_refused, check_a_helicopters_engine_runs_from_the_start,
+                  check_a_list_in_a_block_of_structs_is_refused):
         results.append((check.__name__, bool(check(stock_scene))))
     for check_name, passed in results:
         print('PASS' if passed else 'FAIL', check_name)
