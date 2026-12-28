@@ -22,7 +22,7 @@ ROOT_METHODS = [(ENGINE_PAGE, 1), (ENGINE_PAGE, 2), (ENGINE_PAGE, 4), (ENGINE_PA
 VALUE_METHODS = [(ENGINE_PAGE, m) for m in (0x1, 0x103, 0x102, 0x100, 0x101)]           # every struct: base engine[1]
 VALUE_BASE, FLAG_VALUE = ENGINE_ROOT | 1, 0x4
 KIND_NO_REFS, KIND_ALL_REFS, KIND_INLINE, KIND_TABLE = 1, 2, 3, 4
-INLINE_REF_SLOTS = 52                     # kind 3: bits 12..63 hold the reference bitmap
+INLINE_REF_SLOTS = 51                     # kind 3: bits 12..62 hold the reference bitmap; bit 63 has the game copy the object by a function that ours lack
 INLINE_MAX_SLOTS = 0x1FF                  # kind 3: bits 3..11 hold the slot count
 BITMAP_CHUNK = 128                        # kind 4: the bitmap block is read in 128-byte chunks
 # +0x6C for a non-generic class, by (base, descriptor kind): the most common value in the archive
