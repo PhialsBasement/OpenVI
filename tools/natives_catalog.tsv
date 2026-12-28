@@ -413,7 +413,7 @@ rva	argc/retc	calls	scripts	name	status	notes
 0x03c0bd10	4/2	372	81	GET_OFFSET_FROM_ENTITY_IN_WORLD_COORDS	inferred	Vector3 GET_OFFSET_FROM_ENTITY_IN_WORLD_COORDS(Entity entity, Vector3 offset); sub_141B4F130 gets the entity transform (sub_140C51680, position from +112 via sub_144DC3790) and returns pos + off.x*row4 + off.y*row5 + off.z*row6 (fmadd). Scripts pass offsets like vec3(0,2,0) and vec3(0.5,-2,0) for spawn and attach positions. [native_naming2 2026-12-10]
 0x03e93140	3/0	372	56	DEACTIVATE_INTERIOR_ENTITY_SET	inferred	void DEACTIVATE_INTERIOR_ENTITY_SET(int interior, Hash entitySet, BOOL refresh); sub_143E94020: interior proxy from pool qword_149E576C8 -> sub_1416703D0 removes the set hash from the proxy's 24-byte list (+252/+256) or marks it 0x20. Scripts: if(0x03e93510(int, set)) X(int, set, 1), counterpart 0x03e82440 (activate); set names cracked: garage_default, garage_fire, tables_cover, ambient_rewards. [native_naming2 2026-12-10]
 0x03c13f90	4/0	371	103	_SET_ENTITY_FLAGS_MASK	candidate	void _(Entity entity, int64 mask, BOOL value); sub_142083280: entity resolver sub_1407BA630; for each set bit i < 60 calls sub_141430390(entity, i, value, 0), which writes bit i of the 64-bit flag word at qword index 36 of the entity's ECS component 34 (created on demand via sub_140651480). Scripts (ped, BIT(18), 1), (e, 2, 1); sits between SET_ENTITY_COLLISION and SET_ENTITY_INVINCIBLE; 371 calls. [native_naming2 2026-12-10]
-0x03e85910	4/1	371	89	GET_GROUND_Z_FOR_3D_COORD	candidate	BOOL GET_GROUND_Z_FOR_3D_COORD(Vector3 pos, float* groundZ, BOOL* p2); sub_1419AFE80: rejects non-finite coords, sub_1419AFEF0 -> sub_140039840(pos, ..., 4) world probe; writes the hit height to *groundZ and the hit flag. Scripts write the result into the z of their vector ((&l18)->u32_8 = l27) and compare it with heights. [native_naming2 2026-12-10]
+0x03e85910	4/1	371	89	GET_GROUND_Z_FOR_3D_COORD	candidate	BOOL GET_GROUND_Z_FOR_3D_COORD(Vector3 pos, float* groundZ, Vector3* normal); normal is no BOOL*: sub_140039840 stores 16 bytes there with vmovaps (0x140039B18), so it must be 16 bytes at a multiple of 16, or 0, which is skipped; 8 bytes crashed the game 2026-12-27. BOOL GET_GROUND_Z_FOR_3D_COORD(Vector3 pos, float* groundZ, BOOL* p2); sub_1419AFE80: rejects non-finite coords, sub_1419AFEF0 -> sub_140039840(pos, ..., 4) world probe; writes the hit height to *groundZ and the hit flag. Scripts write the result into the z of their vector ((&l18)->u32_8 = l27) and compare it with heights. [native_naming2 2026-12-10]
 0x04bfa870	1/0	369	223	_CLEAR_SCRIPTED_CONVERSATION_FLAG	candidate	void _CLEAR_SCRIPTED_CONVERSATION_FLAG(int conversation); sub_144BFAF80: conversation manager qword_14AB739C0 entry flag +536 bit 0x10 cleared (no other native found setting it in this pass); 369 calls on stored conversation ids. Meaning of the bit unknown. [native_naming2 2026-12-10]
 0x03c0ed20	1/1	363	102	_IS_PROP_REQUEST_READY	candidate	BOOL _(int request); Kept from catalog: sub_143C2BB40: request record sub_143C21BB0 state == 4. [native_naming2 2026-12-10]
 0x045029d0	1/0	363	50	_SET_PLAYER_ACTION_FLAG_20	candidate	void _(int action); sub_1420F4AA0: CPlayerAction(id) +140 |= 0x20. Scripts call it while configuring a new action (after 0x044fbf70 hashes, before setting the "Pick Up" label 0x04507870). [native_naming2 2026-12-10]
@@ -741,7 +741,7 @@ rva	argc/retc	calls	scripts	name	status	notes
 0x04bd0500	2/1	171	78		unnamed	
 0x03c05c70	0/1	170	51		unnamed	
 0x04a8cb50	4/0	170	29		unnamed	
-0x04bcf540	2/1	170	37		unnamed	
+0x04bcf540	2/1	170	37	IS_CONTROL_JUST_PRESSED	inferred	BOOL IS_CONTROL_JUST_PRESSED(int player, Hash action); sub_144BE8280 asks the action's value whether it went down now. [vi-vicecity 2026-12-28]
 0x0445c9e0	2/0	169	77		unnamed	
 0x044bd300	2/0	169	6		unnamed	
 0x03e8deb0	2/1	168	7		unnamed	
@@ -1264,7 +1264,7 @@ rva	argc/retc	calls	scripts	name	status	notes
 0x04bc8820	0/0	74	23		unnamed	
 0x04bd0d20	2/1	74	30		unnamed	
 0x03c09a90	2/2	73	16		unnamed	
-0x03c14f10	4/0	73	29		unnamed	
+0x03c14f10	4/0	73	29	SET_ENTITY_VELOCITY	inferred	void SET_ENTITY_VELOCITY(Entity entity, Vector3 velocity); sub_145DAA7E0 -> sub_1401E3B80, which SET_ENTITY_ROTATION also calls to stop an entity. [vi-vicecity 2026-12-28]
 0x03e93450	3/0	73	21		unnamed	
 0x044623f0	5/1	73	36		unnamed	
 0x04504010	6/0	73	28		unnamed	
@@ -1525,7 +1525,7 @@ rva	argc/retc	calls	scripts	name	status	notes
 0x04bca070	5/0	50	18		unnamed	
 0x04bcbe30	3/1	50	15		unnamed	
 0x04bd7220	11/0	50	11		unnamed	
-0x03c0a880	3/2	49	11		unnamed	
+0x03c0a880	3/2	49	11	GET_ENTITY_SPEED_VECTOR	inferred	Vector3 GET_ENTITY_SPEED_VECTOR(Entity entity, BOOL relative); sub_142084AF0: the physics' velocity (sub_144E40A00, as GET_ENTITY_SPEED), with relative along the entity's own axes. [vi-vicecity 2026-12-28]
 0x03c13370	3/0	49	12		unnamed	
 0x03cd59b0	2/0	49	17	_ON_DOOR_LOCKED	candidate	void (int door, func callback); sub_142C16E20: door ++count +39, list dword_147C22A30; event kind is a guess [native_naming 2026-12-09]
 0x03cd8180	9/0	49	13		unnamed	
@@ -1714,7 +1714,7 @@ rva	argc/retc	calls	scripts	name	status	notes
 0x04a7e550	2/0	40	24		unnamed	
 0x04a7ef50	5/0	40	13		unnamed	
 0x04a95440	3/0	40	8		unnamed	
-0x04bcf5a0	2/1	40	6		unnamed	
+0x04bcf5a0	2/1	40	6	IS_CONTROL_JUST_RELEASED	inferred	BOOL IS_CONTROL_JUST_RELEASED(int player, Hash action); sub_144BE8200; scripts ask it with INPUT_GAME_MENU_ACCEPT. [vi-vicecity 2026-12-28]
 0x04bcf950	2/1	40	34		unnamed	
 0x04bcfd40	2/1	40	17		unnamed	
 0x04bd6040	4/0	40	5		unnamed	
@@ -4864,7 +4864,7 @@ rva	argc/retc	calls	scripts	name	status	notes
 0x04bcda20	2/1	3	2		unnamed	
 0x04bcdfe0	1/1	3	1		unnamed	
 0x04bce180	1/1	3	1		unnamed	
-0x04bcf660	2/1	3	2		unnamed	
+0x04bcf660	2/1	3	2	IS_CONTROL_RELEASED	inferred	BOOL IS_CONTROL_RELEASED(int player, Hash action); sub_144BE8180 is IS_CONTROL_PRESSED's function with its result turned round. [vi-vicecity 2026-12-28]
 0x04bd1730	3/1	3	1		unnamed	
 0x04bd2a70	1/1	3	2		unnamed	
 0x04bd2e60	3/0	3	1		unnamed	
